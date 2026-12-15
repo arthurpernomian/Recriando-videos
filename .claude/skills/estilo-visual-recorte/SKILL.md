@@ -47,6 +47,15 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 - Boca por sílaba, pelo arquivo de palavras. Cara nova a cada 0,3 a 0,5 s, com 1 quadro do meio. Braço novo a cada ~0,5 s, passando do ponto e voltando.
 - Quem escuta pisca, respira, olha para quem fala e reage na virada. **Nada fica parado mais de 0,5 s.**
 - Gesto combina com a frase; balanço demais sem motivo é defeito.
+- **Da aula 02** (16/12/2026, `aulas/02-animacao-de-personagens/aula.md`):
+  - **Antecipação** antes de toda ação forte (puxa o braço antes de apontar, abaixa antes de pular, fecha os olhos antes de gritar).
+  - **Acelera e freia:** nada começa nem para de repente. Gesto rápido em 4 a 8 quadros; robô e coisa pesada em 12 a 20.
+  - **Arcos:** braço e cabeça andam em curva. **Exagero:** a pose de susto é o dobro do razoável (no celular o pequeno some).
+  - **Gesto na sílaba forte** da frase, não no começo dela. **Ação secundária** pequena enquanto fala (caneca, tablet, coçar a cabeça).
+  - **A emoção vem em ordem:** olhos (1 a 3 quadros antes) → sobrancelhas → boca. Um lado do rosto um pouco diferente do outro.
+  - **Piscar** a cada 2 a 6 s, em 3 a 4 quadros (abre mais devagar do que fecha), e também quando a cabeça vira.
+  - **Boca pela forma do som**, não só abre e fecha: formas do Rhubarb Lip Sync (grátis, modo fonético serve para português); nas pausas, fecha.
+  - **Robôs 3D:** esqueleto e movimentos-base do Mixamo (grátis), depois ajuste à mão; pé nunca escorrega.
 
 ## Cenário, luz e cor
 

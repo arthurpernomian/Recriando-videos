@@ -35,6 +35,7 @@ O curso começou no repositório `arthurpernomian/Canal-Historias-Roblox` e pass
   push, e só então abrir a nova.
 - Antes de todo push: `git pull --rebase`. Nunca `--force`.
 
+- **Estilo visual** (16/12/2026, ok do usuário: "Pode colocar"): todo vídeo com bonecos recortados em cenário 3D segue a skill `estilo-visual-recorte` (`.claude/skills/estilo-visual-recorte/`). Decisão visual nova do usuário entra na skill no mesmo dia.
 - **Identidades** (16/12/2026): toda informação extraída é separada em identidade visual e identidade de conteúdo (`docs/identidades.md`) [usuário].
 - **Cópia fiel** (16/12/2026): "preciso que o seu tutorial consiga uma cópia fiel ao original. Caso contrário, você está deixando informações passarem" [usuário]. Toda diferença entre a cópia e o original volta para a aula como correção; toda aula termina com uma lista de conferência da cópia fiel.
 ## Ferramentas (copiadas do canal do Kromo em 15/12/2026)
