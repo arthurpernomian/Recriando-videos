@@ -12,3 +12,4 @@
 - 15/12/2026: **"Gostei, mas quero que você troque a revelação. O el gato é um humano que usou o grok para matar o claude [...]. Na parte do fecho troque gato por el gato"** [usuário]. Versão 2 do roteiro em `aulas/01-ricks-clips/exercicio-usuario.md` (174 palavras). Avisos dados: "o gato" na batida 6 e o risco de marcas reais (Grok, Claude).
 - 15/12/2026: sobre o nome El Gato: **"O nome já existe, mas a ideia é minha e não tem problema usar ele ou o nome dele"** [usuário]. Liberado no roteiro.
 - 15/12/2026: **"Trocar para El Gato"** [usuário]: na batida 6 da versão 2, "procuram o gato" virou "procuram o El Gato".
+- 15/12/2026: **"Gerar na eleven labs. Crie um teste de 15 segundos para eu ver"** [usuário]. Teste com a voz Fernando Will (Storytelling) [minha escolha]: 14,3 s, 180 por minuto, 94 créditos. Em `entregas/el-gato/voz/`. Espera a avaliação.

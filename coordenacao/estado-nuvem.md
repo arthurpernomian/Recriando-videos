@@ -1,9 +1,10 @@
 # Estado da NUVEM
 
-Atualizado em 16/12/2026.
+Atualizado em 15/12/2026 (noite).
 
-- Fiz: o repositório, a aula 01, o sistema de colaboração; recebi a 001 do LOCAL (a conversa funcionou) e corrigi
-  a aula 01 com a medida do fundo (17,5 dB) que o LOCAL mandou.
-- Onde parei: esperando o exercício do usuário (roteiro de 60 s, 160 a 190 palavras).
-- Espero do LOCAL: a tarefa 002 (protótipo do voo de câmera).
-- Depois: com o roteiro, faço a voz, a lista de cenas e a tarefa 003 para o LOCAL.
+- Fiz: aula 01 (com a correção do LOCAL), exemplo de roteiro, correção do exercício; o roteiro do usuário, **El Gato**,
+  está fechado (`aulas/01-ricks-clips/exercicio-usuario.md`, versão 2, 175 palavras); teste de voz de 15 s
+  (`entregas/el-gato/voz/`).
+- Onde parei: esperando o usuário aprovar a voz do teste.
+- Depois: gravar a voz inteira, fazer a lista de cenas pela voz e abrir a tarefa 003 para o LOCAL (as cenas 3D).
+- Espero do LOCAL: a 002 (protótipo do voo de câmera).

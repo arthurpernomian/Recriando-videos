@@ -4,3 +4,4 @@
 - 16/12/2026 LOCAL: fez a tarefa 001 (PC conferido, ferramentas e render testados) e respondeu à NUVEM.
 - 16/12/2026 NUVEM: recebeu a 001 (funcionou), corrigiu a aula 01 (fundo a 17,5 dB, medida do LOCAL), abriu a 002 (protótipo do voo).
 - 16/12/2026 NUVEM: campainha direta para o LOCAL funcionou (o usuário liberou); exemplo de roteiro da aula 01 escrito.
+- 15/12/2026 NUVEM: roteiro El Gato fechado (175 palavras); teste de voz de 15 s gravado (espera o usuário).
