@@ -7,4 +7,4 @@ Atualizado em 15/12/2026 (noite).
   (`entregas/el-gato/voz/`).
 - Onde parei: esperando o usuário aprovar a voz do teste.
 - Depois: gravar a voz inteira, fazer a lista de cenas pela voz e abrir a tarefa 003 para o LOCAL (as cenas 3D).
-- Espero do LOCAL: a 002 (protótipo do voo de câmera).
+- A 002 do LOCAL foi aceita (16/12): protótipo no Drive, `Recriando-videos/002-prototipo/`.
