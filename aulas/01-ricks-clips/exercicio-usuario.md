@@ -72,6 +72,6 @@ Pedido: "Gostei, mas quero que você troque a revelação. O el gato é um human
 
 7. **FECHO:** Por isso, quem fala do El Gato é levado: as IAs não querem te castigar… querem saber onde está o El Gato.
 
-Na batida 6, "procuram o gato" virou "procuram o El Gato" ("Trocar para El Gato" [usuário, 15/12/2026]); continua com 174 palavras. Aviso [minha escolha, o usuário decide]: Grok e Claude são marcas reais: num vídeo publicado, há risco de denúncia ou de problema de marca, e a alternativa é usar nomes de IA inventados.
+Na batida 6, "procuram o gato" virou "procuram o El Gato" ("Trocar para El Gato" [usuário, 15/12/2026]); agora são 175 palavras [medido]. Aviso [minha escolha, o usuário decide]: Grok e Claude são marcas reais: num vídeo publicado, há risco de denúncia ou de problema de marca, e a alternativa é usar nomes de IA inventados.
 
 Nome El Gato: "O nome já existe, mas a ideia é minha e não tem problema usar ele ou o nome dele" [usuário, 15/12/2026].
