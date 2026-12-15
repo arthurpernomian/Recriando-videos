@@ -68,10 +68,10 @@ Pedido: "Gostei, mas quero que você troque a revelação. O el gato é um human
 
 5. **PERGUNTA:** Mas por que robôs iriam atrás de um menino que só falou um nome?
 
-6. **EXPLICAÇÃO (revelação):** É que o El Gato não é lenda. Ele é um humano que usou o Grok para matar o Claude. Desde então, as IAs procuram o gato no planeta inteiro. Como não acham, escutam tudo: cada celular, cada caixa de som. E quem fala o nome dele vira suspeito.
+6. **EXPLICAÇÃO (revelação):** É que o El Gato não é lenda. Ele é um humano que usou o Grok para matar o Claude. Desde então, as IAs procuram o El Gato no planeta inteiro. Como não acham, escutam tudo: cada celular, cada caixa de som. E quem fala o nome dele vira suspeito.
 
 7. **FECHO:** Por isso, quem fala do El Gato é levado: as IAs não querem te castigar… querem saber onde está o El Gato.
 
-Avisos [minha escolha, o usuário decide]: na batida 6 ficou "procuram o gato", como o usuário escreveu, mas o El Gato agora é humano (sugestão: "procuram o El Gato"). Grok e Claude são marcas reais: num vídeo publicado, há risco de denúncia ou de problema de marca, e a alternativa é usar nomes de IA inventados.
+Na batida 6, "procuram o gato" virou "procuram o El Gato" ("Trocar para El Gato" [usuário, 15/12/2026]); continua com 174 palavras. Aviso [minha escolha, o usuário decide]: Grok e Claude são marcas reais: num vídeo publicado, há risco de denúncia ou de problema de marca, e a alternativa é usar nomes de IA inventados.
 
 Nome El Gato: "O nome já existe, mas a ideia é minha e não tem problema usar ele ou o nome dele" [usuário, 15/12/2026].
