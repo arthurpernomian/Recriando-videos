@@ -2,9 +2,12 @@
 
 Atualizado em 15/12/2026.
 
-- O repositório foi montado: regras (`CLAUDE.md`), formato das aulas (`docs/curso.md`), ferramentas de medir.
-- A lição 0 (a ordem de produção) já foi dada no chat e está em `docs/curso.md` e `principios.md`.
-- **Próximo passo:** o usuário manda o vídeo de referência da aula 01 (link do YouTube, arquivo no Drive ou
-  pelo chat). Aí: criar `aulas/01-nome/`, medir, escrever a aula nas 8 partes, passar o exercício.
-- Pendente: Remote Control. Nenhuma pasta do PC aparecia; o usuário precisa liberar a pasta em
-  Configurações → Claude Code → Remote Control no app do Claude do PC.
+- **Aula 01 pronta:** `aulas/01-ricks-clips/aula.md` (Rick's Clips, vídeo do Drive, pasta "Rick Clips",
+  ID 1f6G63F6_QN6Y_qISnPuqKDK3gaxmfAHw). Medidas em `aulas/01-ricks-clips/medidas/`.
+- **Esperando:** o exercício do usuário (roteiro de 60 s nas 7 batidas). Conferir com os critérios da parte 8.
+- **Depois:** aula 02, a prática: voz, um cenário e um voo de câmera de 10 s no Blender (precisa do PC).
+- **Como medir um vídeo nesta máquina:** o YouTube bloqueia downloads da nuvem ("não é um robô"). Use o Drive:
+  `python3 -I ferramentas/drive.py baixar ID SAIDA` (credenciais no ambiente). Transcrição: `pip install
+  faster-whisper` e passar o áudio como array (soundfile), porque o caminho do arquivo dá erro com o `av`
+  instalado.
+- Pendente: o Remote Control (o usuário precisa liberar a pasta no app do Claude do PC).

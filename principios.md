@@ -10,3 +10,17 @@ legenda e acabamento → conferir contra a referência com números.
 - **Por quê:** o som guia define quanto dura cada momento. Imagem feita antes do som tem de ser cortada ou
   esticada depois, e o trabalho se perde.
 - **Quando muda:** videoclipe e dança começam pela música; gameplay começa pela gravação do jogo.
+
+## 2. História antes da explicação (aula 01, 15/12/2026)
+
+Nos vídeos que explicam algo, mostre o efeito estranho primeiro e a causa depois. A pergunta aberta segura a
+pessoa até a resposta. Diga a pergunta em voz alta perto da metade para renovar a atenção.
+
+## 3. Quem se mexe é a câmera, não o boneco (aula 01)
+
+Com bonecos simples, o movimento vem da câmera: um caminho contínuo que leva de uma cena para a outra. Use
+fusão curta para passar o tempo, atravessar objetos para seguir a ação e corte seco só para susto ou fala curta.
+
+## 4. Os primeiros 2 segundos (aula 01)
+
+Comece pela frase mais estranha, sem apresentação nem silêncio. No Rick's Clips, a fala começa no quadro 0.

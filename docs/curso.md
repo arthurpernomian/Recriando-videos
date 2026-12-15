@@ -38,4 +38,4 @@ Exceção: videoclipe e vídeo de dança começam pela música; vídeo de gamepl
 
 | Aula | Vídeo | Estado |
 |---|---|---|
-| 01 | (o usuário vai mandar) | esperando o vídeo |
+| 01 | Rick's Clips, "Why Astronauts Can't Flush in Space" | aula pronta; esperando o exercício (roteiro de 60 s) |
