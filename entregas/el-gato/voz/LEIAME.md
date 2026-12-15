@@ -27,3 +27,18 @@ O teste da Fernando Will foi recusado. Mesma fala e mesmos ajustes, com 3 vozes 
 Tom medido com o pYIN (librosa). O da Fernando pode estar inflado por saltos de oitava [inferido]: ele soa mais grave
 que o número. Lição: "grossa" é também timbre (a ressonância), e não só o tom; o ouvido do usuário decide.
 Créditos: contador em 7269 depois da rodada (a conta pode atrasar; a estimativa é de uns 280 créditos).
+
+## Rodada 3 (15/12/2026): "Teste a voz Hope do modelo V4. A do Jarnathan e o Nathan" [usuário]
+
+As três com o modelo **`eleven_v4`** (o v4 usado em todas, para comparar igual) [minha escolha], `language_code` pt,
+seed 7, a mesma fala. Conferidas pela transcrição: leram o texto inteiro [medido].
+
+| Voz | Tom mediano | Variação | Duração | Velocidade | Observação |
+|---|---|---|---|---|---|
+| Hope - upbeat and clear (`tnSpp4vdxKPjI9w0GnoV`) | 211 Hz | 3,7 st | 16,2 s | 165 por min | voz feminina |
+| Jarnathan - Confident and Versatile (`c6SfcYrb2t09NHXiT80T`) | 127 Hz | 6,5 st | 15,8 s | 161 por min | grave, perto da Weverton (117) |
+| Nathan - Virtual Radio Host (`x70vRnQBMBu4FAYhjJbO`) | 131 Hz | 4,1 st | 16,4 s | 156 por min | grave |
+
+- As três falam mais devagar que a meta (180 por minuto). Dá para acelerar uns 10% na edição sem estragar a voz.
+- Na transcrição, "verdade ou desafio" saiu como "verdade o/ao desafio" nas três: pode ser sotaque. O ouvido decide.
+- Créditos: o contador não tinha atualizado (7.551); são uns 280 pela proporção [inferido].

@@ -14,3 +14,4 @@
 - 15/12/2026: **"Trocar para El Gato"** [usuário]: na batida 6 da versão 2, "procuram o gato" virou "procuram o El Gato".
 - 15/12/2026: **"Gerar na eleven labs. Crie um teste de 15 segundos para eu ver"** [usuário]. Teste com a voz Fernando Will (Storytelling) [minha escolha]: 14,3 s, 180 por minuto, 94 créditos. Em `entregas/el-gato/voz/`. Espera a avaliação.
 - 15/12/2026: voz do teste recusada: **"Outra voz. Jovem, expressiva. Não pode ser grossa a voz"** [usuário]. Testadas Victor Pinho e Nikolas (enviadas) e Weverton (cortada, 117 Hz, grave demais) [minha escolha]. Espera a escolha.
+- 15/12/2026: **"Teste a voz Hope do modelo V4. A do Jarnathan e o Nathan"** [usuário]. As três geradas com o `eleven_v4`; detalhes e medidas em `entregas/el-gato/voz/LEIAME.md`. Aviso dado: Jarnathan e Nathan medem 127 a 131 Hz (graves).
