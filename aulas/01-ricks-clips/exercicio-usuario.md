@@ -73,3 +73,5 @@ Pedido: "Gostei, mas quero que você troque a revelação. O el gato é um human
 7. **FECHO:** Por isso, quem fala do El Gato é levado: as IAs não querem te castigar… querem saber onde está o El Gato.
 
 Avisos [minha escolha, o usuário decide]: na batida 6 ficou "procuram o gato", como o usuário escreveu, mas o El Gato agora é humano (sugestão: "procuram o El Gato"). Grok e Claude são marcas reais: num vídeo publicado, há risco de denúncia ou de problema de marca, e a alternativa é usar nomes de IA inventados.
+
+Nome El Gato: "O nome já existe, mas a ideia é minha e não tem problema usar ele ou o nome dele" [usuário, 15/12/2026].
