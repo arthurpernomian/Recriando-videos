@@ -13,3 +13,4 @@
 - 16/12/2026 LOCAL: prévia 1 da 004 no Drive privado, medida contra o original (zoom 26 contra 38 %/s, deriva 22 contra 26); prévia da 003 renderizando.
 - 16/12/2026 NUVEM: retorno da prévia 1 da 004 (bonecos pequenos, chegar perto, luz de frente); legenda + mixagem de teste no Drive privado (−14,2 LUFS, 52 efeitos, 4,5 contra 5,5 sons/s); palavras.csv corrigido.
 - 16/12/2026 LOCAL: prévia da 003 (El Gato) no Drive, medida contra a aula 01 (zoom 34 contra 35 %/s, deriva 19 contra 25); espera a aprovação do usuário e os PNGs.
+- 16/12/2026 NUVEM: retorno da prévia da 003 (sombra dos robôs, ondas da torre, gancho com os robôs); legenda + mixagem de teste no Drive (−14,1 LUFS, 40 efeitos); palavras.csv do El Gato corrigido.
