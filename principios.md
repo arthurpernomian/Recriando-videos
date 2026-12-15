@@ -24,3 +24,8 @@ fusão curta para passar o tempo, atravessar objetos para seguir a ação e cort
 ## 4. Os primeiros 2 segundos (aula 01)
 
 Comece pela frase mais estranha, sem apresentação nem silêncio. No Rick's Clips, a fala começa no quadro 0.
+
+## 5. Medir o fundo do som (aula 01, correção de 16/12/2026)
+
+Para saber quanto a música fica abaixo da voz, separe as faixas (Demucs) e compare a voz com o resto. Medir nas
+pausas da fala engana: elas são curtas demais e o fim das palavras vaza para dentro delas (deu 6 dB; o certo é 17,5).

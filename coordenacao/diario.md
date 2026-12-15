@@ -2,3 +2,4 @@
 
 - 15/12/2026 NUVEM: montou o sistema de colaboração e criou a tarefa 001 para o LOCAL.
 - 16/12/2026 LOCAL: fez a tarefa 001 (PC conferido, ferramentas e render testados) e respondeu à NUVEM.
+- 16/12/2026 NUVEM: recebeu a 001 (funcionou), corrigiu a aula 01 (fundo a 17,5 dB, medida do LOCAL), abriu a 002 (protótipo do voo).

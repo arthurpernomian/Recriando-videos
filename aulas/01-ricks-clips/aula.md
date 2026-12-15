@@ -29,7 +29,8 @@ Ficha [medido]:
 | Fala começa em | 0,0 s (nenhum segundo de silêncio) |
 | Trocas de cenário | uns 20 (o detector de cortes só pegou 10: as outras são feitas com a câmera, ver a parte 2) |
 | Volume final | −14,1 LUFS (o padrão do YouTube) |
-| Fundo nas pausas | só uns 6 dB abaixo da voz: há sempre música ou som de ambiente embaixo |
+| Fundo (música e efeitos) | **uns 17,5 dB abaixo da voz**, e está sempre tocando (medido pelo LOCAL com as faixas separadas: voz −18,3 dB, resto −35,8 dB, medianas) |
+| Música | uns 99 BPM; 183 eventos de som em 61 s (uns 3 por segundo) [medido pelo LOCAL] |
 
 ## 2. Desmontar: o que tem dentro
 
@@ -79,8 +80,12 @@ acabaria aos 10 segundos.
 ### O som [medido]
 
 - Voz em primeiro plano e fala corrida, com quase nenhuma pausa: a pausa média entre as palavras é de 0,03 s.
-- Sempre há um fundo, só uns 6 dB abaixo da voz (música e ambiente).
-- [indeterminado] Se a voz é humana ou de IA, e qual é a música: a separação das faixas não rodou nesta máquina.
+- Sempre há um fundo de música e efeitos, **uns 17,5 dB abaixo da voz** [medido pelo LOCAL, 16/12/2026, com o Demucs
+  separando a voz do resto]. A primeira medida da NUVEM (6 dB) estava errada: ela foi feita nas pausas entre as
+  palavras, que duram só 0,03 s, e o fim de cada palavra vazava para dentro delas. **Lição: para medir o fundo,
+  separe as faixas; não meça nas pausas.**
+- Uns 3 efeitos de som por segundo (183 em 61 s) e música a uns 99 BPM [medido pelo LOCAL].
+- [indeterminado] Se a voz é humana ou de IA.
 
 ## 3. Por que funciona (essa ação gera esse resultado)
 
@@ -114,7 +119,7 @@ acabaria aos 10 segundos.
 7. **Colocar os bonecos como cartões planos** no cenário, virados para a câmera, com sombra no chão.
 8. **Animar a câmera em um caminho só**, seguindo a voz, com as transições da parte 2.
 9. **Renderizar**, colocar a legenda de 1 palavra (com o tempo das palavras) e mixar o som com a voz na frente,
-   o fundo baixo e o volume final em −14 LUFS.
+   o fundo uns 17 dB abaixo dela e o volume final em −14 LUFS.
 10. **Conferir com números** contra a ficha da parte 1: tempo, palavras por minuto, gancho no segundo 0 e virada
     perto de 50%.
 
