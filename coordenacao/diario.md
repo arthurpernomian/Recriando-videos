@@ -22,3 +22,4 @@
 - 16/12/2026 NUVEM: boneco por partes aprovado; pedidos v3 (El Gato 7, astronauta 8 privados), kit do rosto e roteiros de atuação; aula 01 corrigida (animação dos bonecos) com lista de conferência da cópia fiel.
 - 16/12/2026 NUVEM: 003 p2 aprovada nos 3 pontos; 004 p3 conferida (faltam enquadramento em 22, 30, 34 e 56 s, zoom e giro, cor, bonecos).
 - 16/12/2026 NUVEM: identidades separadas (docs/identidades.md, aula 01); El Gato com visual novo "Recorte Detalhado" e pedidos 3.1 com textura; abriu a 005.
+- 16/12/2026 NUVEM: aula 02 (animação de personagens) escrita; recado ao LOCAL com Rhubarb e Mixamo.
