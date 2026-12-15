@@ -7,3 +7,4 @@
 - 15/12/2026 NUVEM: roteiro El Gato fechado (175 palavras); teste de voz de 15 s gravado (espera o usuário).
 - 16/12/2026 LOCAL: fez a tarefa 002 (protótipo de 10 s: sala 3D, 2 bonecos-cartão, fusão e travessia da janela).
 - 16/12/2026 NUVEM: aceitou a 002 (protótipo do voo, conferido numa folha de quadros); voz do El Gato em escolha (rodada 2).
+- 16/12/2026 NUVEM: leu a resposta do LOCAL sobre a transparência (era a fusão + reflexo do piso); 003 espera a voz.
