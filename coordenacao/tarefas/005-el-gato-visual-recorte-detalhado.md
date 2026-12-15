@@ -16,6 +16,10 @@
 5. **Bonecos** por partes com os PNGs da versão 3.1 (com textura); no Blender: mapa de relevo gerado da imagem para receber a luz,
    sombra no chão, luz de contorno. Rosto e animação: `entregas/el-gato/bonecos/rosto-e-gestos.md`.
 6. Os robôs não têm mais pedido de imagem (o P06 saiu); o olho e o movimento vêm do modelo 3D.
+7. **Reforço do usuário: "quero robôs 3D"** (16/12/2026). Robô = **modelo 3D completo com esqueleto de animação (rig)**,
+   nunca imagem plana nem cartão: volume de todos os lados, metal com textura e reflexo, sombra no chão, olhos vermelhos
+   que acendem. Animado no Blender: andar pesado, virar a cabeça, arrastar o Léo, voar em volta do planeta, virar no banco
+   do carro. Estilo escolhido pelo usuário: **esqueleto de metal** com juntas aparentes (desenho nosso, sem copiar o T-800).
 
 ## Entrega
 Prévia com os itens 1 a 4 (pode ser com os bonecos marcadores), folha de quadros e as medidas de sempre. Se algum item não der
