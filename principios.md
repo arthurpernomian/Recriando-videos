@@ -62,3 +62,13 @@ lista de cenas vem antes do 3D e diz o lugar de cada fala.
 A tradução fiel do vídeo do astronauta deu 414 sílabas: 93 s na mesma velocidade, contra 61 s do original [medido].
 Para caber, encurte as frases mantendo cada informação e cada virada no lugar (ficou em 282 sílabas e 60,7 s, com a
 pergunta aos 32,9 s, igual ao original).
+
+## 12. A câmera chega perto de quem a frase cita
+
+**Regra:** quando a fala é sobre um personagem ou um objeto, a câmera chega até ele preencher boa parte da tela (o rosto,
+uns 40% da largura). Plano aberto só para mostrar onde estamos.
+
+**Por quê:** no celular o vídeo é pequeno; um boneco em plano médio vira um ponto, e a expressão (que é a piada) some.
+
+**De onde veio:** teste privado do astronauta, prévia 1 (16/12/2026) [medido]: cenários fiéis, mas nos momentos 17,5 s,
+19,3 s e 28,0 s o original mostra o rosto de perto e a nossa mostrava plano médio; a sensação era de "câmera parada".

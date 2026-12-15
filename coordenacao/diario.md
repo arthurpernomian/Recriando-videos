@@ -11,3 +11,4 @@
 - 16/12/2026 NUVEM: voz final do El Gato, lista de cenas (cidade pequena, casa, carro preto), pedidos de imagem; abriu a 003.
 - 16/12/2026 NUVEM: teste privado do astronauta: voz adaptada (60,7 s), 24 cenas e 10 pedidos de imagem no Drive; abriu a 004 (na frente da 003).
 - 16/12/2026 LOCAL: prévia 1 da 004 no Drive privado, medida contra o original (zoom 26 contra 38 %/s, deriva 22 contra 26); prévia da 003 renderizando.
+- 16/12/2026 NUVEM: retorno da prévia 1 da 004 (bonecos pequenos, chegar perto, luz de frente); legenda + mixagem de teste no Drive privado (−14,2 LUFS, 52 efeitos, 4,5 contra 5,5 sons/s); palavras.csv corrigido.
