@@ -55,6 +55,19 @@ acabaria aos 10 segundos.
 - **Bonecos 2D chatos dentro do 3D:** os personagens são desenhos planos (como recortes de papel), com sombra
   no chão. Cabeça branca redonda, rosto de poucos traços, corpo de feijão colorido, braços e pernas de palito.
   Cada personagem se reconhece pela **cor do corpo e por um acessório** (boné, coque, fone).
+  **Traço:** contorno **preto puro** e grosso, cores **chapadas** (uma sombra dura no máximo), sem degradê.
+- **Os bonecos se mexem o tempo todo** [medido no refeitório, 10,0–13,6 s, quadro a quadro] (corrigido em 16/12/2026;
+  a 1ª versão desta aula dizia que só a câmera se mexia, e isso estava **errado**):
+  - quem fala mexe a **boca a cada 2 a 4 quadros** (uma forma por sílaba);
+  - a **cara de base muda a cada 0,3 a 0,5 s** (neutro → revira os olhos → meio sorriso → sorriso com dentes), com
+    **quadros do meio** (olho meio fechado antes de revirar), por isso parece fluido;
+  - os **braços trocam de pose a cada ~0,5 s**, o corpo balança e a cabeça inclina; às vezes levanta uma perna;
+  - quem escuta pisca e reage.
+  - Com a câmera descontada, a área do boneco que muda por quadro é 0,08 a 0,12 do quadro, com movimento em 97 a 100%
+    dos quadros. Um boneco de imagem inteira trocada dá 0,02 a 0,05 e 48 a 78% (a nossa prévia 2).
+  - **Como se faz:** boneco **por partes** (recorte animado): cabeça sem rosto, tronco, e no programa de animação os
+    olhos, sobrancelhas e bocas em peças, e braços e pernas como linhas pretas que dobram.
+- **Enquadramento:** quando a frase fala de alguém, o rosto dele enche uns 40% da largura (17,5 s, 19,3 s, 28,0 s).
 - **Cenários 3D realistas e iluminados:** a nave, o banheiro de piso xadrez, a sala de controle. Materiais
   brilhantes, luz forte, espaço com estrelas.
 - **Telas e letreiros dentro do cenário contam a história:** "NO FLUSHING TONIGHT", "OFF COURSE", o celular
@@ -112,23 +125,33 @@ acabaria aos 10 segundos.
    *Por que antes da imagem:* cada cena vai durar o que a frase dura.
 4. **Fazer a lista de cenas pela voz.** Para cada frase: o lugar, quem aparece e como a câmera entra e sai
    (voo, fusão ou atravessar).
-5. **Desenhar os bonecos** (ChatGPT), em pé, de frente, com fundo transparente. Faça cada um em 3 a 5 caras:
-   normal, susto, risada, raiva, desconfiado.
+5. **Desenhar os bonecos por partes** (ChatGPT): para cada personagem, a **cabeça sem rosto** (só cabelo ou chapéu)
+   e o **tronco sem braços e pernas**, contorno preto e cor chapada, fundo transparente. Olhos, sobrancelhas, bocas,
+   braços e pernas são feitos no Blender, para poderem se mexer.
+   *Por que por partes:* uma imagem inteira só pode ser trocada por outra; ela desliza, não gesticula.
+5b. **Escrever a lista de caras e gestos pela voz** (o "roteiro de atuação"): para cada frase, quem fala, a cara, o
+   gesto e o que quem escuta faz. A boca segue as sílabas do arquivo de tempo das palavras.
 6. **Montar os cenários 3D** (Blender, com modelos do Sketchfab e luz do Poly Haven). Faça poucos cenários,
    muito bem feitos, e reaproveite.
-7. **Colocar os bonecos como cartões planos** no cenário, virados para a câmera, com sombra no chão.
+7. **Montar e animar os bonecos** no cenário, virados para a câmera, com sombra no chão: boca por sílaba, cara de
+   base a cada 0,3 a 0,5 s com quadros do meio, braços a cada ~0,5 s, piscar, balanço do corpo.
 8. **Animar a câmera em um caminho só**, seguindo a voz, com as transições da parte 2.
 9. **Renderizar**, colocar a legenda de 1 palavra (com o tempo das palavras) e mixar o som com a voz na frente,
-   o fundo uns 17 dB abaixo dela e o volume final em −14 LUFS.
+   o fundo uns 17 dB abaixo dela, **uns 5,5 ataques de som por segundo** (efeito em quase toda ação) e o volume final
+   em −14 LUFS. O arquivo de tempo das palavras usa o **texto do roteiro** (a escuta automática erra nomes) e aspas
+   no CSV (vírgula na palavra quebra as colunas).
 10. **Conferir com números** contra a ficha da parte 1: tempo, palavras por minuto, gancho no segundo 0 e virada
-    perto de 50%.
+    perto de 50%. Para uma **cópia fiel**, passe a lista de conferência da parte 5b.
 
 ## 5. Certo e errado
 
 - **Errado: começar pelo 3D.** Você gasta dias num cenário que depois não cabe no tempo da fala.
   **Certo:** roteiro → voz → cenas.
-- **Errado: animar o corpo do boneco inteiro.** É caro e não combina com o estilo. Aqui quem se mexe é a
-  **câmera**; o boneco só troca de cara e dá pequenos pulos.
+- **Errado: boneco de imagem inteira que só troca de cara.** Fica duro, mesmo com câmera e cenário bons (era o que
+  esta aula ensinava antes, e o teste mostrou que estava errado). **Certo:** boneco por partes, boca por sílaba, cara e
+  braços mudando a cada meio segundo, e a câmera **também** se mexendo.
+- **Errado: deixar o ChatGPT escolher o traço.** Ele tende a contorno marrom e sombreado. **Certo:** pedir contorno
+  preto puro e cor chapada com todas as letras, e não anexar imagens antigas com outro traço.
 - **Errado: cortar seco entre todas as cenas.** Fica com cara de apresentação de slides. Use a câmera para levar
   de um lugar ao outro, e guarde o corte seco para o susto.
 - **Errado: legenda de frase inteira.** O olho sai do centro e a pessoa perde a ação.
@@ -136,6 +159,24 @@ acabaria aos 10 segundos.
 - **Errado: explicação sem história.** Vira aula, e a retenção cai.
 - **Errado: copiar o fato e o roteiro deles.** Copie a estrutura e o jeito; o fato, a história e os bonecos
   são seus.
+
+## 5b. Lista de conferência da cópia fiel
+
+Uma cópia só é fiel quando passa **em todos os itens**, medidos lado a lado com o original. Se um item falha, a aula
+deixou passar alguma informação, e ela tem de ser corrigida (pedido do usuário, 16/12/2026).
+
+| Item | Como medir | Original |
+|---|---|---|
+| Tempo total e viradas | tempo da voz e das frases-chave | 61 s; pergunta aos 32,9 s |
+| Velocidade da fala | sílabas por segundo | 4,45 |
+| Câmera | `quadro_a_quadro.py`: zoom, deriva, giro | 38 %/s, 26 %/s, 7,4 °/s |
+| Enquadramento | rosto de quem a frase cita | ~40% da largura |
+| **Movimento dos bonecos** | área que muda por quadro, câmera descontada; quadros com movimento | 0,08–0,12; 97–100% |
+| **Caras** | boca; cara de base | a cada 2–4 quadros; a cada 0,3–0,5 s |
+| Traço dos bonecos | contorno e cor | preto puro, chapado |
+| Luz e cor | luz média, saturação | 0,25; 0,54 |
+| Som | ataques por segundo; fundo abaixo da voz; volume | 5,5; 17,5 dB; −14 LUFS |
+| Legenda | palavras por vez, altura, estilo | 1–2, ~70% da altura, branca com contorno preto |
 
 ## 6. Se fosse outro estilo
 
@@ -153,7 +194,8 @@ acabaria aos 10 segundos.
 |---|---|---|
 | Roteiro | Claude | já tem |
 | Voz | ElevenLabs (ou a sua voz no celular) | créditos |
-| Bonecos 2D | ChatGPT (imagem), fundo transparente | já tem |
+| Bonecos 2D (cabeça sem rosto e tronco) | ChatGPT (imagem), fundo transparente | já tem |
+| Rosto, braços, pernas e animação dos bonecos | **Blender** (Grease Pencil ou curvas; peças trocadas por tempo) | grátis |
 | Cenários 3D | **Blender** + modelos grátis do **Sketchfab** | grátis |
 | Luz e céu | HDRI e texturas do **Poly Haven** | grátis |
 | Espaço, estrelas, partículas | Blender (partículas) | grátis |

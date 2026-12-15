@@ -32,3 +32,10 @@ fechados de satisfação, olhos fechados de sono e espanto com olhos redondos.
 Cada personagem tem um **corpo** (PNG com fundo transparente) e **cabeças com as expressões**, todas do mesmo
 tamanho e de frente. Assim o LOCAL troca só a cabeça quando a emoção muda, e o corpo não "pula" de um desenho para o
 outro.
+
+## Atualização 16/12/2026: boneco por partes (aprovado: "Aprovar por partes")
+
+A seção "As peças para o LOCAL montar" acima (corpo inteiro + cabeças trocadas) ficou **substituída**: o boneco de imagem
+inteira não gesticula. Agora: cabeça sem rosto + tronco do ChatGPT (`prompts/prompts-el-gato-v3-partes.txt`), e rosto,
+braços, pernas e animação no Blender (`rosto-e-gestos.md`). O traço é contorno **preto puro** e cor chapada: o ChatGPT
+tende a marrom e sombreado se não for dito com todas as letras.

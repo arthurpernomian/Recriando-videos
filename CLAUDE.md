@@ -35,6 +35,7 @@ O curso começou no repositório `arthurpernomian/Canal-Historias-Roblox` e pass
   push, e só então abrir a nova.
 - Antes de todo push: `git pull --rebase`. Nunca `--force`.
 
+- **Cópia fiel** (16/12/2026): "preciso que o seu tutorial consiga uma cópia fiel ao original. Caso contrário, você está deixando informações passarem" [usuário]. Toda diferença entre a cópia e o original volta para a aula como correção; toda aula termina com uma lista de conferência da cópia fiel.
 ## Ferramentas (copiadas do canal do Kromo em 15/12/2026)
 
 Rode o Python com `-I`. Dependências: `pip install opencv-python-headless numpy soundfile requests`

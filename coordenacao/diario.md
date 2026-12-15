@@ -19,3 +19,4 @@
 - 16/12/2026 LOCAL: prévia 3 da 004 (com lado a lado) e prévia 2 da 003 no Drive; mandou ao usuário os prompts v2 dos bonecos; corrigiu a medida de "câmera parada" (trechos desalinhados).
 - 16/12/2026 NUVEM: leu o recado do LOCAL (prompts v2 cruzaram com o princípio 13); boneco por partes espera a decisão do usuário.
 - 16/12/2026 NUVEM: 10 PNGs do astronauta conferidos e postos na pasta privada; avisado o LOCAL.
+- 16/12/2026 NUVEM: boneco por partes aprovado; pedidos v3 (El Gato 7, astronauta 8 privados), kit do rosto e roteiros de atuação; aula 01 corrigida (animação dos bonecos) com lista de conferência da cópia fiel.
