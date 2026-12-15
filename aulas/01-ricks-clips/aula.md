@@ -164,7 +164,7 @@ Precisa do PC com placa de vídeo para renderizar o 3D. A RTX 5060 Ti já mostro
 tópicos). Pode ser sobre qualquer tema: escola, animais, jogos, corpo humano.
 
 **Como conferir (eu meço):**
-- de 180 a 210 palavras;
+- de 180 a 210 palavras em inglês; **em português, de 160 a 190** (as palavras são mais longas);
 - a 1ª frase sozinha já faz a pessoa pensar "não pode ser";
 - a pergunta da virada cai entre 45% e 60% do texto;
 - a última frase se liga à primeira;
