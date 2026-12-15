@@ -29,3 +29,13 @@ Comece pela frase mais estranha, sem apresentação nem silêncio. No Rick's Cli
 
 Para saber quanto a música fica abaixo da voz, separe as faixas (Demucs) e compare a voz com o resto. Medir nas
 pausas da fala engana: elas são curtas demais e o fim das palavras vaza para dentro delas (deu 6 dB; o certo é 17,5).
+
+## 6. Personagens: nunca uma pessoa real sem permissão (aula 01, 15/12/2026)
+
+Nome e rosto de alguém real (streamer, famoso) num vídeo podem render denúncia e problema de direitos. Use um
+personagem inventado que lembre o tipo, nunca a pessoa.
+
+## 7. Mistério inventado: a revelação tem de ser justa (aula 01)
+
+Na história inventada, a explicação vira revelação. Ela tem de dar sentido ao que já apareceu, e alguma pista tem
+de ter sido mostrada antes.
