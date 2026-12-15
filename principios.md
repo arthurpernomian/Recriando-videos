@@ -45,3 +45,14 @@ O movimento de cada tomada tem de já estar andando no primeiro quadro e ainda e
 - **Por quê:** a curva suave começa e termina parada. Se ela cabe exatamente dentro da tomada, a câmera freia em toda
   troca, e o vídeo "respira" quando deveria correr. No protótipo, isso derrubou a abertura para −19% de zoom por segundo;
   começando 0,4 s antes, foi para −41%, igual à referência [medido].
+
+## 9. Velocidade da voz: compare sílabas, não palavras (16/12/2026)
+
+Entre línguas, palavras por minuto enganam (em português as palavras são mais longas). Compare **sílabas por segundo**.
+O Rick's Clips fala 4,23 sílabas/s; o Jarnathan, 4,32 [medido]: já igual, só com pausas maiores. Para "acelerar", corte
+primeiro as pausas longas (aqui, acima de 0,38 s, a maior pausa da referência); acelerar a voz inteira a deixa robótica.
+
+## 10. O cenário tem de contar a história (16/12/2026)
+
+Um cenário bonito que não é o lugar da história não serve ("bonito e bem feito, mas não tem nada a ver" [usuário]). A
+lista de cenas vem antes do 3D e diz o lugar de cada fala.
