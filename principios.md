@@ -72,3 +72,15 @@ uns 40% da largura). Plano aberto só para mostrar onde estamos.
 
 **De onde veio:** teste privado do astronauta, prévia 1 (16/12/2026) [medido]: cenários fiéis, mas nos momentos 17,5 s,
 19,3 s e 28,0 s o original mostra o rosto de perto e a nossa mostrava plano médio; a sensação era de "câmera parada".
+
+## 13. Boneco que fala nunca fica parado: monte por partes
+
+**Regra:** o boneco é montado por partes (cabeça, olhos, sobrancelhas, boca, tronco, braços, pernas), cada uma animada sozinha.
+Quem fala: boca a cada sílaba, troca de cara a cada frase ou virada (no Rick's Clips, ~3 por segundo), braços mudando a cada
+~0,5 s, corpo balançando. Quem escuta: pisca, respira, reage de vez em quando.
+
+**Por quê:** num vídeo curto a piada está na cara e no gesto. Uma imagem inteira só pode ser trocada por outra; ela desliza,
+não se mexe. Isso parece "duro" mesmo com câmera e cenário bons.
+
+**De onde veio:** teste do astronauta, prévia 2 (16/12/2026) [medido]: com a câmera descontada, a área do boneco que muda por
+quadro foi 0,08–0,12 no original e 0,02–0,05 na nossa; o original tem movimento em 97–100% dos quadros, a nossa em 48–78%.
