@@ -3,7 +3,10 @@
 Criado em 15/12/2026. **Responda em português do Brasil, em linguagem simples.**
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo neste repositório.
-Ao começar, leia este arquivo e o `docs/PROXIMA_SESSAO.md` antes de qualquer trabalho.
+Ao começar, leia este arquivo, o `COLABORACAO.md` e o `docs/PROXIMA_SESSAO.md` antes de qualquer trabalho.
+
+**Duas sessões trabalham neste projeto ao mesmo tempo: a NUVEM e o LOCAL (o PC)** (15/12/2026) [usuário].
+Quem é quem, quem mexe em qual arquivo, tarefas e mensagens: `COLABORACAO.md`. Siga à risca; é o que evita conflito.
 
 ## Objetivo
 
@@ -28,7 +31,9 @@ O curso começou no repositório `arthurpernomian/Canal-Historias-Roblox` e pass
 - Não copiar história, falas, personagens, arte, música e voz das referências: só o jeito de fazer.
 - Vídeos de referência não entram no git (pesados); ficam no Drive ou no scratchpad.
 - Chaves e tokens nunca no chat nem no repositório.
-- Ao mudar de sessão: atualizar `docs/PROXIMA_SESSAO.md`, commit e push, e só então abrir a nova.
+- Ao mudar de sessão: atualizar o seu `coordenacao/estado-*.md` (e a NUVEM, o `docs/PROXIMA_SESSAO.md`), commit e
+  push, e só então abrir a nova.
+- Antes de todo push: `git pull --rebase`. Nunca `--force`.
 
 ## Ferramentas (copiadas do canal do Kromo em 15/12/2026)
 

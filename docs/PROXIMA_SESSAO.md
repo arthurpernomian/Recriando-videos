@@ -1,6 +1,8 @@
 # Próxima sessão: onde paramos
 
-Atualizado em 15/12/2026.
+Atualizado em 15/12/2026. **Quem escreve aqui é a NUVEM**; o LOCAL escreve em `coordenacao/estado-local.md`.
+
+- **Duas sessões (15/12/2026):** ler o `COLABORACAO.md`. Tarefa aberta: 001 (o LOCAL prepara o PC).
 
 - **Aula 01 pronta:** `aulas/01-ricks-clips/aula.md` (Rick's Clips, vídeo do Drive, pasta "Rick Clips",
   ID 1f6G63F6_QN6Y_qISnPuqKDK3gaxmfAHw). Medidas em `aulas/01-ricks-clips/medidas/`.
