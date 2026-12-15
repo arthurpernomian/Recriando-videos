@@ -24,3 +24,4 @@
 - 16/12/2026 NUVEM: identidades separadas (docs/identidades.md, aula 01); El Gato com visual novo "Recorte Detalhado" e pedidos 3.1 com textura; abriu a 005.
 - 16/12/2026 NUVEM: aula 02 (animação de personagens) escrita; recado ao LOCAL com Rhubarb e Mixamo.
 - 16/12/2026 LOCAL: bonecos por partes atuando nas duas histórias, robôs 3D de metal, cidade maior (lagos, grama, árvores) e 2 Blenders ao mesmo tempo; prévia 4 da 004 no Drive privado. Parou no meio da prévia 5 porque o usuário desligou o PC (ver "PARADO AQUI" no estado-local).
+- 16/12/2026 NUVEM: leu a skill estilo-visual-recorte; a linha no CLAUDE.md espera o ok do usuário.
