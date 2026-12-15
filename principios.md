@@ -49,10 +49,16 @@ O movimento de cada tomada tem de já estar andando no primeiro quadro e ainda e
 ## 9. Velocidade da voz: compare sílabas, não palavras (16/12/2026)
 
 Entre línguas, palavras por minuto enganam (em português as palavras são mais longas). Compare **sílabas por segundo**.
-O Rick's Clips fala 4,23 sílabas/s; o Jarnathan, 4,32 [medido]: já igual, só com pausas maiores. Para "acelerar", corte
+O Rick's Clips fala **4,45 sílabas/s** (contadas com dicionário de pronúncia; a primeira conta, 4,23, estava errada porque a ferramenta de hifenizar conta sílabas a menos em inglês) e o Jarnathan 4,32 antes do corte das pausas e 4,45 depois [medido]. Para "acelerar", corte
 primeiro as pausas longas (aqui, acima de 0,38 s, a maior pausa da referência); acelerar a voz inteira a deixa robótica.
 
 ## 10. O cenário tem de contar a história (16/12/2026)
 
 Um cenário bonito que não é o lugar da história não serve ("bonito e bem feito, mas não tem nada a ver" [usuário]). A
 lista de cenas vem antes do 3D e diz o lugar de cada fala.
+
+## 11. Traduzir para o mesmo tempo é adaptar, como na dublagem (16/12/2026)
+
+A tradução fiel do vídeo do astronauta deu 414 sílabas: 93 s na mesma velocidade, contra 61 s do original [medido].
+Para caber, encurte as frases mantendo cada informação e cada virada no lugar (ficou em 282 sílabas e 60,7 s, com a
+pergunta aos 32,9 s, igual ao original).
