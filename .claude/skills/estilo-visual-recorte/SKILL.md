@@ -85,6 +85,10 @@ Preencha os 9 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
   fusão de 0,3 s. Corte seco só no susto.
 - Boneco citado aparece **inteiro**. Só pode sair pela lateral quem a câmera está deixando para trás.
 
+## Legenda (16/12/2026, usuário)
+
+- **Pequena**, branca com contorno preto, 2 a 4 palavras por vez, embaixo do rosto. **Palavras de impacto ou importantes em vermelho.** Ferramenta: `3d/som/legenda.py`.
+
 ## Som (extremamente importante para o usuário)
 
 - **OBRIGATÓRIO em todo vídeo:** seguir o [guia de áudio](guia-de-audio.md) do usuário e a [receita de som](receita-de-som.md). Vídeo sem o som novo não está pronto.

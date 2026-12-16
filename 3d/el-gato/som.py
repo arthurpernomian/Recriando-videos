@@ -109,20 +109,20 @@ MUS.poe(braam('F1', 1.5), 14.95, .55)
 MUS.poe(braam('D1', 1.6), 15.90, .7)
 
 # D. 18,14–20,45: ele ri, e tudo sobe até faltar chão
-MUS.poe(subida(2.32, 'D3', 'D6'), 18.14, .95)
-ostinato(18.14, 20.42, ('D4', 'F4', 'A4', 'C#5'), .5, .9)
+MUS.poe(subida(2.12, 'D3', 'D6'), 18.14, .95)
+ostinato(18.14, 20.24, ('D4', 'F4', 'A4', 'C#5'), .5, .9)
 t, p = 18.14, B
-while t < 20.42:
-    u = (t - 18.14) / 2.3
+while t < 20.24:
+    u = (t - 18.14) / 2.1
     SECO.poe(caixa(.5 + .5 * u, .2), t, .34 + .30 * u)
     if u < .5:
         SECO.poe(tambor('D2'), t, .6)
     p = B / (1 if u < .30 else 2 if u < .62 else 4)
     t += p
 # silêncio de 20,45 a 20,72: o ar some antes do grito
-GRAVE.poe(desce(.95), 20.72, .95)
-SECO.poe(tambor('D2', 1.0, 1.6), 20.72, 1.1)
-MUS.poe(tambor('D2', 1.0, 1.6), 20.72, .6)
+GRAVE.poe(desce(.95), 20.72, .55)
+SECO.poe(tambor('D2', 1.0, .5), 20.72, .55)
+MUS.poe(tambor('D2', 1.0, 1.6), 21.68, .6)
 
 # E. 21,66–23,74: a luz pisca. A música morre; fica um fio
 MUS.poe(serras('C#5', 2.3, 4, .004, 2200, .5, .4) + serras('D5', 2.3, 4, .004, 2200, .5, .4), 21.62, .16)
@@ -293,10 +293,9 @@ for k, t in enumerate((16.80, 17.14, 17.48, 17.82)):
     fx(490, t, -4 + k)
 fx(427, 18.35, -9, ref='seco', de=6.9, ate=8.5, some=.3, entra=.05)
 # 4. o grito
-fx(1495, 20.55, -8, ref='fim', ate=1.1, some=.01)
-fx(2155, 20.73, -2, sala_=.4)
-fx(1143, 20.76, -6, de=.35, ate=2.0, some=.8)
-fx(2205, 21.06, -8, ref='ini', semi=-1, sala_=.6)
+fx(1495, 20.70, -8, ref='fim', ate=1.1, some=.01)
+fx(2155, 20.72, -9)
+fx(1143, 21.70, -8, de=.35, ate=2.0, some=.8)
 # 5. a luz pisca
 fx(2942, 21.68, -4)
 fx(1061, 21.80, 0, semi=-3, sala_=.6)
@@ -415,7 +414,33 @@ v = np.frombuffer(r, np.float32).reshape(-1, 2).astype(np.float64)
 v = filtro(v, 85, 'high')
 v = v + filtro(v, (2400, 6200), 'band') * .38 - filtro(v, (220, 420), 'band') * .16
 v = compressor(v / np.sqrt((v ** 2)[np.abs(v).max(1) > .02].mean()) * 10 ** (-19 / 20), -22, 3.2, .004, .09, ganho=4.5)
+# "E grita." vem 0,40 s antes, para o grito caber no corte da imagem
+i0, i1, anda_ = int(20.66 * SR), int(21.36 * SR), int(.40 * SR)
+pedaco = v[i0:i1].copy()
+v[i0:i1] = 0
+v[i0 - anda_:i1 - anda_] += pedaco
 VOZ.poe(v, 0)
+# o Léo grita "El Gato!" (ElevenLabs, voz Leo): sem o buraco entre as palavras e um pouco mais rápido
+r = subprocess.run(['ffmpeg', '-v', 'error', '-i', os.path.join(AQUI, '../../entregas/el-gato/voz/grito-2.mp3'), '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout
+g = np.frombuffer(r, np.float32).reshape(-1, 2).astype(np.float64)
+a, b_ = g[int(.10 * SR):int(.385 * SR)].copy(), g[int(.415 * SR):int(1.62 * SR)].copy()
+k = int(.012 * SR)
+a[-k:] *= np.linspace(1, 0, k)[:, None]
+b_[:k] *= np.linspace(0, 1, k)[:, None]
+g = np.vstack([a, b_])
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', '-', '-af', 'rubberband=tempo=1.22:formant=preserved', '-f', 'f32le', SAI + '.g'], input=g.astype(np.float32).tobytes(), check=True)
+g = np.fromfile(SAI + '.g', np.float32).reshape(-1, 2).astype(np.float64)
+os.remove(SAI + '.g')
+k = int(.22 * SR)
+g[-k:] *= np.linspace(1, 0, k)[:, None] ** 1.5
+g = compressor(filtro(g, 180, 'high') / np.abs(g).max(), -16, 3, .003, .08)
+g = g + filtro(g, (1800, 5200), 'band') * .55  # articulação à frente
+g = np.tanh(g * 1.8) * .80
+VOZ.poe(g, 20.735)
+EFE_SALA.poe(g, 20.735, .55)
+for k_, (dt, q) in enumerate(((.21, .30), (.42, .17), (.63, .09))):  # eco
+    EFE.poe(filtro(g, 2600) * (np.array([1, .35]) if k_ % 2 else np.array([.35, 1])), 20.735 + dt, q * 1.1)
+print('grito', round(len(g) / SR, 2), 's, até', round(20.735 + len(g) / SR, 2))
 n = int(D * SR)
 voz = VOZ.x[:n]
 
@@ -426,7 +451,7 @@ def corte(x):
 
 mus = corte(sala(MUS.x, 2.3, .30)) * .62 + corte(SECO.x) * .80
 # onde a música some de vez (silêncios da história)
-porta = curva(n, [(0, 0), (20.40, 0), (20.46, -60), (20.70, -60), (20.72, 0), (31.58, 0), (31.60, -50), (31.67, -50), (31.68, 0), (43.02, 0), (43.04, -60), (43.115, -60), (43.12, 0), (43.75, -3), (44.10, -40), (44.17, -40),
+porta = curva(n, [(0, 0), (20.22, 0), (20.28, -60), (20.70, -60), (20.72, 0), (31.58, 0), (31.60, -50), (31.67, -50), (31.68, 0), (43.02, 0), (43.04, -60), (43.115, -60), (43.12, 0), (43.75, -3), (44.10, -40), (44.17, -40),
                   (44.18, 0), (50.20, 0), (50.23, -50), (50.33, -50), (50.34, 0), (60.62, 0), (60.64, -50), (60.71, -50), (60.72, 0), (62.0, 0), (62.12, -30), (62.5, -60)])[:, None]
 mus *= porta
 # pratos: abrem os momentos grandes

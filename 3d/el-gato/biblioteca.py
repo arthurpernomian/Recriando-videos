@@ -33,7 +33,7 @@ if __name__ == '__main__':
     bib, tmp = sys.argv[1:3]
     os.makedirs(tmp, exist_ok=True)
     Image.open(os.path.join(bib, 'referencia-estilo.png')).save(os.path.join(tmp, 'manequim.png'))
-    f = {**fichas.PADRAO, 'cabeca_w': fichas.PADRAO['cabeca_w'], 'cabeca_alta': 1, 'png': 'manequim'}
+    f = {**fichas.PADRAO, 'png': 'manequim'}
     pecas = partes.carregar(f, tmp)
 
     def pose(cara, e='solto', d='solto', t=1.0, **op):

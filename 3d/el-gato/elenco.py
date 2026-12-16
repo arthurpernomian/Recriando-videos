@@ -21,7 +21,9 @@ ATORES = {
         (10, 'confiante', dict(**SACO(AZUL), e='aberto', d='aberto')), (12.1, 'sorriso'), (12.9, 'riso', dict(e='joelho', d='aberto')),
         (13.7, 'nervoso', dict(e='joelho', d='cabeca')), (14.6, 'amarelo', dict(olhar=(-14, 0))), (15.4, 'nervoso', dict(olhar=(14, 0), d='boca')), (16.4, 'espanto', dict(olhar=None, e='ombros', d='ombros')),
         (17.3, 'nervoso', dict(e='joelho', d='joelho', olhar=(0, 6))), (18.14, 'riso', dict(e='ombros', d='ombros', olhar=None)), (18.8, 'sorriso', dict(e='aberto', d='aberto')), (19.6, 'deboche'), (20.2, 'confiante'),
-        (20.72, 'grito', dict(e='cima', d='cima', treme=1, cabeca=(0, -10, 0))), (21.66, 'susto', dict(e='susto', d='susto', treme=.2, cabeca=None)), (23.4, 'espanto', dict(treme=0, e='joelho', olhar=(-10, 12))),
+        (20.50, 'grito', dict(e='ombros', d='ombros', boca='gritoF', cabeca=(0, 18, 0))), (20.72, 'grito', dict(e='cima', d='cima', treme=1, cabeca=(0, -10, 0), boca='gritoE')),
+        (20.93, 'grito', dict(boca='gritoF')), (21.00, 'grito', dict(boca='grito')), (21.22, 'grito', dict(boca='gritoF')), (21.27, 'grito', dict(boca='gritoO')),
+        (21.66, 'susto', dict(e='susto', d='susto', treme=.2, cabeca=None, boca=None)), (23.4, 'espanto', dict(treme=0, e='joelho', olhar=(-10, 12))),
         (24.6, 'nervoso', dict(olhar=(10, 16), cabeca=(0, 12, 0))), (26.4, 'susto', dict(olhar=(14, 12), e='boca', d='boca')), (27.4, 'espanto', dict(olhar=(-16, 0), cabeca=None))]),
     'amigo_1': dict(quem='amigo_1', aparece=[(11, 35)], pulos=[14.0, 21.7, 22.5, 22.85, 23.15, 31.7], roteiro=[
         (10, 'sorriso', dict(**SACO(VERM), olhar=(14, 0))), (12.7, 'riso', dict(d='joelho')), (13.9, 'riso', dict(d='aponta')), (15.5, 'deboche', dict(d='joelho')), (16.2, 'confiante', dict(d='apontacima')), (17.4, 'deboche', dict(d='aberto')),

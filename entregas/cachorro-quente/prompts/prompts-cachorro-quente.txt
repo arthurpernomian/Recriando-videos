@@ -1,186 +1,113 @@
-CACHORRO-QUENTE: pedidos de imagem, versão final
-Esta versão SUBSTITUI todas as anteriores. Apague os moldes antigos.
+CACHORRO-QUENTE: pedidos de imagem (VERSÃO 5, jeito novo)
 
-COMO FAZER
-1. Abra uma conversa nova no ChatGPT.
-2. Gere primeiro só o P01-beto, anexando a referencia-estilo.png.
-3. Mande o P01-beto aqui. Eu confiro antes de você gerar os outros.
-4. Nos outros, anexe a referência indicada E a imagem P01-beto aprovada.
-5. Um pedido por vez. Salve com o nome do pedido (ex.: P02-lucas-chapeiro.png).
+ANTES DE TUDO: apague da pasta Downloads os pacotes antigos (v1, v2, v3, v4 e "final").
+Agora o ChatGPT não inventa o boneco: ele EDITA uma imagem que você já aprovou.
 
-SE SAIR ERRADO, responda no ChatGPT:
-- formato errado: "use exatamente o formato e as proporções da imagem de referência, só troque o personagem e a roupa"
-- roupa simples: "mantenha o formato e capriche na roupa: trama do tecido, costuras, dobras, botões e objetos no bolso bem visíveis"
-- com rosto ou braços: "a mesma imagem, sem rosto e sem braços"
+COMO FAZER, para cada personagem:
+1. Abra uma conversa NOVA no ChatGPT (uma conversa por personagem).
+2. Anexe só a imagem base.png.
+3. Cole o pedido inteiro.
+4. Salve com o nome do pedido (ex.: P01-beto.png).
 
-LISTA
-[ ] P01-beto  (anexar: referencia-estilo.png)
-[ ] P02-lucas-chapeiro  (anexar: referencia-estilo.png + P01-beto)
-[ ] P03-marcao-ajudante  (anexar: referencia-forte.png + P01-beto)
-[ ] P04-medica  (anexar: referencia-estilo.png + P01-beto)
-[ ] P05-beto-gravido  (anexar: referencia-estilo.png + P01-beto)
-[ ] P06-bebe-espatula  (anexar: referencia-estilo.png + P01-beto)
-[ ] P07-bebe-maionese  (anexar: referencia-estilo.png + P01-beto)
+Comece pelo P01-beto e mande aqui antes de fazer os outros.
+No P05, anexe a imagem P01-beto pronta no lugar da base.png.
+
+SE ESTICAR, responda: "você mudou o formato. Refaça com a roupa larga e curta, do mesmo tamanho exato da imagem que anexei".
 
 
-===== PEDIDO P01-beto =====
-ANEXAR: referencia-estilo.png
+===== P01-beto =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Beto, homem adulto de uns 30 anos, comilão e simpático.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo castanho-escuro liso e curto, bagunçado, com mechas bem definidas e fios visíveis.
+TROQUE SÓ ISTO:
+- Cabelo: castanho-escuro, liso, curto e bagunçado.
+- Roupa: camisa havaiana azul-turquesa com folhas de palmeira, flores amarelas e abacaxis, aberta sobre uma camiseta branca com uma manchinha de ketchup; botões de coco; guardanapo amassado no bolso do peito; embaixo, a barra de uma bermuda jeans com cinto de couro marrom.
 
-TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Camisa havaiana de algodão leve, azul-turquesa, aberta na frente, com estampa de folhas de palmeira, hibiscos amarelos e abacaxis.
-- Por baixo, camiseta branca canelada, com uma manchinha de ketchup.
-- Gola da camisa dobrada, vista por dentro, com forro mais claro.
-- Bolso no peito com um guardanapo de papel amassado para fora.
-- 4 botões de casca de coco; um deles quase caindo, preso por um fio.
-- Bermuda jeans aparecendo embaixo, com cinto de couro marrom gasto e fivela de metal.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P02-lucas-chapeiro =====
-ANEXAR: referencia-estilo.png e a imagem P01-beto
+===== P02-lucas-chapeiro =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Lucas, homem adulto de uns 25 anos, chapeiro de lanchonete.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo loiro liso e curto saindo por baixo de um chapéu branco de cozinheiro, baixo, de tecido amassado com pregas e costura na faixa.
+TROQUE SÓ ISTO:
+- Cabelo: loiro, liso e curto, embaixo de um chapéu branco de cozinheiro, baixo e amassado.
+- Roupa: camiseta vermelha e avental branco de lona com alças de couro e rebites; manchas de mostarda e ketchup; pegador de metal no bolso; pano de prato xadrez vermelho na cintura.
 
-TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Camiseta vermelha de malha, com gola canelada.
-- Avental branco de lona grossa, com alças de couro caramelo, ilhoses e rebites de metal.
-- Manchas de mostarda, ketchup e gordura, com respingos.
-- Bolso frontal grande com um pegador de metal e um termômetro de cozinha.
-- Pano de prato xadrez vermelho e branco pendurado na cintura.
-- Laço do avental aparecendo na lateral.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P03-marcao-ajudante =====
-ANEXAR: referencia-forte.png e a imagem P01-beto
+===== P03-marcao-ajudante =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Marcão, homem adulto de uns 40 anos, grandalhão e musculoso, ajudante de lanchonete.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-forte.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curto, com uma bandana verde-escura de tecido, com nó e dobras, amarrada na testa.
+TROQUE SÓ ISTO:
+- Cabelo: preto, liso e curto, com uma bandana verde-escura amarrada na testa.
+- Roupa: camiseta preta desbotada e avental de couro verde-escuro com riscos de uso, fivelas de latão, uma espátula no cinto e uma corrente dourada grossa. Só neste personagem, deixe a roupa uns 30% mais larga nos ombros, de homem forte.
 
-TRONCO: largo e forte como o da referência, ombros e peito grandes. Musculoso, sem esticar. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Camiseta preta esticada nos músculos do peito, com desbotado e costura reforçada.
-- Avental de couro verde-escuro, grosso, com riscos, marcas de uso e pesponto creme.
-- Alças largas com fivelas de latão.
-- Cinto de ferramentas com uma espátula, uma faca de pão e um abridor.
-- Corrente dourada grossa com brilho em cada elo.
-- Bolso remendado com um retalho de tecido diferente.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P04-medica =====
-ANEXAR: referencia-estilo.png e a imagem P01-beto
+===== P04-medica =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: uma médica adulta de uns 45 anos.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso preso, com touca cirúrgica azul-clara de tecido, com pregas, elástico e fios soltos na testa.
+TROQUE SÓ ISTO:
+- Cabelo: preto e liso, preso, com touca de hospital azul-clara.
+- Roupa: jaleco branco abotoado sobre blusa azul-clara com decote em V; estetoscópio azul-marinho; canetas coloridas e uma lanterninha no bolso.
 
-TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Jaleco branco de sarja, com lapela larga, abotoado, com vincos de passado a ferro.
-- Por baixo, blusa de hospital azul-clara com decote em V.
-- Estetoscópio de borracha azul-marinho com peças de metal polido.
-- Bolso com 3 canetas coloridas, uma lanterninha e um crachá de plástico em branco.
-- Botões de madrepérola com brilho.
-- Faixa do jaleco na cintura, com fivela.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P05-beto-gravido =====
-ANEXAR: referencia-estilo.png e a imagem P01-beto
+===== P05-beto-gravido =====
+ANEXAR: P01-beto.png (a que você já fez)
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: o MESMO Beto da imagem P01-beto, com uma barriga enorme e cômica.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Igual à do P01, com o cabelo mais bagunçado.
+TROQUE SÓ ISTO:
+- Cabelo: igual ao da imagem P01-beto, mais bagunçado.
+- Roupa: a mesma camisa havaiana do P01-beto, com uma barriga enorme e redonda por baixo, esticando os botões; um botão voando; embaixo, o cós de uma calça de moletom cinza com cordão. Só neste personagem, a barriga pode passar da largura da roupa original.
 
-TRONCO: o mesmo tronco do Beto, com uma barriga redonda e enorme saindo para a frente e para os lados, toda coberta pela roupa. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- A mesma camisa havaiana turquesa do P01, esticada ao máximo, com rugas saindo dos botões.
-- Um botão voando, outro preso por um fio.
-- A camiseta branca canelada esticada na barriga, com mancha de mostarda.
-- Cós elástico de calça de moletom cinza no lugar do jeans, com cordão.
-- Um pacotinho de batata frita no bolso do peito.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P06-bebe-espatula =====
-ANEXAR: referencia-estilo.png e a imagem P01-beto
+===== P06-bebe-espatula =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: um bebê de desenho animado, sério e engraçado.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Tufinho de cabelo loiro liso e mini chapéu branco de cozinheiro, com pregas.
+TROQUE SÓ ISTO:
+- Cabelo: um tufinho loiro e liso, com um mini chapéu branco de cozinheiro.
+- Roupa: uma manta de flanela xadrez vermelha e branca enrolada em volta do corpo de um bebê, com dobras fundas, alfinete dourado e um babador com uma salsicha bordada. Só neste personagem, faça a manta com a metade do tamanho da roupa original.
 
-TRONCO: pequeno, de bebê enrolado na manta, com metade do tamanho do tronco da referência. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Bebê todo enrolado numa manta de flanela xadrez vermelha e branca, felpuda.
-- Voltas da manta sobrepostas, com dobras fundas e franja na ponta.
-- Alfinete de segurança dourado prendendo a manta.
-- Babador de algodão com uma salsicha bordada e barra de crochê.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
 
 
-===== PEDIDO P07-bebe-maionese =====
-ANEXAR: referencia-estilo.png e a imagem P01-beto
+===== P07-bebe-maionese =====
+ANEXAR: base.png
 
-Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: um bebê de desenho animado, fortinho e engraçado.
+Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
 
-REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
+NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
 
-CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curtinho, com mini bandana verde de nó.
+TROQUE SÓ ISTO:
+- Cabelo: preto, liso e curtinho, com uma mini bandana verde.
+- Roupa: uma manta de tricô verde-escura enrolada em volta do corpo de um bebê gordinho, com dobras fundas, alfinete prateado e um babador com um pote bordado. Só neste personagem, faça a manta com a metade do tamanho da roupa original.
 
-TRONCO: pequeno e gordinho, de bebê enrolado na manta, com metade do tamanho do tronco da referência. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
-
-ROUPA RICA EM DETALHES (a parte mais importante da imagem):
-- Bebê todo enrolado numa manta verde-escura de lã grossa, de tricô com pontos grandes.
-- Voltas da manta sobrepostas, com dobras fundas e barra de couro costurada.
-- Alfinete de segurança prateado prendendo a manta.
-- Babador de algodão creme com um pote bordado e uma mini corrente dourada.
-Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
-
-CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
-FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Alta resolução. Nenhum texto, letra, número ou logo.
+Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.

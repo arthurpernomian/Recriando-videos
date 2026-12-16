@@ -78,13 +78,13 @@ Mudou o boneco? Rodar `atuar.py` de novo antes do render.
 
 ## Modelo do pedido de imagem (um por personagem)
 
-Modelo completo: `entregas/cachorro-quente/prompts/`. Trocar só o personagem, o cabelo e a lista da roupa.
-- **Anexar sempre a referência de estilo** (`biblioteca/referencia-estilo.png`; para forte, `referencia-forte.png`). O ChatGPT segue formato e textura vendo, não lendo.
-  Do 2º pedido em diante, também a 1ª imagem aprovada.
-- Não escrever "círculo", "redondo" ou "cápsula": o boneco sai uma bola. Também não pedir corpo "esticado" ou "comprido".
-- Roupa em lista, 5 ou 6 linhas, cada uma com peça + material + detalhe. É o que traz a textura.
-- Pedir primeiro só o 1º personagem e conferir formato e roupa antes dos outros.
-- No `elenco.py`: `from fichas import PADRAO, FORTE` e `'beto': dict(PADRAO, png='P01-beto')`. Com óculos, ajustar `olhos` até o olho cair no meio da lente.
+**Não descrever o formato: mandar EDITAR uma imagem aprovada.** Descrever ("ovo", "cápsula", "comprido", até "não esticar") fez o ChatGPT errar 4 vezes seguidas.
+Modelo pronto: `entregas/cachorro-quente/prompts/prompts-cachorro-quente.txt`.
+- Anexar só `biblioteca/referencia-estilo.png` e pedir "edite a imagem em anexo", dizendo o que **não muda** (tamanho, formato, largura, altura, posição, contorno, rosto vazio,
+  fundo) e, em duas linhas, o que **troca**: cabelo e roupa.
+- Uma conversa nova por personagem. Variação de corpo (forte, grávido, bebê) em uma frase só, no fim da linha da roupa.
+- Roupa com 4 a 6 detalhes concretos. Pedir primeiro só o 1º personagem e conferir.
+- O resto do formato é meu: `from fichas import PADRAO, FORTE` e `'beto': dict(PADRAO, png='P01-beto')` (a cabeça menor sai daqui, não do ChatGPT).
 
 ## Defeitos que já aconteceram
 

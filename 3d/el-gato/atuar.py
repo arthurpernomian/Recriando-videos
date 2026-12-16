@@ -346,6 +346,15 @@ def boca(d, b, M, y=96):
     elif b == 'grito':
         d.cheio(oval(0, y + 2, 74, 62), M)
         d.cheio(oval(0, y + 36, 42, 21), M, LING)
+    elif b == 'gritoE':  # grito na letra E: boca esticada para os lados, dentes de cima
+        d.cheio(oval(0, y + 2, 88, 42), M)
+        d.cheio([(-66, y - 25), (66, y - 25), (58, y - 8), (-58, y - 8)], M, DENTE)
+        d.cheio(oval(0, y + 26, 46, 14), M, LING)
+    elif b == 'gritoO':  # grito na letra O
+        d.cheio(oval(0, y + 4, 50, 62), M)
+        d.cheio(oval(0, y + 42, 28, 18), M, LING)
+    elif b == 'gritoF':
+        d.cheio(oval(0, y + 2, 52, 17), M)
     elif b == 'gritodentes':
         dentes(d, oval(0, y + 4, 78, 54), M, -78, 78, y - 50, y + 58, 5)
     elif b == 'dentes':

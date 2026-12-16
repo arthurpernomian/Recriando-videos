@@ -5,7 +5,7 @@ Olhe a folha **antes** de fazer aquela parte e compare o resultado com ela. Tudo
 | Folha | Olhe quando | O que tem de bater |
 |---|---|---|
 | [corpo.jpg](corpo.jpg) | pedir ou montar personagem | **o alvo:** esse corpo, essa cabeça e essa textura de roupa; forte = tronco, braços e pernas maiores |
-| `referencia-estilo.png` e `referencia-forte.png` | pedir imagem de personagem | anexar no pedido do ChatGPT |
+| `referencia-estilo.png` | pedir imagem de personagem | anexar no ChatGPT e mandar **editar**, sem descrever formato |
 | [caras.jpg](caras.jpg) | escrever a atuação | 20 caras; o nome embaixo é o que vai no `elenco.py` |
 | [gestos.jpg](gestos.jpg) | escrever a atuação | 16 gestos; idem |
 | [luz.jpg](luz.jpg) | iluminar um lugar | parecer com o lado CERTO; se parecer com o ERRADO, refazer |
