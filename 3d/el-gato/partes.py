@@ -112,6 +112,7 @@ def tronco(p, f):
         p = chapar(p)
         p[..., :3] = np.clip(p[..., :3] * s[..., None], 0, 255)
     lw, lh = f.get('tronco', (306, 350))
+    meio = max(200, int(lw / 2) + 30)
     if f.get('tipo') == 'costas':  # costas lisas: some com o zíper, os cordões e o bolso da frente
         p = p.copy()
         y0, y1, x0, x1 = int(h * .10), int(h * .86), int(w * .16), int(w * .84)
@@ -121,7 +122,7 @@ def tronco(p, f):
         m = cv2.GaussianBlur(m, (0, 0), w * .03)[..., None]
         p[..., :3] = p[..., :3] * (1 - m) + cor * m
         cv2.line(p, (w // 2, int(h * .14)), (w // 2, int(h * .84)), (14, 12, 12, 255), 6, cv2.LINE_AA)
-    return encaixar(p if f.get('textura') or f.get('volume') else chapar(p), [[lw / w, 0, 200 - lw / 2], [0, lh / h, 40]], (400, max(480, int(lh) + 100)))
+    return encaixar(p if f.get('textura') or f.get('volume') else chapar(p), [[lw / w, 0, meio - lw / 2], [0, lh / h, 40]], (2 * meio, max(480, int(lh) + 100)))
 
 
 def objetos(caminho, nomes, alturas):
@@ -136,7 +137,7 @@ def objetos(caminho, nomes, alturas):
 def carregar(f, pasta):
     c, t = separar(ler(os.path.join(pasta, f['png'] + '.png')))
     cab, rosto = cabeca(c, f)
-    out = {'cabeca': cab, 'rosto': rosto, 'tronco': tronco(t, f)}
+    out = {'cabeca': cab, 'rosto': rosto, 'tronco': tronco(t, f), 'meio': max(200, int(f.get('tronco', (306, 350))[0] / 2) + 30)}
     for arq, nomes, alts in f.get('objetos', ()):
         out.update(objetos(os.path.join(pasta, arq + '.png'), nomes, alts))
     return out

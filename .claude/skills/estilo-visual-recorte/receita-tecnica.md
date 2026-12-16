@@ -79,12 +79,12 @@ Mudou o boneco? Rodar `atuar.py` de novo antes do render.
 ## Modelo do pedido de imagem (um por personagem)
 
 Modelo completo, com os moldes: `entregas/cachorro-quente/prompts/` (o .txt e a pasta `moldes/`). Trocar só o personagem, o molde e a frase do formato do tronco.
-- Sempre anexar o molde (`molde-adulto`, `molde-marcao` para forte, `molde-gravido`, `molde-bebe`); do 2º pedido em diante, também a 1ª imagem aprovada.
+- Sempre anexar o molde (`molde-padrao`, `molde-forte`, `molde-gravido`, `molde-bebe`); do 2º pedido em diante, também a 1ª imagem aprovada.
 - **Nunca escrever "círculo", "redondo", "cápsula" ou "mais largo que alto" para a cabeça:** foi isso que fez os bonecos saírem como bolas.
-- Pedir primeiro só o 1º personagem e conferir o formato antes dos outros.
-- Ficha do formato oval (testada com o `molde-adulto`):
-  `dict(png='...', textura=True, forte=1, cabeca_w=318, tronco=(232, 520), quadril=880, perna_x=48, ombro_x=88, olhos=(64, 4))`.
-  Nos outros moldes, mudar só `tronco` (largura, altura), `quadril` (378 + altura - 18) e `ombro_x` (metade da largura do ombro).
+- Roupa em lista, 5 ou 6 linhas, cada uma com peça + material + detalhe. É o que traz a textura.
+- Pedir primeiro só o 1º personagem e conferir formato e roupa antes dos outros.
+- Fichas prontas e testadas: `vestir.PADRAO` e `vestir.FORTE` (`dict(vestir.PADRAO, png='P01-beto')`). Com óculos: `olhos=(70, -44), sobe_sob=12`.
+- Imagem que veio redonda, mas com roupa boa, dá para aproveitar: `vestir.vestir(origem, saida, 'padrao' ou 'forte')` encaixa a roupa no corpo certo.
 
 ## Defeitos que já aconteceram
 

@@ -4,7 +4,8 @@ Olhe a folha **antes** de fazer aquela parte e compare o resultado com ela. Tudo
 
 | Folha | Olhe quando | O que tem de bater |
 |---|---|---|
-| [moldes.jpg](moldes.jpg) e `moldes/` | pedir imagem de personagem | ovo em pé e corpo fino; anexar o PNG do molde no pedido |
+| [corpo.jpg](corpo.jpg) | pedir ou montar personagem | **o alvo:** cabeça pequena, ombro largo que afina, roupa com essa textura; forte = tudo maior |
+| [moldes.jpg](moldes.jpg) e `moldes/` | pedir imagem de personagem | anexar o PNG do molde no pedido |
 | [caras.jpg](caras.jpg) | escrever a atuação | 20 caras; o nome embaixo é o que vai no `elenco.py` |
 | [gestos.jpg](gestos.jpg) | escrever a atuação | 16 gestos; idem |
 | [luz.jpg](luz.jpg) | iluminar um lugar | parecer com o lado CERTO; se parecer com o ERRADO, refazer |
@@ -18,4 +19,4 @@ Olhe a folha **antes** de fazer aquela parte e compare o resultado com ela. Tudo
 dizendo o que foi aprovado e a data. Quando reclamar, guardar o par errado/certo, como em `luz.jpg`.
 
 **Refazer as folhas** (mudou uma cara, gesto ou material), dentro de `3d/el-gato/`: `biblioteca.py` (caras e gestos), depois `biblioteca_cena.py` no Blender
-e `biblioteca_folhas.py`. O manequim `OVAL` do `biblioteca.py` tem as medidas da ficha para o formato oval.
+e `biblioteca_folhas.py`. O manequim é `manequim-padrao.png`, com a ficha `vestir.PADRAO`.

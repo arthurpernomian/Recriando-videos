@@ -155,7 +155,8 @@ class Ator:
         frente = []
         for lado, q, p in (('l', -1, g[0]), ('r', 1, g[1])):
             mx, my, cx, cy, fr = BRACOS[p]
-            n[lado + 'mx'], n[lado + 'my'] = q * mx + b['px'] * v, my + b['py'] * v + 4 * resp * v
+            al = s.f.get('alcance', 1) if mx > 100 else 1  # braço mais comprido nos fortes
+            n[lado + 'mx'], n[lado + 'my'] = q * mx * al + b['px'] * v, my + b['py'] * v + 4 * resp * v
             n[lado + 'cx'], n[lado + 'cy'] = q * cx, cy
             frente.append(fr)
         P = PERNAS[op.get('pernas', 'pe')]
@@ -393,6 +394,7 @@ def rosto(d, n, c, M, f):
 
 def desenhar(n, c, f, pecas, e):
     d = Pincel(e)
+    MEMBRO = f.get('membro', 29)  # grossura de braço e perna: personagem forte usa 40 a 46
     G = mover(n['ox'], n['oy']) @ mover(0, 700) @ rot(n['giro']) @ mover(0, -700)
     Ti = mover(n['bx'], n['by']) @ mover(0, 740) @ rot(n['lean']) @ mover(0, -740)  # tronco, no espaço do corpo
     k = f.get('forte', 1) if c['pernas'] == 'pe' else 1  # corpo mais cheio e pernas mais curtas
@@ -414,7 +416,7 @@ def desenhar(n, c, f, pecas, e):
         d.linha(curva(o, k, m), G, MEMBRO)
         d.cheio(oval(m[0], m[1], MEMBRO * .95, MEMBRO * .95), G)
         if f.get('textura'):  # brilho no braço e na mão: dá volume
-            d.linha([(x - 6, y - 5) for x, y in curva(o, k, m)], G, 6, BRILHO)
+            d.linha([(x - 6, y - 5) for x, y in curva(o, k, m)], G, MEMBRO * .21, BRILHO)
             d.cheio(oval(m[0] - 8, m[1] - 8, 8, 7), G, BRILHO)
 
     if c['pernas'] != 'saco':
@@ -424,11 +426,11 @@ def desenhar(n, c, f, pecas, e):
             d.linha(curva(o, k, p), G, MEMBRO)
             d.linha([p, (p[0] + q * 34, p[1] + 5)], G, MEMBRO)
             if f.get('textura'):
-                d.linha([(x - 6, y) for x, y in curva(o, k, p)], G, 6, BRILHO)
+                d.linha([(x - 6, y) for x, y in curva(o, k, p)], G, MEMBRO * .21, BRILHO)
     for i, (lado, q) in enumerate((('l', -1), ('r', 1))):
         if c['braco'][i] and not c['frente'][i]:
             braco(lado, q)
-    d.peca(pecas['tronco'], (200, 40), T @ mover(0, 378))
+    d.peca(pecas['tronco'], (pecas['meio'], 40), T @ mover(0, 378))
     if c['saco']:
         tipo, cor = c['saco']
         B = G @ mover(n['bx'] * .4, 0)

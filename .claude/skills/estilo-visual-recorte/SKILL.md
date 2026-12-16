@@ -37,12 +37,12 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 
 - **Do ChatGPT vem só:** cabeça **sem rosto** + tronco com a roupa, 2 peças por imagem, PNG transparente. O usuário gera; eu escrevo o
   pedido completo (modelo na receita). Rosto, braços, pernas e animação são meus.
-- **Formato (16/12/2026, usuário): ovais, finos e esticados, nunca bola.** Cabeça branca em **ovo em pé** (~1,45 vez mais alta que larga), com contorno
-  levemente irregular, nunca um círculo; tronco comprido e estreito (~2,5 vezes mais alto que largo). Todo pedido leva o **molde** desenhado em anexo.
-- **Aparência:** braços e pernas pretos e grossos com mão redonda;
-  contorno **preto puro e grosso**; sem nariz.
-- **Roupa e cabelo com textura, detalhe e volume:** corpo roliço (escuro nos lados, fio de brilho), rosto com sombra suave embaixo.
-  Só fica chapado em cópia fiel de um original chapado.
+- **Corpo padrão (16/12/2026, usuário):** **cabeça pequena** em ovo em pé (~1,4 vez mais alta que larga, mais estreita que os ombros), nunca bola; **tronco de ombro
+  largo que afina** até a cintura, quase 2 vezes mais alto que largo. Todo pedido leva o **molde** em anexo.
+- **Personagem forte:** aumentar junto **tronco, braços e pernas** (`FORTE` em `vestir.py`), nunca só o tronco; a cabeça fica igual.
+- **Roupa rica é obrigatória:** 5 ou 6 peças e detalhes descritos no pedido (tecido, costura, botão, bolso com objeto, desgaste, mancha), com textura real do
+  material. Roupa chapada ou genérica = refazer.
+- Braços e pernas pretos e grossos com mão redonda; contorno **preto puro e grosso**; sem nariz; corpo roliço e rosto com sombra suave embaixo.
 - **Menina e mulher:** cabelo liso. Roupas comuns da história, sem marca nem texto.
 - **Pessoa real** (foto enviada): entra intacta, nunca riscada nem deformada; lembrar da autorização antes de publicar.
 - **Robô, carro, monstro e objeto que age:** 3D de verdade, com juntas e sombra. Nunca cartão nem imagem plana.
