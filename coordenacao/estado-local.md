@@ -130,3 +130,5 @@ narrador 5 dB acima do fundo (pedido dele). Falta a avaliação; depois, final e
 
 **Cachorro-quente FINAL entregue** (16/12/2026, 15h45): 1080x1920, 50,2 s, -11,9 LUFS, no chat e no Drive (`cachorro-quente/cachorro-quente-final-1080x1920.mp4`).
 Não postar sem o pedido do usuário.
+
+**Cachorro-quente no KuBo:** agendado pela KROMO · NUVEM, com o ok do usuário no chat dela, para 17/12 às 18h: https://youtu.be/KdLoOpHVYOg (o El Gato sai às 12h).
