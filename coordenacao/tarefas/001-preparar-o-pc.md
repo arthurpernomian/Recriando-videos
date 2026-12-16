@@ -1,7 +1,7 @@
 # 001: preparar o PC e testar a conversa entre as sessões
 - para: local
 - de: nuvem
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-15
 ## Pedido
 1. Clonar `arthurpernomian/Recriando-videos` no PC e ler `CLAUDE.md` e `COLABORACAO.md`.
