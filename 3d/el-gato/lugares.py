@@ -3,9 +3,14 @@ import math
 import random
 
 import kit as K
+import materiais as T
 import mundo
 import robo3d as R
-from kit import barra, brilho, caixa, esfera, liso, modelo, mostrar, mover, placa, textura
+from kit import barra, brilho, caixa, esfera, modelo, mostrar, mover, placa, textura
+
+def liso(*a, **k):
+    return T.vivo(K.liso(*a, **k))
+
 
 F = 0.12  # altura da calçada, dos quintais e do piso da casa
 PRETO = (0.006, 0.006, 0.008)
@@ -14,7 +19,7 @@ PRETO = (0.006, 0.006, 0.008)
 # ====================================================== CARRO PRETO
 def carro(pai):
     """Sedã preto oco (dá para filmar por dentro). Frente em +X local; origem no chão, no meio."""
-    tinta, escuro, borr = liso(PRETO, 0.25, 0.0, 1.0), liso((0.03, 0.03, 0.035), 0.8), liso((0.012, 0.012, 0.012), 0.9)
+    tinta, escuro, borr = K.liso(PRETO, 0.25, 0.0, 1.0), liso((0.03, 0.03, 0.035), 0.8), liso((0.012, 0.012, 0.012), 0.9)
     cromo, banco = liso((0.75, 0.75, 0.78), 0.2, 1.0), liso((0.16, 0.05, 0.05), 0.7)
     base = K.prisma('lataria', [(-2.2, .36), (-2.25, .6), (-2.2, .88), (-2.05, .97), (-1.4, 1.0), (.98, .98), (1.95, .86), (2.2, .74), (2.25, .55), (2.2, .36)],
                     'y', -.9, .9, tinta, pai)
@@ -280,12 +285,15 @@ def cidade():
     lz = K.vazio('luz_da_sala', (-1.7, 13.0, 1.7))
     ls = K.lampada('POINT', (-1.7, 13.0, 1.66), 95, (1, .78, .52), tam=.12, alcance=9, nome='lampada_da_sala')
     K.energia(ls, [(0, 95), (22.45, 0), (22.62, 95), (22.8, 0), (23.1, 95), (23.4, 22), (28.2, 5), (30.8, 30)])
+    # luar entrando pela janela da sala: desenha os caixilhos no tapete e na parede
+    T.recorte((-2.9, 5.6, 4.4), (-1.7, 13.6, .3), 900, (.45, .6, 1), [], [(0, -3, 0, 3, .14), (-3, .1, 3, .1, .14)], 40, energia=[(0, 700), (28.2, 1400)])
+    T.sonda((-1.7, 12.8, 1.3), 5)
     enc = K.lampada('AREA', (-1.7, 9.6, 2.5), 26, (.75, .82, 1), (-1.7, 14, .5), 2.0, alcance=9, nome='enchimento_sala')
     K.energia(enc, [(0, 26), (22.45, 5), (22.62, 26), (22.8, 5), (23.1, 26), (23.4, 9), (30.8, 22)])
     K.boneco('leo_sala', 'leo-sentado', .95, (-1.7, 14.15, F + .03), aparece=[(11, 28.26)], sombra_luz=K.vazio('lz', (-1.7, 11, 1.7)),
              caras=[(11, 'confiante'), (15.5, 'nervoso'), (18.14, 'rindo'), (20.72, 'gritando'), (21.66, 'assustado')])
-    K.boneco('amigo_1', 'amigo-1', .95, (-3.25, 13.2, F + .03), aparece=[(11, 34.8)], sombra_luz=lz)
-    K.boneco('amigo_2', 'amigo-2', .95, (-.15, 13.2, F + .03), aparece=[(11, 28.26)], sombra_luz=lz)
+    K.boneco('amigo_1', 'amigo-1', .95, (-2.85, 13.45, F + .03), aparece=[(11, 34.8)], sombra_luz=lz)
+    K.boneco('amigo_2', 'amigo-2', .95, (-.55, 13.45, F + .03), aparece=[(11, 28.26)], sombra_luz=lz)
     # a garrafa gira e para apontando para o Léo
     g = K.vazio('garrafa', (-1.7, 12.9, F + .085))
     vd = liso((.05, .35, .12), .12, 0, .5)
@@ -428,8 +436,8 @@ TOMADAS_CIDADE = [
 
 # ====================================================== ESCOLA
 def escola():
-    K.ceu('lilienstein', 1.0, 100)
-    par, faixa, teto = liso((.86, .82, .66), .9), liso((.25, .52, .50), .8), brilho((.8, .78, .7), .6)
+    K.ceu('lilienstein', .55, 100)
+    par, faixa, teto = liso((.86, .82, .66), .9), liso((.25, .52, .50), .8), T.placas((.78, .77, .72), 1.2, .6, 'z', .6, 0.0, False)
     piso = textura('floor_tiles_06', 2.4, (.95, .92, .85), .6)
     L, Y1, H = 1.9, 24, 3.1
     caixa('piso', (-L, -4, -.1), (L, Y1, 0), piso)
@@ -473,14 +481,17 @@ def escola():
     modelo('potted_plant_01', (-1.5, 23.2, 0), 0)
     for y in range(1, 24, 4):
         caixa('luminaria', (-.6, y, H - .06), (.6, y + .34, H - .01), brilho((1, .97, .9), 5), None, .01)
-        K.lampada('AREA', (0, y + .17, H - .1), 42, (1, .96, .88), (0, y + .17, 0), 1.0, alcance=9)
+        K.lampada('AREA', (0, y + .17, H - .1), 24, (1, .96, .88), (0, y + .17, 0), 1.0, alcance=9)
     K.lampada('SUN', (0, 40, 20), 3.0, (1, .9, .72), (-3, 14, 0), .03, nome='sol')
+    # sol de lado, cortado em faixas pelas janelas que ficam atrás da câmera
+    T.recorte((-1.2, -3.2, 2.9), (.5, 12, .4), 14000, (1, .86, .62), [], [(-9, 1.9, 9, .9, .7), (-1.9, -6, -.6, 6, .34), (1.1, -6, 2.4, 6, .34)], 60)
+    T.sonda((0, 11, 1.5), 8)
     lz = K.vazio('lz', (0, 22, 3))
     K.boneco('leo_escola', 'leo-em-pe', 1.5, (.05, 12.6, 0), caras=[(0, 'confiante'), (9.7, 'nervoso')], sombra_luz=lz)
     for n, (x, y) in (('aluno-1', (-.78, 11.4)), ('aluno-2', (.85, 11.0))):
-        b = K.boneco(n, n, 1.55, (x, y, 0), sombra_luz=lz)
+        b = K.boneco(n, n, 1.55, (x * .85, y + .3, 0), sombra_luz=lz)
         for t in (7.9, 10.0):
-            mover(b, [(t, (x, y, 0)), (t + .15, (x, y, .09)), (t + .32, (x, y, 0))])
+            mover(b, [(t, (x * .85, y + .3, 0)), (t + .15, (x * .85, y + .3, .09)), (t + .32, (x * .85, y + .3, 0))])
     return {}
 
 
