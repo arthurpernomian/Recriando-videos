@@ -64,7 +64,7 @@ def trailer():
         esfera((x, 5.16, 2.40), .038, brilho((1, .74, .38), 9), None, 12)
         barra((x, 5.16, 2.43), (x, 5.16, 2.47), .016, liso((.05, .05, .05), .4))
     for x in (-.2, .95, 2.0):
-        K.lampada('POINT', (x, 5.1, 2.30), 26, (1, .70, .38), tam=.05, alcance=5, nome='lampada_toldo')
+        K.lampada('POINT', (x, 5.1, 2.30), 26, (1, .70, .38), tam=.05, sombra=False, alcance=5, nome='lampada_toldo')
     # lá dentro: chapa com salsichas, prateleiras, panelas
     caixa('chapa', (-.45, 5.62, 1.16), (-.02, 6.1, 1.21), T.vivo(K.liso((.04, .04, .045), .28, .7)), None, .01)
     for k in range(5):
@@ -103,7 +103,7 @@ def trailer():
     for k in range(30):
         u = 2 * math.pi * k / 30
         esfera((.80 + 1.16 * math.cos(u), 6.0, 3.58 + .46 * math.sin(u)), .04, lig[k % 2], None, 10)
-    K.lampada('SPOT', (.80, 4.4, 2.75), 170, (1, .82, .55), (.80, 6.15, 3.6), .1, 75, alcance=5, nome='luz_do_letreiro')
+    K.lampada('SPOT', (.80, 4.4, 2.75), 170, (1, .82, .55), (.80, 6.15, 3.6), .1, 75, sombra=False, alcance=5, nome='luz_do_letreiro')
     for x in (-.55, 2.15):  # rodas e para-lama
         barra((x, 5.93, F + .24), (x, 6.14, F + .24), .25, liso((.025, .025, .028), .8), None, 32)
         barra((x, 5.91, F + .24), (x, 6.0, F + .24), .13, cromo, None, 24)
@@ -148,6 +148,8 @@ def barraca():
         x, y = o.location.x, o.location.y
         if o.parent is None and (x or y) and (y < -9 or y > 62 or abs(x) > 46):
             K.bpy.data.objects.remove(o)
+        elif o.type == 'LIGHT' and o.data.type == 'POINT':
+            o.data.use_shadow = False  # postes ao longe: a sombra deles não aparece e custa caro
     trailer()
     # mesinha do Beto, com os bebês no fim
     inox = T.placas((.62, .64, .66), .5, .5, 'z', .2, .9, False)
@@ -160,7 +162,7 @@ def barraca():
     # ---- luz dos bonecos
     lz = K.vazio('lz_beto', (-3.6, 1.0, 4.2))
     T.recorte((-3.4, .6, 4.1), (-.6, 5.6, 1.1), 2100, (1, .80, .54), [], [(-5, 1.75, 5, 2.15, .16), (-5, -.75, 5, -.45, .12), (1.65, -5, 1.15, 5, .14)], 60)
-    K.lampada('SPOT', (1.6, 2.2, 3.2), 90, (.50, .64, 1), (BX, BY, 1.2), .3, 55, alcance=7, nome='contraluz_azul')
+    K.lampada('SPOT', (1.6, 2.2, 3.2), 90, (.50, .64, 1), (BX, BY, 1.2), .3, 55, sombra=False, alcance=7, nome='contraluz_azul')
     K.lampada('AREA', (-.6, 1.2, 1.7), 24, (1, .88, .74), (BX, BY, 1.3), 1.6, alcance=6, nome='enchimento')
     ld = K.vazio('lz_dentro', (.8, 5.2, 2.9))
     K.lampada('SPOT', (.1, 4.9, 2.36), 62, (1, .84, .62), (LX, GY, 1.6), .04, 60, alcance=4, nome='rosto_lucas')

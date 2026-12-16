@@ -97,3 +97,7 @@ Modelo pronto: `entregas/cachorro-quente/prompts/prompts-cachorro-quente.txt`.
 | fundo vazio ou buraco no horizonte | rodar a folha com a câmera de cada tomada |
 | câmera "parada" | falta aproximação e `gira`; chaves começando junto com a tomada |
 | render parado na metade | 2 filas, e a pasta de saída retoma |
+| roupa espremida ou esticada | `tronco=(largura, altura)` na ficha com a mesma proporção da peça (largura ÷ altura da imagem); `ombro_x` acompanha |
+| pontinhos claros no cabelo | a imagem do ChatGPT vem ~97% opaca; o `kit.sequencia` já corrige |
+| objeto solto da mão | `atuar.py` grava `<ator>.json` com mãos e boca por quadro; `prende()` em `entregas/cachorro-quente/cena/objetos.py` cola o objeto 3D |
+| cena externa lenta | apagar o que a câmera nunca vê e desligar a sombra dos postes distantes |
