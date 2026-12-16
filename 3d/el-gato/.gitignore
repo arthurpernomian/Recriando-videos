@@ -1,0 +1,5 @@
+recursos/
+saida/
+*.blend
+*.blend1
+__pycache__/

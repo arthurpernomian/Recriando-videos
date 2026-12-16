@@ -1,0 +1,46 @@
+{
+ "recursos": {
+  "modelos": [
+   "street_lamp_01",
+   "shrub_03",
+   "fire_hydrant",
+   "metal_trash_can",
+   "painted_wooden_bench",
+   "boombox",
+   "alarm_clock_01",
+   "sofa_03",
+   "television_02",
+   "ClassicConsole_01",
+   "modern_coffee_table_01",
+   "potted_plant_01",
+   "potted_plant_04",
+   "wooden_bookshelf_worn",
+   "book_encyclopedia_set_01",
+   "modern_ceiling_lamp_01",
+   "wall_clock",
+   "throw_pillows_01",
+   "fire_alarm",
+   "mounted_fluorescent_lights",
+   "metal_office_desk",
+   "classic_laptop",
+   "security_camera_01",
+   "mid_century_lounge_chair"
+  ],
+  "texturas": [
+   "laminate_floor_02",
+   "asphalt_02",
+   "concrete_pavement",
+   "clay_roof_tiles_02",
+   "grey_roof_tiles_02",
+   "weathered_plank_siding",
+   "leafy_grass",
+   "red_brick_03",
+   "floor_tiles_06",
+   "dirty_carpet"
+  ],
+  "hdris": [
+   "qwantani_night_puresky",
+   "lilienstein"
+  ]
+ }
+}
