@@ -274,4 +274,5 @@ def main(pasta):
     json.dump(pecas, open(os.path.join(pasta, 'pecas.json'), 'w'), indent=1)
 
 
-main(sys.argv[1])
+if __name__ == '__main__':
+    main(sys.argv[1])

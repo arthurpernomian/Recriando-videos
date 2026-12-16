@@ -347,7 +347,7 @@ def boneco(nome, peca, altura, pos, pai=None, luz=0.25, caras=None, sol=None, ap
         fim = (aparece or [(0, 999)])[-1][1]
         inicio = (aparece or [(0, 999)])[0][0]
         for i, (t, cara) in enumerate(caras):
-            p = 'leo-cab-' + cara
+            p = PECAS[peca].get('caras', 'leo-cab-') + cara
             cw, ch = PECAS[p]['px']
             o = placa(f'{nome}_{cara}', cw * m, ch * m, imagem(f'pecas/{p}.png', luz, True),
                       ((cx - w_px / 2) * m, -0.012, (h_px - cy) * m), pai=giro)
@@ -411,7 +411,7 @@ def ceu(hdri=None, intensidade=1.0, giro=0.0, cor=None):
         l.new(en.outputs['Color'], bg.inputs['Color'])
 
 
-def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0):
+def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0, densidade=55):
     """Degradê com estrelas só para a câmera; a luz ambiente é uma cor fraca à parte (não vaza azul para dentro de casa)."""
     w = bpy.data.worlds.new('noite')
     bpy.context.scene.world = w
@@ -424,7 +424,7 @@ def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0):
     e = rp.color_ramp.elements
     e[0].position, e[0].color, e[1].position, e[1].color = 0, (*baixo, 1), .55, (*alto, 1)
     v, perto = n.new('ShaderNodeTexVoronoi'), n.new('ShaderNodeMapRange')
-    v.inputs['Scale'].default_value = 55
+    v.inputs['Scale'].default_value = densidade
     l.new(co.outputs['Generated'], v.inputs['Vector'])
     for k, x in (('From Min', .085), ('From Max', .03), ('To Min', 0), ('To Max', 1)):
         perto.inputs[k].default_value = x
@@ -460,6 +460,9 @@ def tomada(t, pais):
     mover(alvo, t['alvo'])
     c = cam.constraints.new('TRACK_TO')
     c.target, c.track_axis, c.up_axis = alvo, 'TRACK_NEGATIVE_Z', 'UP_Y'
+    if t.get('cima'):  # direção que fica para cima no quadro (deita a câmera)
+        alvo.rotation_euler = Vector(t['cima']).to_track_quat('Z', 'Y').to_euler()
+        c.use_target_z = True
     return cam
 
 

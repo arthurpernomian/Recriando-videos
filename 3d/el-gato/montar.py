@@ -14,7 +14,6 @@ import bpy
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import kit as K  # noqa: E402
-import lugares  # noqa: E402
 
 p = argparse.ArgumentParser()
 p.add_argument('recursos')
@@ -25,8 +24,14 @@ p.add_argument('--tempos')
 p.add_argument('--tamanho', default='540x960')
 p.add_argument('--amostras', type=int, default=16)
 p.add_argument('--blend')
+p.add_argument('--lugares', help='pasta com outro lugares.py (outro vídeo usando o mesmo kit)')
 A = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 FUSAO = 0.3
+if A.lugares:
+    sys.path.insert(0, os.path.abspath(A.lugares))
+import lugares  # noqa: E402
+
+lugares.SAIDA = os.path.abspath(A.saida)
 
 t0 = time.time()
 K.iniciar(A.recursos)
@@ -38,6 +43,9 @@ cams = {t['nome']: K.tomada(t, pais) for t in tomadas}
 K.preparar_render(*map(int, A.tamanho.split('x')), A.amostras, expo)
 s = bpy.context.scene
 s.camera = seguir.target = cams[tomadas[0]['nome']]
+os.makedirs(A.saida, exist_ok=True)
+json.dump([{**{k: t[k] for k in ('nome', 'ini', 'fim', 'passa')}, 'quadros': round(K.q(t['fim'])) - round(K.q(t['ini'])) + (round(FUSAO * K.QPS) if t['passa'] == 'fusao' else 0)} for t in tomadas],
+          open(os.path.join(A.saida, f'tomadas-{A.lugar}.json'), 'w'))
 print('MONTADO', A.lugar, round(time.time() - t0, 1), 's', len(bpy.data.objects), 'objetos', flush=True)
 if A.blend:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A.blend), compress=True)
