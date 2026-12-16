@@ -93,7 +93,7 @@ Preencha os 9 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 
 - **OBRIGATÓRIO em todo vídeo:** seguir o [guia de áudio](guia-de-audio.md) do usuário e a [receita de som](receita-de-som.md). Vídeo sem o som novo não está pronto.
 - Música que chama atenção, com tema próprio e uma virada em cada virada da história; efeito em quase toda ação, em camadas nas pancadas grandes.
-- Silêncio curto antes das maiores pancadas. Fundo alto, mas toda palavra da voz entendida.
+- Silêncio curto antes das maiores pancadas. **O narrador é sempre o mais alto:** 5 dB acima do fundo enquanto fala (usuário, 16/12/2026).
 
 ## Abertura
 

@@ -476,7 +476,7 @@ m2 = filtro(filtro(efe, 900, 'high'), 5200)
 efe = compressor(efe - m2, -34, 1.2, .010, .14, chave) + compressor(m2, -36, 1.75, .006, .10, chave)
 b = filtro(gra, 120)
 gra = gra - b + b.mean(1, keepdims=True)
-nivel = dict(mus=.30, gra=.28, efe=.44, voz=1.0)
+nivel = dict(mus=.165, gra=.165, efe=.27, voz=1.0)  # o usuário pediu o narrador mais alto (16/12)
 partes = dict(mus=mus * nivel['mus'], gra=gra * nivel['gra'], efe=efe * nivel['efe'], voz=voz * nivel['voz'])
 tot = sum(partes.values())
 tot = np.tanh(tot * 1.15) / 1.15 * .98 if np.abs(tot).max() > 1 else tot

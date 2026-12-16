@@ -34,7 +34,7 @@ Medido em 2 vídeos do Ryex (só o jeito; nunca copiar a música): 144 por minut
 | Item | Alvo |
 |---|---|
 | Intensidade final | −12 LUFS (−11,4 a −12), pico até −1 dB |
-| Música + grave + efeitos contra a voz | de 2 a 4,5 dB **acima** da voz no total, com o grave levando a maior parte |
+| Música + grave + efeitos contra a voz | **voz 5 dB acima do fundo**, medida só nos trechos em que ele fala (usuário, 16/12/2026, no cachorro-quente: "O audio do narrador precisa ser mais alto"; o alvo antigo, fundo acima da voz, caiu) |
 | Espaço da voz | a música recua quando ele fala, e recua mais entre 500 e 5.000 Hz |
 | Grave | mono abaixo de 120 Hz, com saturação para aparecer no celular |
 | Palavras entendidas | transcrição automática do som final acerta pelo menos 97% do roteiro |
