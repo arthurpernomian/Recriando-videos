@@ -378,7 +378,7 @@ def rosto(d, n, c, M, f):
             if ab < .9:  # pálpebra: tampa o alto do olho com a cor da pele e fecha com um traço
                 r = (56 * s + 8) if s > .3 else 30
                 yl = y - r + (1 - ab) * 2 * r * .82
-                d.cheio([(x - r - 10, y - r - 10), (x + r + 10, y - r - 10), (x + r + 10, yl), (x - r - 10, yl)], M, BR)
+                d.cheio([(x - r - 10, y - r - 10), (x + r + 10, y - r - 10), (x + r + 10, yl), (x - r - 10, yl)], M, (244, 247, 250) if f.get('textura') or f.get('volume') else BR)
                 d.linha([(x - 36, yl), (x + 36, yl)], M, 13)
         sb = ey - 68 - f.get('sobe_sob', 0)
         d.linha(curva((x + q * 42, sb + fo), (x + q * 4, sb - 8 + (fo + de) / 2), (x - q * 36, sb + de)), M, 18)
@@ -404,7 +404,7 @@ def desenhar(n, c, f, pecas, e):
         return tuple((Ti @ np.array([x, y, 1.0]))[:2])
 
     def braco(lado, q):
-        o, m = pt(q * 108, 470), pt(n[lado + 'mx'], n[lado + 'my'])
+        o, m = pt(q * f.get('ombro_x', 108), f.get('ombro_y', 470)), pt(n[lado + 'mx'], n[lado + 'my'])
         k = ((o[0] + m[0]) / 2 + n[lado + 'cx'] * .5, (o[1] + m[1]) / 2 + n[lado + 'cy'] * .5)
         nome = c['props'].get('e' if q < 0 else 'd')
         if nome:
@@ -419,7 +419,7 @@ def desenhar(n, c, f, pecas, e):
 
     if c['pernas'] != 'saco':
         for lado, q in (('l', -1), ('r', 1)):
-            o, p = pt(q * 58, 720), (n[lado + 'px'], n[lado + 'py'])
+            o, p = pt(q * f.get('perna_x', 58), f.get('quadril', 740) - 20), (n[lado + 'px'], n[lado + 'py'])
             k = ((o[0] + p[0]) / 2 + n[lado + 'jx'], (o[1] + p[1]) / 2 + n[lado + 'jy'])
             d.linha(curva(o, k, p), G, MEMBRO)
             d.linha([p, (p[0] + q * 34, p[1] + 5)], G, MEMBRO)

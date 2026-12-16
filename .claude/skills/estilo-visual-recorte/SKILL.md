@@ -14,6 +14,9 @@ mas não substitui nenhuma das duas.
 **Base de todo vídeo novo:** a recriação do astronauta aprovada pelo usuário (prévia 6, cor 1) e as decisões daqui. O El Gato é outro vídeo em
 produção, com história própria: não serve de base nem de comparação.
 
+**OBRIGATÓRIO: abrir as imagens da [biblioteca visual](biblioteca/LEIAME.md)** antes de pedir personagem, iluminar, escolher material ou planejar câmera, e
+comparar cada teste com elas. Texto não basta.
+
 Números, funções e comandos: [receita-tecnica.md](receita-tecnica.md). Leia antes de montar ou renderizar.
 Não vale para os Shorts 2D do Kromo nem para o Kromo de blocos: lá valem as regras daquele repositório.
 

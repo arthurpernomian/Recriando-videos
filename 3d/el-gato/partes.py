@@ -121,7 +121,7 @@ def tronco(p, f):
         m = cv2.GaussianBlur(m, (0, 0), w * .03)[..., None]
         p[..., :3] = p[..., :3] * (1 - m) + cor * m
         cv2.line(p, (w // 2, int(h * .14)), (w // 2, int(h * .84)), (14, 12, 12, 255), 6, cv2.LINE_AA)
-    return encaixar(p if f.get('textura') or f.get('volume') else chapar(p), [[lw / w, 0, 200 - lw / 2], [0, lh / h, 40]], (400, 480))
+    return encaixar(p if f.get('textura') or f.get('volume') else chapar(p), [[lw / w, 0, 200 - lw / 2], [0, lh / h, 40]], (400, max(480, int(lh) + 100)))
 
 
 def objetos(caminho, nomes, alturas):

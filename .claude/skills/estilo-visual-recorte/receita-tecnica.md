@@ -20,7 +20,7 @@ astronauta aprovado, só no PC do usuário (privado): `teste-astronauta-PRIVADO/
 
 - Ficha: `textura=True` (padrão) ou `volume=True` (mais chapado, para cópia fiel); `forte` engorda o corpo e encurta a perna (só na cópia do astronauta).
 - Caras: neutro, confiante, sorriso, deboche, tedio, revira, serio, desconfiado, bravo, grito, berro, nervoso, amarelo, riso, susto, espanto, confuso, triste, sorrateiro, dormindo.
-- Gestos: solto, quadril, bolso, cima, aberto, ombros, aponta, apontacima, psiu, cabeca, cruzado, caneca, copo, papel, susto, boca, conta, puxado, joelho, olho, frente.
+- Gestos: solto, quadril, bolso, cima, aberto, ombros, aponta, apontacima, psiu, cabeca, cruzado, caneca, copo, papel (seguram objeto), susto, boca, conta, puxado, joelho, olho, frente.
 - Alvo: 8 a 12% do boneco muda por quadro; movimento em 97 a 100% dos quadros.
 
 ## Superfícies (`import materiais as T`)
@@ -82,7 +82,9 @@ Modelo completo, com os moldes: `entregas/cachorro-quente/prompts/` (o .txt e a 
 - Sempre anexar o molde (`molde-adulto`, `molde-marcao` para forte, `molde-gravido`, `molde-bebe`); do 2º pedido em diante, também a 1ª imagem aprovada.
 - **Nunca escrever "círculo", "redondo", "cápsula" ou "mais largo que alto" para a cabeça:** foi isso que fez os bonecos saírem como bolas.
 - Pedir primeiro só o 1º personagem e conferir o formato antes dos outros.
-- Na ficha, `forte` = 1 para este formato (o corpo já vem comprido), e `tronco` e `cabeca_w` pelas medidas do molde.
+- Ficha do formato oval (testada com o `molde-adulto`):
+  `dict(png='...', textura=True, forte=1, cabeca_w=318, tronco=(232, 520), quadril=880, perna_x=48, ombro_x=88, olhos=(64, 4))`.
+  Nos outros moldes, mudar só `tronco` (largura, altura), `quadril` (378 + altura - 18) e `ombro_x` (metade da largura do ombro).
 
 ## Defeitos que já aconteceram
 
