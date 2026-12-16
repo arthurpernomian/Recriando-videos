@@ -379,7 +379,8 @@ def boneco(nome, peca, altura, pos, pai=None, luz=0.25, caras=None, sol=None, ap
         g2 = vazio(nome + '_giro_sombra', pai=raiz)
         c = g2.constraints.new('LOCKED_TRACK')
         c.target, c.track_axis, c.lock_axis = sombra_luz, 'TRACK_NEGATIVE_Y', 'LOCK_Z'
-        s = placa(nome + '_sombra', *tam, atras, pe, pai=g2, base=True)
+        # recuado para longe da luz: se os 2 cartões se cruzam no meio, metade do rosto fica na sombra
+        s = placa(nome + '_sombra', *tam, atras, (pe[0], pe[1] + 260 * m, pe[2]), pai=g2, base=True)
         s.visible_camera = s.visible_glossy = s.visible_diffuse = False
     if caras:
         cx, cy = PECAS[peca]['cabeca']
