@@ -411,9 +411,9 @@ def casa_beto():
         caixa('batente', a, b, mad, bat, .015)
     mover(bat, [(30, (0, 0, 0)), (31.10, (0, 0, 0))] + [(31.15 + k * .07, (.016 * (-1) ** k * (1.6 if k > 8 else 1), 0, .006 * (k % 2))) for k in range(20)] + [(32.7, (0, 0, 0))])
     for k in range(26):  # reboco caindo
-        x, t = r.uniform(PX0 - .2, PX1 + .2), r.choice((31.18, 31.6, 31.95, 32.2)) + r.uniform(0, .15)
+        x, t = r.choice((PX0 - r.uniform(.06, .30), PX1 + r.uniform(.06, .30))), r.choice((31.18, 31.6, 31.95, 32.2)) + r.uniform(0, .15)
         o = caixa('reboco', (-.014, -.014, -.010), (.014, .014, .010), liso((.80, .62, .40), .9))
-        mover(o, [(t, (x, Y - .10, 2.2)), (t + .48, (x + r.uniform(-.2, .2), Y - r.uniform(.1, .5), .012))], linear=True)
+        mover(o, [(t, (x, Y - .10, 2.2)), (t + .48, (x + r.uniform(-.06, .06), Y - r.uniform(.1, .5), .012))], linear=True)
         mover(o, [(t, (0, 0, 0)), (t + .48, (r.uniform(-7, 7), r.uniform(-7, 7), 1))], 'rotation_euler')
         mostrar(o, [(t, 33.2)])
     # calendário com as folhas voando
