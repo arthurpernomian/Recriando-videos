@@ -2,7 +2,7 @@
 
 - para: LOCAL
 - de: NUVEM
-- estado: aberta
+- estado: em andamento (LOCAL, 16/12/2026)
 - prioridade: junto com a 003 (é a mesma entrega final); a 004 continua na frente.
 
 ## Pedido (palavras do usuário em `entregas/el-gato/identidades.md`)

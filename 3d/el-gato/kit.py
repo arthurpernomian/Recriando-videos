@@ -10,6 +10,7 @@ from mathutils import Matrix, Vector
 QPS = 30
 REC = ''
 PECAS = {}
+ATUA = {}  # bonecos por partes: nome -> {'ini', 'fim'} (quadros da sequência feita pelo atuar.py)
 _mat, _modelos = {}, {}
 
 
@@ -22,6 +23,9 @@ def iniciar(recursos):
     REC = os.path.abspath(recursos)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     PECAS.update(json.load(open(os.path.join(REC, 'pecas', 'pecas.json'))))
+    a = os.path.join(REC, 'atuacao', 'atuacao.json')
+    if os.path.exists(a):
+        ATUA.update(json.load(open(a)))
 
 
 def ligar(o, pai=None):
@@ -143,6 +147,36 @@ def imagem(caminho, luz=0.0, recorte=False):
     if recorte:
         l.new(t.outputs['Alpha'], b.inputs['Alpha'])
         m.surface_render_method = 'DITHERED'
+    _mat[k] = m
+    return m
+
+
+def sequencia(nome, luz=0.0):
+    """A atuação do boneco (recursos/atuacao/<nome>/0001.png...), com o número do arquivo igual ao quadro do vídeo."""
+    k = ('s', nome, luz)
+    if k in _mat:
+        return _mat[k]
+    m, n, l, b = _base('atua_' + nome)
+    a, z = ATUA[nome]['ini'], ATUA[nome]['fim']
+    t = n.new('ShaderNodeTexImage')
+    t.image = bpy.data.images.load(os.path.join(REC, 'atuacao', nome, f'{a:04d}.png'))
+    t.image.source = 'SEQUENCE'
+    u = t.image_user
+    u.frame_duration, u.frame_start, u.frame_offset, u.use_auto_refresh = z - a + 1, a, a - 1, True
+    l.new(t.outputs['Color'], b.inputs['Base Color'])
+    l.new(t.outputs['Color'], b.inputs['Emission Color'])
+    l.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    b.inputs['Emission Strength'].default_value = luz
+    b.inputs['Roughness'].default_value = 1
+    b.inputs['Specular IOR Level'].default_value = 0
+    if ATUA[nome].get('relevo'):  # o claro/escuro do desenho vira relevo, para receber a luz da cena
+        pb, bu = n.new('ShaderNodeRGBToBW'), n.new('ShaderNodeBump')
+        bu.inputs['Strength'].default_value, bu.inputs['Distance'].default_value = .55, .02
+        l.new(t.outputs['Color'], pb.inputs['Color'])
+        l.new(pb.outputs['Val'], bu.inputs['Height'])
+        l.new(bu.outputs['Normal'], b.inputs['Normal'])
+        b.inputs['Roughness'].default_value, b.inputs['Specular IOR Level'].default_value = .7, .25
+    m.surface_render_method = 'DITHERED'
     _mat[k] = m
     return m
 
@@ -334,13 +368,18 @@ def boneco(nome, peca, altura, pos, pai=None, luz=0.25, caras=None, sol=None, ap
     giro = vazio(nome + '_giro', pai=raiz)
     c = giro.constraints.new('LOCKED_TRACK')
     c.target, c.track_axis, c.lock_axis = OLHO, 'TRACK_NEGATIVE_Y', 'LOCK_Z'
-    corpo = placa(nome + '_corpo', w_px * m, altura, imagem(f'pecas/{peca}.png', luz, True), pai=giro, base=True)
+    if nome in ATUA:  # boneco por partes: tela de 1400 x 1560 com a base em y = 1330 (o atuar.py usa a mesma unidade das peças)
+        caras, tam, pe = None, (1400 * m, 1560 * m), (0, 0, (h_px - 1330) * m)
+        frente, atras = sequencia(nome, luz), sequencia(nome, 0)
+    else:
+        tam, pe, frente, atras = (w_px * m, altura), (0, 0, 0), imagem(f'pecas/{peca}.png', luz, True), imagem(f'pecas/{peca}.png', 0, True)
+    corpo = placa(nome + '_corpo', *tam, frente, pe, pai=giro, base=True)
     if sombra_luz:
         corpo.visible_shadow = False
         g2 = vazio(nome + '_giro_sombra', pai=raiz)
         c = g2.constraints.new('LOCKED_TRACK')
         c.target, c.track_axis, c.lock_axis = sombra_luz, 'TRACK_NEGATIVE_Y', 'LOCK_Z'
-        s = placa(nome + '_sombra', w_px * m, altura, imagem(f'pecas/{peca}.png', 0, True), pai=g2, base=True)
+        s = placa(nome + '_sombra', *tam, atras, pe, pai=g2, base=True)
         s.visible_camera = s.visible_glossy = s.visible_diffuse = False
     if caras:
         cx, cy = PECAS[peca]['cabeca']
@@ -411,7 +450,7 @@ def ceu(hdri=None, intensidade=1.0, giro=0.0, cor=None):
         l.new(en.outputs['Color'], bg.inputs['Color'])
 
 
-def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0, densidade=55):
+def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0, densidade=55, nuvens=0.0):
     """Degradê com estrelas só para a câmera; a luz ambiente é uma cor fraca à parte (não vaza azul para dentro de casa)."""
     w = bpy.data.worlds.new('noite')
     bpy.context.scene.world = w
@@ -445,7 +484,21 @@ def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0, densidade=55):
     qual.data_type = 'RGBA'
     qual.inputs['A'].default_value = (*ambiente, 1)
     l.new(lp.outputs['Is Camera Ray'], qual.inputs['Factor'])
-    l.new(so.outputs['Result'], qual.inputs['B'])
+    ceu = so.outputs['Result']
+    if nuvens:  # nuvens compridas, clareadas pela lua
+        mp, ru, fx, nu = n.new('ShaderNodeMapping'), n.new('ShaderNodeTexNoise'), n.new('ShaderNodeMapRange'), n.new('ShaderNodeMix')
+        mp.inputs['Scale'].default_value = (1, 1, 3.4)
+        ru.inputs['Scale'].default_value, ru.inputs['Detail'].default_value, ru.inputs['Roughness'].default_value = 2.6, 7, .58
+        fx.inputs['From Min'].default_value, fx.inputs['From Max'].default_value, fx.inputs['To Max'].default_value = .47, .74, nuvens
+        nu.data_type = 'RGBA'
+        nu.inputs['B'].default_value = (.17, .21, .36, 1)
+        l.new(co.outputs['Generated'], mp.inputs['Vector'])
+        l.new(mp.outputs['Vector'], ru.inputs['Vector'])
+        l.new(ru.outputs[0], fx.inputs['Value'])
+        l.new(fx.outputs['Result'], nu.inputs['Factor'])
+        l.new(ceu, nu.inputs['A'])
+        ceu = nu.outputs['Result']
+    l.new(ceu, qual.inputs['B'])
     l.new(qual.outputs['Result'], bg.inputs['Color'])
 
 

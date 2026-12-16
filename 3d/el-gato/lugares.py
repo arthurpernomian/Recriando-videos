@@ -3,6 +3,8 @@ import math
 import random
 
 import kit as K
+import mundo
+import robo3d as R
 from kit import barra, brilho, caixa, esfera, liso, modelo, mostrar, mover, placa, textura
 
 F = 0.12  # altura da calçada, dos quintais e do piso da casa
@@ -68,17 +70,7 @@ def carro(pai):
 
 
 # ====================================================== CIDADE
-def arvore(x, y, h, semente):
-    r = random.Random(semente)
-    p = K.vazio('arvore', (x, y, F))
-    barra((0, 0, 0), (r.uniform(-.1, .1), 0, h * .5), .11, liso((.10, .06, .035), .9), p, 8)
-    folha = textura('leafy_grass', 1.2, (.35, .62, .30))
-    for _ in range(7):
-        o = esfera((r.uniform(-.75, .75), r.uniform(-.75, .75), h * .5 + r.uniform(.2, h * .42)), r.uniform(.6, 1.0), folha, p, 20)
-        t = K.bpy.data.textures.get('folhas') or K.bpy.data.textures.new('folhas', 'CLOUDS')
-        t.noise_scale = .28
-        m = o.modifiers.new('folhas', 'DISPLACE')
-        m.texture, m.strength = t, .45
+arvore = mundo.arvore
 
 
 def poste(x, y, aceso=True):
@@ -231,19 +223,14 @@ def torre(x, y, h):
 
 
 def cidade():
-    K.ceu_de_noite((.07, .10, .24), (.008, .013, .05), (.10, .12, .19))
+    K.ceu_de_noite((.07, .10, .24), (.008, .013, .05), (.10, .12, .19), nuvens=.8)
     K.lampada('SUN', (0, 0, 30), .65, (.55, .68, 1), (14, 22, 0), .02, nome='lua')
     asf, calc, grama = textura('asphalt_02', 4, (.75, .78, .9), .7), textura('concrete_pavement', 2.5), textura('leafy_grass', 3, (.55, .72, .5))
-    caixa('chao', (-200, -160, -.3), (220, 160, -.02), grama)
-    caixa('rua', (-110, -3.5, -.1), (26, 3.5, 0), asf)
-    for s in (-1, 1):
-        a, b = sorted((s * 3.5, s * 5.3))
-        caixa('calcada', (-110, a, -.1), (26, b, F), calc, None, .02)
-        a, b = sorted((s * 5.3, s * 40))
-        caixa('quintal', (-110, a, -.1), (26, b, F - .01), grama)
+    mundo.bairro(casa, asf, calc, grama)
+    caixa('rua', (mundo.X0, -3.5, -.1), (26, 3.5, 0), asf)
     for i in range(34):
         caixa('faixa', (-108 + i * 4, -.07, 0), (-106 + i * 4, .07, .006), liso((.8, .78, .7), .8))
-    caixa('praca', (26, -18, -.1), (60, 18, F), grama)
+    caixa('praca', (26, -5.4, -.1), (64, 5.4, F - .005), grama)
     caixa('caminho', (26, -2.4, 0), (38, 2.4, F + .01), calc)
     igreja(38, 0)
     torre(66, 10, 26)
@@ -252,7 +239,9 @@ def cidade():
     for x, g in ((29, 180), (33, 180)):
         modelo('painted_wooden_bench', (x, 3.1, F), 0, 1.3)
         modelo('painted_wooden_bench', (x, -3.1, F), g, 1.3)
-    for i, x in enumerate(range(-84, 25, 14)):
+    for i, x in enumerate(range(-154, 25, 14)):
+        if x == -42:
+            continue  # travessa
         if x != 0:
             casa(x, 1, i * 2 + 1)
         casa(x + 3, -1, i * 3 + 2)
@@ -260,6 +249,8 @@ def cidade():
         if i % 2:
             arvore(x - 4.6, -7.2, 4.3, i + 40)
     for i, x in enumerate(range(-80, 25, 14)):
+        if x == -38:
+            continue
         poste(x + 2.2, 4.9, True)
         poste(x + 6, -4.9, i % 2 == 0)
     modelo('fire_hydrant', (6.4, 4.6, F), 90)
@@ -276,12 +267,16 @@ def cidade():
                   (55.22, (24, 1.8, 0)), (59.0, (14, 1.8, 0)), (60.4, (9.5, 1.9, 0)), (63, (8.6, 2.0, 0))])
         for t in (0, 38.95):
             K.saltar(o, t)
-    K.lampada('POINT', (0, 0, 1.36), 7, (1, .25, .18), tam=.1, pai=segue, alcance=2.5, nome='luz_da_cabine')
+    K.lampada('POINT', (0, 0, 1.36), 7, (1, .25, .18), tam=.1, pai=segue, alcance=2.5, nome='luz_da_cabine').data.specular_factor = .1
 
     # ---- bonecos
     lua = K.vazio('luz_rua', (4, 14, 4))
-    for i, p in enumerate(((6.0, 2.0, 0), (7.1, .9, 0))):
-        K.boneco(f'robo_rua_{i}', 'robo-em-pe', 1.85, p, aparece=[(-1, 6)], sombra_luz=K.vazio('lz', (p[0] - 3, 4.9, 3)), luz=.35)
+    for i, (p, v) in enumerate((((6.0, 2.0, 0), -50), ((7.1, .9, 0), -62))):
+        r = R.criar(f'robo_rua_{i}', p, 1.9, vira=v, aparece=[(-1, 6)])
+        R.vivo(r, -.4 + i * .13, 4.3, i * .5)
+        R.pose(r, 4.6, cabeca=(-2, 0, 18 - 40 * i))
+        R.pose(r, 4.73, cabeca=(7, 0, -6 + 4 * i), tronco=(5, 0, 0), queixo=(9, 0, 0))
+    K.lampada('SPOT', (3.0, -1.0, 2.6), 160, (.75, .85, 1), (6.6, 1.5, 1.2), .3, 50, alcance=9, nome='recorte_dos_robos')
     lz = K.vazio('luz_da_sala', (-1.7, 13.0, 1.7))
     ls = K.lampada('POINT', (-1.7, 13.0, 1.66), 95, (1, .78, .52), tam=.12, alcance=9, nome='lampada_da_sala')
     K.energia(ls, [(0, 95), (22.45, 0), (22.62, 95), (22.8, 0), (23.1, 95), (23.4, 22), (28.2, 5), (30.8, 30)])
@@ -305,23 +300,25 @@ def cidade():
     # passos no corredor: contraluz da rua, robôs entrando
     contra = K.lampada('SPOT', (2.62, 4.3, 2.0), 0, (1, .45, .3), (2.62, 15, .6), .05, 50, nome='contraluz')
     K.energia(contra, [(0, 0), (28.2, 1500), (30.84, 500), (34.82, 0)])
-    for i, (x, atraso) in enumerate(((2.28, 0), (2.98, .25))):
-        r = K.boneco(f'robo_corredor_{i}', 'robo-em-pe', 1.85, (x, 6, F), aparece=[(28.2, 30.84)], sombra_luz=K.vazio('lz', (2.62, 4.3, 2)), luz=.2)
-        passos = [(28.0 + k * .32, (x + (.05 if k % 2 else -.05), 6.6 + k * .72 - atraso, F + (.07 if k % 2 else 0))) for k in range(10)]
-        mover(r, passos)
-    # a sombra deles cresce na parede do corredor (é o que a frase cita)
-    ms = K.imagem('pecas/robo-em-pe.png', 0, True).copy()
-    bs = next(x for x in ms.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
-    for nome in ('Base Color', 'Emission Color'):
-        for k in list(bs.inputs[nome].links):
-            ms.node_tree.links.remove(k)
-        bs.inputs[nome].default_value = (.004, .003, .006, 1)
+    for i, (x, atraso) in enumerate(((2.24, 0), (3.02, .45))):
+        r = R.criar(f'robo_corredor_{i}', (x, 6, F), 1.86, vira=180, aparece=[(28.2, 30.84)])
+        mover(r['raiz'], [(27.9, (x, 6.5 - atraso, F)), (31.1, (x, 13.2 - atraso, F))], linear=True)
+        R.andar(r, 27.9, 31.1, .66, 1.0, fase=i * .5)
+        R.pose(r, 28, cabeca=(6, 0, 0), queixo=(4, 0, 0))
+        R.pose(r, 29.4, cabeca=(6, 0, 14 - 28 * i))
+        R.pose(r, 30.3, cabeca=(10, 0, -8 + 16 * i), queixo=(12, 0, 0))
+    # a sombra deles cresce na parede do corredor (é o que a frase cita): o mesmo robô, achatado e preto
+    breu = liso((.004, .003, .006), 1)
     for i, (y, atraso) in enumerate(((10.2, 0), (9.0, .2))):
-        s = placa('sombra_parede', 1.0, 1.0 * K.PECAS['robo-em-pe']['px'][1] / K.PECAS['robo-em-pe']['px'][0], ms, (3.585 - i * .004, y, F), (0, 0, math.radians(-90)), base=True)
-        s.visible_shadow = False
-        mover(s, [(28.0 + k * .32, (3.585 - i * .004, y + k * .42, F - .02 + (.05 if k % 2 else 0))) for k in range(10)])
-        mover(s, [(28.0, (.55, 1, .42)), (30.9, (1.9, 1, 1.12))], 'scale')
-        mostrar(s, [(28.2, 30.84)])
+        r = R.criar(f'sombra_{i}', (3.555 - i * .004, y, F), 1.85, vira=215, luz_olhos=0)
+        for o in r['raiz'].children_recursive:
+            o.visible_shadow = False
+            for m in getattr(o, 'material_slots', ()):
+                m.link, m.material = 'OBJECT', breu
+        mover(r['raiz'], [(28.0, (3.555 - i * .004, y, F)), (30.9, (3.555 - i * .004, y + 3.8, F))], linear=True)
+        mover(r['raiz'], [(28.0, (.006, .42, .34)), (30.9, (.006, 1.25, .9))], 'scale')
+        R.andar(r, 28.0, 31.0, .66, 1.1, fase=i * .5)
+        mostrar(r['raiz'], [(28.2, 30.84)])
     # a porta voa
     p = K.vazio('porta_da_sala', (1.58, 12.95, F + 1.08))
     caixa('folha', (-.03, -.53, -1.07), (.03, .53, 1.07), liso((.36, .2, .1), .5), p)
@@ -341,22 +338,39 @@ def cidade():
         mostrar(l, [(31.68, 34.82)])
     # os robôs arrastam o Léo até o carro
     K.boneco('leo_susto', 'leo-sentado', .95, (-.45, 13.0, F + .03), aparece=[(30.84, 32.72)], caras=[(30.84, 'assustado')], sombra_luz=lz)
-    b = K.boneco('robo_puxa', 'robo-arrastando', 1.85, (3, 13, F), aparece=[(31.75, 34.82)], luz=.35, sombra_luz=lz)
-    mover(b, [(31.75, (2.7, 13.1, F)), (32.55, (.45, 13.45, F)), (32.95, (.4, 13.45, F)), (33.6, (1.6, 13.0, F)), (33.95, (2.9, 11.3, F)), (34.35, (2.95, 7.8, F)), (34.75, (2.5, 4.1, F))])
+    b = R.criar('robo_puxa', (3, 13, F), 1.86, vira=-90, aparece=[(31.75, 34.82)])
+    mover(b['raiz'], [(31.75, (2.7, 13.1, F)), (32.55, (.45, 13.45, F)), (32.95, (.4, 13.45, F)), (33.6, (1.6, 13.0, F)), (33.95, (2.9, 11.3, F)), (34.35, (2.95, 7.8, F)), (34.75, (2.5, 4.1, F))])
+    R.andar(b, 31.75, 32.5, .5, 1.1, bracos=False)
+    R.pose(b, 32.65, coxa_e=(-18, 0, 0), coxa_d=(14, 0, 0), joelho_e=(26, 0, 0), joelho_d=(10, 0, 0), pe_e=(-8, 0, 0), pe_d=(-20, 0, 0), tronco=(24, 0, 0))
+    R.andar(b, 33.0, 34.8, .5, 1.1, bracos=False, fase=.25)
+    for t, a, c in ((31.75, 10, -20), (32.2, -30, -50), (32.6, -72, -14), (33.0, -60, -40), (33.5, 46, -18), (34.8, 52, -12)):
+        R.pose(b, t, ombro_d=(a, 0, 12), cotovelo_d=(c, 0, 0), ombro_e=(-a * .5, 0, -12), cotovelo_e=(-35, 0, 0))
+    R.girar(b, [(31.75, -84), (32.95, -84), (33.35, 70), (33.75, 40), (34.1, 2), (34.8, -10)])
+    R.pose(b, 32.0, cabeca=(0, 0, 0), queixo=(4, 0, 0))
+    R.pose(b, 32.6, cabeca=(14, 0, 0), queixo=(16, 0, 0))
+    R.pose(b, 33.2, cabeca=(0, 0, 20), queixo=(3, 0, 0))
     leo = K.boneco('leo_arrastado', 'leo-arrastado', 1.45, (0, 13, F), aparece=[(32.72, 34.82)], sombra_luz=lz)
     mover(leo, [(32.72, (-.35, 12.75, F)), (33.0, (-.3, 12.72, F)), (33.62, (1.15, 12.75, F + .08)), (34.0, (2.2, 11.6, F)), (34.4, (2.2, 8.2, F + .1)), (34.62, (2.6, 5.0, .6)), (34.84, (3.1, 2.9, .45))])
-    b = K.boneco('robo_abre', 'robo-em-pe', 1.85, (3, 13, F), aparece=[(31.75, 34.82)], luz=.35, sombra_luz=lz)
-    mover(b, [(31.75, (2.6, 12.6, F)), (32.5, (1.0, 12.35, F)), (33.0, (1.05, 12.4, F)), (33.45, (2.4, 12.5, F)), (34.2, (2.6, 6.6, F)), (34.75, (1.3, 4.1, F))])
+    b = R.criar('robo_abre', (3, 13, F), 1.9, vira=-90, aparece=[(31.75, 34.82)])
+    mover(b['raiz'], [(31.75, (2.6, 12.6, F)), (32.5, (1.0, 12.35, F)), (33.0, (1.05, 12.4, F)), (33.45, (2.4, 12.5, F)), (34.2, (2.6, 6.6, F)), (34.75, (1.3, 4.1, F))])
+    R.andar(b, 31.75, 32.5, .5, 1.1)
+    R.pose(b, 32.65, coxa_e=(0, 0, 0), coxa_d=(0, 0, 0), joelho_e=(4, 0, 0), joelho_d=(4, 0, 0), pe_e=(0, 0, 0), pe_d=(0, 0, 0), tronco=(3, 0, 10))
+    R.andar(b, 33.05, 34.8, .5, 1.1)
+    R.girar(b, [(31.75, -86), (32.9, -70), (33.3, 60), (33.7, 6), (34.2, 0), (34.75, -25)])
+    for t, g in ((31.75, 0), (32.4, 24), (32.75, -24), (33.1, 0)):
+        R.pose(b, t, cabeca=(4, 0, g), queixo=(5, 0, 0))
     # dentro do carro
     for i, y in enumerate((-.38, .38)):
-        r = K.boneco(f'robo_carro_{i}', 'robo-em-pe', 1.42, (-.2, y, -.08), segue, .4, aparece=[(34.8, 63)])
-        z = (1300 - 232) / 1300 * 1.42
-        olho = barra((0, -.02, z), (0, -.021, z), .05, brilho((1, .03, .03), 9), r.children[0], 32)
-        olho.name = 'olho_do_robo'
-        if i:
-            K.mostrar(olho, [(-9, -8)])
-        else:
-            K.mostrar(olho, [(38.35, 39.3)])
+        r = R.criar(f'robo_carro_{i}', (.02, y, .03), 1.22, segue, vira=90, aparece=[(34.8, 63)], luz_olhos=.5)
+        R.sentar(r)
+        R.vivo(r, 34.6 + i * .2, 37.2, i * .5, .45, .6)
+        R.pose(r, 37.75, cabeca=(0, 0, -10), tronco=(0, 0, 0))
+        R.pose(r, 38.05, cabeca=(0, 0, -72 if not i else 20), tronco=(0, 0, -18 if not i else 0), queixo=(8, 0, 0))
+        R.vivo(r, 55.0 + i * .2, 57.3, i * .5, .5, .5)
+        R.pose(r, 57.6, cabeca=(0, 0, 0), tronco=(0, 0, 0))
+        R.pose(r, 57.75, cabeca=(10, 0, (24, -24)[i]), tronco=(6, 0, 0), queixo=(8, 0, 0))
+        R.pose(r, 59.9, cabeca=(10, 0, (20, -20)[i]), tronco=(6, 0, 0), queixo=(2, 0, 0))
+        R.pose(r, 60.3, cabeca=(4, 0, (60, 40)[i]), tronco=(10, 0, (8, 10)[i]), queixo=(10, 0, 0))
     K.boneco('leo_carro_a', 'leo-em-pe', 1.3, (.78, -.32, .07), segue, .35, aparece=[(34.8, 39.3)], caras=[(34.8, 'assustado'), (35.5, 'confuso')])
     K.boneco('leo_carro_b', 'leo-em-pe', 1.3, (.78, 0, 0), segue, .35, aparece=[(55.1, 63)], caras=[(55.1, 'confuso'), (57.1, 'assustado')])
     K.boneco('gato_calcada', 'el-gato-em-pe', 1.75, (9.95, 3.8, F), aparece=[(54, 62.0)], luz=.5, sombra_luz=K.vazio('lz', (12.4, 4.9, 3.2)))
@@ -382,6 +396,7 @@ def cidade():
     return {'segue': segue}
 
 
+OLHO_ROBO, OLHO_CAM = [.06, -.46, 1.214], [.06, -.495, 1.214]  # o olho do robô do carro em 38,9 s (medido na cena)
 TOMADAS_CIDADE = [
     {'nome': '01', 'ini': 0, 'fim': 5.42, 'passa': 'fusao', 'lente': 26,
      'camera': [[-0.5, [4.7, -1.5, 0.95]], [1.5, [3.9, -2.4, 1.25]], [3.4, [-2.2, -4.4, 3.2]], [6.6, [-8.2, -5.6, 5.4]]],
@@ -401,10 +416,10 @@ TOMADAS_CIDADE = [
      'camera': [[30.4, [-2.9, 12.0, 1.0]], [32.6, [-2.3, 12.3, 1.2]], [33.4, [-.9, 12.7, 1.35]], [33.95, [1.5, 12.95, 1.4]], [34.25, [2.5, 12.1, 1.4]], [34.65, [2.6, 9.4, 1.45]], [35.2, [2.6, 7.0, 1.6]]],
      'alvo': [[30.4, [1.6, 12.95, 1.15]], [33.3, [1.5, 12.95, 1.0]], [33.85, [2.8, 11.6, 1.0]], [34.15, [2.6, 7.0, .95]], [35.2, [2.5, 2.6, .85]]]},
     {'nome': '10', 'ini': 34.82, 'fim': 38.92, 'passa': 'corte', 'lente': 26, 'pai': 'segue',
-     'camera': [[34.3, [4.6, -4.4, 2.0]], [36.2, [2.2, -3.0, 1.3]], [37.6, [.95, -1.6, 1.06]], [38.35, [.0, -1.3, 1.08]], [38.95, [-.2, -.43, 1.087]]],
-     'alvo': [[34.3, [0, 0, .7]], [36.0, [.74, -.3, .95]], [37.6, [.78, -.32, .97]], [38.3, [-.2, -.38, 1.087]], [39.5, [-.2, -.38, 1.087]]]},
+     'camera': [[34.3, [4.6, -4.4, 2.0]], [36.2, [2.2, -3.0, 1.3]], [37.6, [.95, -1.6, 1.06]], [38.35, [.06, -1.3, 1.19]], [38.95, OLHO_CAM]],
+     'alvo': [[34.3, [0, 0, .7]], [36.0, [.74, -.3, .95]], [37.6, [.78, -.32, .97]], [38.3, OLHO_ROBO], [39.5, OLHO_ROBO]]},
     {'nome': '13', 'ini': 50.34, 'fim': 55.22, 'passa': 'corte', 'lente': 24,
-     'camera': [[49.6, [-40, -16, 17]], [52.6, [-14, -8, 13]], [56.0, [26, 4, 20]]], 'alvo': [[49.6, [-12, 0, 3]], [52.6, [18, 2, 6]], [55.4, [66, 10, 24]]]},
+     'camera': [[49.6, [-40, -18, 27]], [52.6, [-12, -9, 25]], [56.0, [22, 3, 25]]], 'alvo': [[49.6, [-6, 2, 1]], [52.6, [34, 5, 1]], [55.4, [66, 10, 21]]]},
     {'nome': '14', 'ini': 55.22, 'fim': 62.5, 'passa': 'fim', 'lente': 24, 'pai': 'segue',
      'camera': [[54.7, [-1.75, .25, 1.3]], [57.4, [-1.2, -.1, 1.2]], [59.3, [-.85, -.05, 1.12]], [60.5, [.3, .16, 1.12]], [63.2, [.6, .42, 1.13]]],
      'alvo': [[54.7, [.7, 0, .95]], [57.4, [.3, .05, 1.0]], [59.2, [-.2, .36, 1.07]], [60.4, [.6, 2.0, 1.2]], [63.2, [1.1, 2.0, 1.28]]]},
@@ -452,7 +467,7 @@ def escola():
         a, b = sorted((s * L, s * (L - .05)))
         caixa('porta_sala', (a, 14.0, 0), (b, 15.0, 2.15), liso((.45, .25, .12), .5))
         caixa('visor', (a - .004, 14.35, 1.35), (b + .004, 14.65, 1.85), brilho((.8, .9, 1), 1.2))
-    placa('cartaz', .84, 1.12, K.imagem('pecas/cartaz.png', .12), (L - .03, 8.35, 1.62), (0, 0, math.radians(-90)))
+    placa('cartaz', 1.50, 1.40, K.imagem('pecas/cartaz-foto.png', .16), (L - .03, 8.35, 1.58), (0, 0, math.radians(-90)))
     modelo('wall_clock', (-L + .02, 14.5, 2.5), 90, 1.6)
     modelo('fire_alarm', (L - .02, 10, 2.45), -90, 1.6)
     modelo('potted_plant_01', (-1.5, 23.2, 0), 0)
@@ -574,8 +589,8 @@ def planeta():
     K.lampada('SUN', (6, 4, 2), .5, (.4, .55, 1), (0, 0, 0), .01)
     # radar: argolas e um leque vermelho girando
     v = brilho((1, .05, .04), 5)
-    for R in (2.5, 2.9, 3.3):
-        K.rosca((0, 0, 0), R, .010, v)
+    for ra in (2.5, 2.9, 3.3):
+        K.rosca((0, 0, 0), ra, .010, v)
     g = K.vazio('radar')
     N = 26
     for i in range(N):
@@ -594,7 +609,11 @@ def planeta():
         inc = (-1) ** i * (12 + i * 6)
         ini = i * 60
         mover(e, [(43.5, (math.radians(inc), 0, math.radians(ini))), (51, (math.radians(inc), 0, math.radians(ini + 130)))], 'rotation_euler', True)
-        K.boneco(f'robo_orbita_{i}', 'robo-em-pe', .62, (2.75 + (i % 2) * .25, 0, -.2), e, .45)
+        r = R.criar(f'robo_orbita_{i}', (2.75 + (i % 2) * .25, 0, -.5), 1.05, e, vira=100, luz_olhos=0)
+        R.pose(r, -9, coxa_e=(16, 0, 0), coxa_d=(30, 0, 0), joelho_e=(34, 0, 0), joelho_d=(58, 0, 0), ombro_e=(-24, 0, -24), ombro_d=(-46, 0, 20), cotovelo_e=(-30, 0, 0), cotovelo_d=(-50, 0, 0), tronco=(12, 0, 0))
+        R.vivo(r, 44 + i * .1, 49.0, i * .17, .45)
+        for k in range(5):  # "escutam tudo": a cabeça vai de um lado ao outro
+            R.pose(r, 49.1 + k * .3, cabeca=(0, 0, 44 if (k + i) % 2 else -44))
     for i in range(14):  # pontos que acendem no planeta
         r = random.Random(i)
         u, w = r.uniform(0, 6.28), r.uniform(-.8, .9)

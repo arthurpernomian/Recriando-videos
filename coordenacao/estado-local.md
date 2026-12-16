@@ -38,3 +38,26 @@ Atualizado em 16/12/2026.
 
 Cuidados: o `quadro_a_quadro.py` pede um **arquivo** de saída e grava CSV puro, mesmo com nome `.gz` (compactar
 depois). O `kromo3d-venv` é dividido com o canal do Kromo: não apagar nem trocar versões sem avisar.
+
+## PARADO AQUI (16/12/2026, 06h30): o usuário precisou desligar o PC
+
+**Pronto e no código:**
+- `3d/el-gato/partes.py` + `atuar.py`: boneco por partes. Separa cabeça e tronco dos PNGs e desenha olhos, sobrancelhas, boca por
+  sílaba, braços e pernas, quadro a quadro (molas, piscadas, gestos a cada ~0,4 s). Sai uma sequência de PNGs em
+  `recursos/atuacao/<nome>/`, que o `kit.boneco` usa sozinho. É desenhado em Python, e não com rig dentro do Blender.
+- `3d/el-gato/elenco.py`: o que cada personagem do El Gato faz. O do astronauta fica na pasta privada.
+- `3d/el-gato/robo3d.py`: robô 3D de esqueleto de metal com 17 juntas (`criar`, `pose`, `andar`, `vivo`, `sentar`). Desenho nosso.
+  Está na rua, no corredor (com a sombra), na sala, no carro e em volta do planeta.
+- `3d/el-gato/mundo.py`: 4 ruas paralelas, 2 travessas, 10 lagos, grama em lâminas, 620 árvores, morros.
+- `3d/el-gato/previa.sh`: render com 2 Blenders ao mesmo tempo. A placa foi de ~25% para 90 a 100% [medido], a pedido do usuário.
+
+**Para continuar, nesta ordem:**
+1. Astronauta, prévia 5 (720x1280, 32 amostras; bonecos e câmeras corrigidos em 22, 30, 34, 52 e 56 s): parou em 313 de 1836
+   quadros. Retomar com `bash previa5.sh` na pasta privada (pula o que já existe, junta e faz o lado a lado).
+2. El Gato: conferir a folha com a textura dos bonecos, as árvores do Poly Haven e as nuvens; depois
+   `bash previa.sh saida/previa3 720x1280 32` e `juntar_tomadas.py`. **Apagar antes `saida/previa3`** (tem quadros da versão velha).
+3. Medir as duas prévias (zoom, deriva, giro, movimento dos bonecos 0,08 a 0,12) e entregar. Isso ainda **não foi medido**.
+4. Render final 1080x1920 das duas.
+
+**Fora do git, só neste PC:** `3d/el-gato/recursos/` (inclui `modelos/arvores.blend` e a foto do cartaz da escola, que não vai para o
+repositório público) e a pasta `teste-astronauta-PRIVADO`.
