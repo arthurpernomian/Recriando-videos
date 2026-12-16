@@ -89,3 +89,8 @@ cores vivas, no Drive privado (`*previa6.mp4`, `*previa6-vivo.mp4`). Espera o us
 | Nitidez (mediana; o original foi medido em 1080p) | 845 | 1218 | 1198 | 2268 |
 
 Render em duas filas; El Gato prévia 3 na sequência.
+
+**Atualização (16/12/2026, 09h10): astronauta FINAL entregue** em 1080x1920, cor 1, com a voz e a mixagem da NUVEM (`astronauta-final.mp4` e
+`lado-a-lado-final.mp4` no Drive privado). Sem legenda. Média [medido], final / original: zoom 30,1 / 34,1; deriva 24,9 / 24,7; giro 5,4 / 4,0;
+parte que se mexe 0,186 / 0,219; luz 0,23 / 0,25; saturação 0,61 / 0,54. Espera a avaliação do usuário.
+Ordem do usuário a seguir: El Gato (falta ele dizer se passa para o corpo novo), depois o vídeo do cachorro-quente.
