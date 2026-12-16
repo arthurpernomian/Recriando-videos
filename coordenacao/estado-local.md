@@ -106,3 +106,8 @@ cachorro-quente, que espera o P01-beto.
 
 **Atualização (16/12/2026, 12h): El Gato prévia 5** no Drive (`003-el-gato/previa5-003-legenda-720x1280.mp4`): legenda pequena com vermelho e o Léo gritando
 "El Gato!". A legenda foi feita aqui, a NUVEM não precisa fazer. Final em 1080x1920 rodando: `3d/el-gato/final.sh` (retoma sozinho).
+
+**Atualização (16/12/2026, 14h30): El Gato FINAL entregue** em 1080x1920, 62,5 s, 30 qps, no chat e no Drive
+(`003-el-gato/el-gato-final-1080x1920.mp4`). Legenda pequena com palavras de impacto em vermelho, o Léo grita "El Gato!", noites sem
+clarear (pedido do usuário). Medido: -11,9 LUFS, pico -0,8 dB; a transcrição entendeu todas as falas. Falta a avaliação do usuário.
+Próximo: vídeo do cachorro-quente, esperando a imagem P01-beto (pedidos V5).
