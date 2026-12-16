@@ -61,3 +61,18 @@ depois). O `kromo3d-venv` é dividido com o canal do Kromo: não apagar nem troc
 
 **Fora do git, só neste PC:** `3d/el-gato/recursos/` (inclui `modelos/arvores.blend` e a foto do cartaz da escola, que não vai para o
 repositório público) e a pasta `teste-astronauta-PRIVADO`.
+
+**Atualização (16/12/2026, 07h): astronauta prévia 5 pronta**, no Drive privado (`astronauta-previa5.mp4`, `lado-a-lado-previa5.mp4`,
+`comparacao-previa5.png`). Média, os três vídeos medidos com a mesma conta [medido]:
+
+| | Prévia 3 | Prévia 5 | Original |
+|---|---|---|---|
+| Zoom, %/s | 24,4 | 27,4 | 34,1 |
+| Deriva, %/s | 21,2 | 24,2 | 24,7 |
+| Giro, °/s | 2,4 | 2,8 | 4,0 |
+| Parte do quadro que se mexe | 0,133 | 0,154 | 0,219 |
+| Luz | 0,23 | 0,23 | 0,25 |
+| Saturação | 0,63 | 0,63 | 0,54 |
+
+Ainda falta: zoom e giro, cor forte demais (baixar o `--cor` para ~0,73), em 17 s o novato já está no banheiro no original e no nosso ainda
+no corredor, e em 22 s o original é mais inclinado. A prévia 3 do El Gato está renderizando.
