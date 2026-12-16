@@ -463,7 +463,7 @@ sf.write(SAI + '.bruto.wav', np.clip(tot, -1.5, 1.5) / 1.5, SR, subtype='FLOAT')
 # intensidade final: −12 LUFS, pico −1 dB
 m = subprocess.run(['ffmpeg', '-hide_banner', '-i', SAI + '.bruto.wav', '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True, encoding='utf-8', errors='ignore').stderr
 i = float(m.rsplit('I:', 1)[1].split('LUFS')[0])
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SAI + '.bruto.wav', '-af', f'volume={-11.4 - i:.2f}dB,alimiter=limit=0.87:attack=3:release=60:level=0', '-ar', '48000', SAI], check=True)
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SAI + '.bruto.wav', '-af', f'volume={-11.4 - i:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=3:release=60:level=0', '-ar', '48000', SAI], check=True)
 os.remove(SAI + '.bruto.wav')
 db = lambda x: 20 * np.log10(np.sqrt((x ** 2).mean()) + 1e-9)  # noqa: E731
 print('nivel das faixas (dB):', {k: round(db(x), 1) for k, x in partes.items()}, 'LUFS bruto', i)

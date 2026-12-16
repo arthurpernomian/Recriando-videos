@@ -99,3 +99,7 @@ Ordem do usuário a seguir: El Gato (falta ele dizer se passa para o corpo novo)
 `003-el-gato/previa3-003-com-som-720x1280.mp4`. Tarefas 003 e 005: robôs 3D, cidade maior, bonecos por partes, avatar do El Gato (tora com taco) e fotos no
 covil. Média [medido]: zoom 37,1; deriva 18,0; giro 6,3; parte que se mexe 0,174; luz 0,17; saturação 0,63. Espera a avaliação do usuário; depois, final em
 1080x1920. Próximo na fila: vídeo do cachorro-quente (espera o P01-beto).
+
+**Atualização (16/12/2026, 11h25): El Gato prévia 4**, no Drive (`003-el-gato/previa4-003-som-novo-720x1280.mp4`): abertura com a cara do robô, avatar de madeira
+polida no covil e na calçada, trilha e efeitos novos (−12 LUFS). Espera o usuário aprovar; depois, legenda (NUVEM) e final em 1080x1920. Na fila: vídeo do
+cachorro-quente, que espera o P01-beto.
