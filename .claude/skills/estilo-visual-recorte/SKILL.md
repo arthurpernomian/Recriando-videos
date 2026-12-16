@@ -1,0 +1,76 @@
+---
+name: estilo-visual-recorte
+description: Use when planning, building, rendering or reviewing any video with 2D cut-out characters inside 3D scenes (Recriando-videos, El Gato, astronauta, Shorts novos), including prompts de imagem dos bonecos, cenário, luz, sombra, textura, câmera, expressão, animação, cor, prévia ou vídeo final no Blender.
+---
+
+# Estilo visual: bonecos 2D recortados num mundo 3D
+
+Decisões aprovadas pelo usuário em 16/12/2026. **Valem para todo vídeo novo deste estilo, sem perguntar de novo.** Só mudam
+quando o usuário pedir; a mudança entra aqui no mesmo dia, com a data.
+
+**Ideia central:** quem dá realismo é a **luz recortada** (sombras duras com forma) e quem dá vida é a **cara do boneco**. Textura ajuda,
+mas não substitui nenhuma das duas.
+
+Números, funções e comandos: [receita-tecnica.md](receita-tecnica.md). Leia antes de montar ou renderizar.
+Não vale para os Shorts 2D do Kromo nem para o Kromo de blocos: lá valem as regras daquele repositório.
+
+## O que todo plano de cena traz
+
+Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
+
+1. **Frase e foco:** a fala, os tempos da voz e quem ela cita. A câmera vai até essa pessoa ou objeto.
+2. **Personagens:** peças, cor do corpo + 1 acessório que identifica, altura, onde pisam.
+3. **Atuação:** cara, gesto e olhar a cada 0,3 a 0,5 s; o que faz quem só escuta.
+4. **Cenário cheio:** o que aparece perto, no meio e no fundo. Nenhum quadro com fundo vazio.
+5. **Superfícies:** material de cada parede, piso e objeto grande (relevo, brilho, reflexo).
+6. **Luz recortada:** de onde vem a luz dura, que forma ela desenha (janela, viga, grade) e onde a sombra cai.
+7. **Câmera:** início, fim, aproximação, inclinação e a passagem para a cena seguinte.
+8. **Conferência:** os avisos de corte e os números do fim desta página.
+
+## Personagens
+
+- **Do ChatGPT vem só:** cabeça **sem rosto** + tronco com a roupa, 2 peças por imagem, PNG transparente. O usuário gera; eu escrevo o
+  pedido completo (modelo na receita). Rosto, braços, pernas e animação são meus.
+- **Aparência:** cabeça branca grande, mais larga que o corpo; corpo cheio; pernas curtas; braços e pernas pretos e grossos com mão redonda;
+  contorno **preto puro e grosso**; sem nariz.
+- **Roupa e cabelo com textura, detalhe e volume:** corpo roliço (escuro nos lados, fio de brilho), rosto com sombra suave embaixo.
+  Só fica chapado em cópia fiel de um original chapado.
+- **Menina e mulher:** cabelo liso. Roupas comuns da história, sem marca nem texto.
+- **Pessoa real** (foto enviada): entra intacta, nunca riscada nem deformada; lembrar da autorização antes de publicar.
+- **Robô, carro, monstro e objeto que age:** 3D de verdade, com juntas e sombra. Nunca cartão nem imagem plana.
+- Desenho sempre nosso; não copiar personagem protegido.
+
+## Expressão e movimento
+
+- **Sobrancelha e olho contam a emoção.** Susto: olho em círculo, pupila pequena, riscos na cabeça. Raiva: sobrancelha para dentro e dentes em
+  grade. Nervoso: gota e boca ondulada. Grito: olhos `> <`, boca enorme, braços para cima, tremor.
+- Boca por sílaba, pelo arquivo de palavras. Cara nova a cada 0,3 a 0,5 s, com 1 quadro do meio. Braço novo a cada ~0,5 s, passando do ponto e voltando.
+- Quem escuta pisca, respira, olha para quem fala e reage na virada. **Nada fica parado mais de 0,5 s.**
+- Gesto combina com a frase; balanço demais sem motivo é defeito.
+
+## Cenário, luz e cor
+
+- **Poucos lugares, muito cheios.** Fora: rua, casas, grama, árvores, lago, morros, nuvens. Dentro: objetos da história nas paredes e no chão.
+- **Nenhuma superfície lisa de plástico:** relevo leve, junta, desgaste, brilho irregular. Piso e metal refletem a cena.
+- **Tecido e móvel têm volume:** cama, saco de dormir, almofada com gomos, dobras, costura, zíper.
+- **Luz:** 1 foco duro recortado por janela ou viga + pouca luz de enchimento + lâmpadas quentes pequenas. A sombra do boneco cai dura no chão e na
+  parede. Se a sombra não aparece, baixe o enchimento antes de subir o foco.
+- **Rosto sempre legível,** mesmo à noite, e nunca com uma sombra reta cortando a cara ao meio.
+- **Cor suave** (escolha do usuário: "A 1, mais suave"). Halo leve só em volta do que brilha.
+
+## Câmera
+
+- Um caminho contínuo: já está andando no primeiro quadro e ainda anda no último. Aproxima, desliza e **inclina**.
+- Rosto de quem a frase cita com ~40% da largura; plano aberto só para mostrar o lugar.
+- Passagens: voo (a câmera viaja sem corte de um lugar ao outro), atravessar objeto (entra numa tela, janela ou cano e sai na cena seguinte),
+  fusão de 0,3 s. Corte seco só no susto.
+- Boneco citado aparece **inteiro**. Só pode sair pela lateral quem a câmera está deixando para trás.
+
+## Antes de mandar ao usuário
+
+1. Bonecos desenhados sem erro `CORTADO` (a trava do programa).
+2. `montar.py --conferir` em todos os lugares: nenhum `CORTE` de quem a frase cita, fora das passagens rápidas.
+3. Folha de quadros de todas as cenas **olhada de verdade**, ao lado da referência quando houver: fundo vazio? sombra dura? rosto legível? pés no chão?
+4. Prévia em **720x1280**, 30 quadros por segundo. **1080x1920 só no vídeo final**, depois da aprovação.
+5. Medir câmera, movimento, luz e cor e dizer o que ainda está diferente, sem esconder.
+6. Se algo vai sair diferente do pedido, avisar **antes** e dizer por quê.
