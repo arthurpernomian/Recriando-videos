@@ -1,81 +1,124 @@
-CACHORRO-QUENTE: pedidos de imagem dos personagens (7)
+CACHORRO-QUENTE: pedidos de imagem, versão 2 (personagens ovais, finos e esticados)
+Esta versão SUBSTITUI a primeira. Não anexe as imagens redondas antigas.
 
 COMO FAZER
-1. Gere o P01-beto primeiro.
-2. Nos outros, anexe a imagem do P01-beto e cole o pedido inteiro.
-3. Um pedido por vez. Salve em PNG com o nome do pedido (ex.: P01-beto.png).
-4. Se o fundo não sair transparente, responda: "a mesma imagem, com fundo transparente em PNG".
-5. Se vier olho, boca ou braço, responda: "a mesma imagem, sem rosto e sem braços".
-6. Mande tudo num .zip aqui no chat.
+1. Abra uma conversa nova no ChatGPT.
+2. Gere primeiro o P01-beto, anexando o molde indicado.
+3. Nos outros, anexe o molde indicado E a imagem P01-beto já aprovada (para o traço ficar igual).
+4. Um pedido por vez. Salve com o nome do pedido (ex.: P01-beto.png).
+5. Se sair redondo, responda: "refaça seguindo o contorno do molde: cabeça de ovo em pé, mais alta que larga, e tronco fino e comprido".
+6. Mande só o P01-beto aqui primeiro. Eu confiro o formato antes de você gastar tempo com os outros.
 
-LISTA:
-[ ] P01-beto
-[ ] P02-lucas-chapeiro
-[ ] P03-marcao-ajudante
-[ ] P04-medica
-[ ] P05-beto-gravido
-[ ] P06-bebe-espatula
-[ ] P07-bebe-maionese
+LISTA
+[ ] P01-beto  (anexar: molde-adulto)
+[ ] P02-lucas-chapeiro  (anexar: molde-adulto + P01-beto)
+[ ] P03-marcao-ajudante  (anexar: molde-marcao + P01-beto)
+[ ] P04-medica  (anexar: molde-adulto + P01-beto)
+[ ] P05-beto-gravido  (anexar: molde-gravido + P01-beto)
+[ ] P06-bebe-espatula  (anexar: molde-bebe + P01-beto)
+[ ] P07-bebe-maionese  (anexar: molde-bebe + P01-beto)
 
 
 ===== PEDIDO P01-beto =====
-As 2 peças do Beto, homem adulto de uns 30 anos, simpático e comilão: (1) a cabeça sem rosto com cabelo castanho-escuro curto e liso, um pouco bagunçado; (2) o tronco com camisa havaiana azul-turquesa com folhas e flores amarelas, aberta sobre uma camiseta branca. Esta imagem vai ser a referência de estilo de todos os outros pedidos.
+ANEXAR: molde-adulto.png
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. A cabeça é uns 1,3 vez mais larga que o tronco.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Beto, homem adulto de uns 30 anos, magro e comilão. Cabeça: cabelo castanho-escuro curto e liso, um pouco bagunçado. Tronco: camisa havaiana azul-turquesa com folhas e flores amarelas, aberta sobre camiseta branca.
+
+SIGA O MOLDE: a imagem "molde-adulto.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é comprido e estreito: uns 2,5 vezes mais alto que largo e bem mais fino que a cabeça.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P02-lucas-chapeiro =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. As 2 peças do Lucas, homem adulto de uns 25 anos, chapeiro de lanchonete: (1) a cabeça sem rosto com cabelo loiro liso e curto aparecendo embaixo de um chapéu branco de cozinheiro, baixo e amassado; (2) o tronco com camiseta vermelha e avental branco de alças, com manchas de mostarda e ketchup e um pano de prato xadrez preso na cintura.
+ANEXAR: molde-adulto.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. A cabeça é uns 1,3 vez mais larga que o tronco.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Lucas, homem adulto de uns 25 anos, magrelo, chapeiro de lanchonete. Cabeça: cabelo loiro liso e curto embaixo de um chapéu branco de cozinheiro, baixo e amassado. Tronco: camiseta vermelha e avental branco com manchas de mostarda e ketchup.
+
+SIGA O MOLDE: a imagem "molde-adulto.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é comprido e estreito: uns 2,5 vezes mais alto que largo e bem mais fino que a cabeça.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P03-marcao-ajudante =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. As 2 peças do Marcão, homem adulto de uns 40 anos, grandalhão, ajudante de lanchonete: (1) a cabeça sem rosto com cabelo preto liso, curto, e uma bandana verde amarrada na testa; (2) um tronco largo e forte com camiseta preta, avental verde-escuro de couro com bolsos e uma corrente dourada no peito.
+ANEXAR: molde-marcao.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. Este tronco é mais largo que o dos outros: quase da largura da cabeça.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Marcão, homem adulto de uns 40 anos, alto e forte, ajudante de lanchonete. Cabeça: cabelo preto liso e curto, com uma bandana verde amarrada na testa. Tronco: camiseta preta, avental verde-escuro de couro com bolsos e corrente dourada.
+
+SIGA O MOLDE: a imagem "molde-marcao.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é alto, com ombros largos que afinam até a cintura, como um triângulo de cabeça para baixo. Forte, mas não gordo nem redondo.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P04-medica =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. As 2 peças de uma médica adulta de uns 45 anos: (1) a cabeça sem rosto com cabelo preto liso preso num coque e uma touca cirúrgica azul-clara; (2) o tronco com jaleco branco abotoado sobre roupa azul-clara de hospital, estetoscópio no peito e uma caneta no bolso.
+ANEXAR: molde-adulto.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. A cabeça é uns 1,3 vez mais larga que o tronco.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Médica adulta de uns 45 anos, alta e magra. Cabeça: cabelo preto liso preso e touca cirúrgica azul-clara justa. Tronco: jaleco branco abotoado sobre roupa azul-clara de hospital, com estetoscópio.
+
+SIGA O MOLDE: a imagem "molde-adulto.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é comprido e estreito: uns 2,5 vezes mais alto que largo e bem mais fino que a cabeça.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P05-beto-gravido =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. É o MESMO personagem do anexo, agora com uma barriga enorme e cômica, em estilo de desenho animado. As 2 peças: (1) a mesma cabeça sem rosto, com o mesmo cabelo do anexo, um pouco mais bagunçado; (2) o tronco com a mesma camisa havaiana azul-turquesa, esticada e quase estourando os botões por causa da barriga redonda e grande, toda coberta pela roupa.
+ANEXAR: molde-gravido.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. Este tronco é bem mais largo embaixo: a barriga redonda é um pouco mais larga que a cabeça.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: O MESMO Beto da imagem P01-beto, com uma barriga enorme e cômica. Cabeça: igual à do P01, com o cabelo mais bagunçado. Tronco: a mesma camisa havaiana, esticada e quase estourando os botões na barriga, toda coberta pela roupa.
+
+SIGA O MOLDE: a imagem "molde-gravido.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco tem formato de pera comprida: peito estreito em cima e barriga grande embaixo.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P06-bebe-espatula =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. As 2 peças de um bebê de desenho animado, fofo e engraçado: (1) a cabeça sem rosto com um tufinho de cabelo loiro liso e um mini chapéu branco de cozinheiro; (2) o tronco todo enrolado numa mantinha vermelha xadrez, com dobras.
+ANEXAR: molde-bebe.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. O tronco é pequeno: a cabeça é quase 2 vezes mais larga que ele.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Bebê de desenho animado, magrinho e engraçado. Cabeça: tufinho de cabelo loiro liso e mini chapéu branco de cozinheiro. Tronco: todo enrolado numa mantinha vermelha xadrez, com dobras.
+
+SIGA O MOLDE: a imagem "molde-bebe.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é um casulo comprido e fino, que afina embaixo.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.
 
 
 ===== PEDIDO P07-bebe-maionese =====
-Anexo: a imagem do P01-beto, só como referência do traço e do acabamento. As 2 peças de um bebê de desenho animado, gordinho e engraçado: (1) a cabeça sem rosto com cabelo preto liso e curtinho e uma mini bandana verde na testa; (2) o tronco todo enrolado numa mantinha verde-escura de tecido grosso, com dobras.
+ANEXAR: molde-bebe.png e a imagem P01-beto (referência do traço e do acabamento)
 
-ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: a CABEÇA à esquerda e o TRONCO à direita. Contorno PRETO PURO, grosso e do mesmo peso em todo o desenho; nunca marrom, nunca colorido. Roupa, cabelo e acessório bem detalhados, com textura do material, costuras, dobras, volume e sombra, com a luz vindo de cima à esquerda.
-CABEÇA SEM ROSTO: círculo branco grande, um pouco mais largo que alto. O rosto fica todo branco e liso: SEM olhos, SEM sobrancelhas, SEM boca, SEM nariz, SEM bigode, SEM orelhas, SEM pescoço. O cabelo cobre só o terço de cima da cabeça.
-TRONCO SOZINHO: cápsula em pé, arredondada em cima e embaixo, com a roupa desenhada dentro dela e fechada pelo contorno preto. SEM cabeça, SEM pescoço, SEM braços, SEM mangas soltas, SEM mãos, SEM pernas, SEM pés. O tronco é pequeno e gordinho: a cabeça é quase 1,6 vez mais larga que ele.
-As peças aparecem inteiras, com folga em todas as bordas da imagem; nada encosta na borda. Fundo totalmente transparente (PNG), sem chão, sem sombra no chão, sem cenário. Nenhum texto, letra, número ou logo.
+Desenhe as 2 peças de um boneco de recorte 2D: Bebê de desenho animado, magrinho e engraçado. Cabeça: cabelo preto liso e curtinho, com uma mini bandana verde na testa. Tronco: todo enrolado numa mantinha verde-escura de tecido grosso, com dobras.
+
+SIGA O MOLDE: a imagem "molde-bebe.png" em anexo mostra o formato exato das 2 peças. Use os mesmos contornos, as mesmas proporções e as mesmas posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato.
+
+FORMATO: figura FINA e ESTICADA, nunca bola. A cabeça é um OVO EM PÉ, uns 45% mais alta que larga, com a testa um pouco mais larga, queixo estreito e contorno levemente irregular, feito à mão. PROIBIDO cabeça redonda, círculo perfeito ou mais larga que alta. O tronco é um casulo comprido e fino, que afina embaixo.
+
+CABEÇA: pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, bigode nem orelhas, e sem pescoço. O cabelo cobre só o quarto de cima e acompanha a forma oval.
+TRONCO: só a roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+ACABAMENTO: contorno preto puro e grosso em tudo. Roupa e cabelo detalhados, com textura do tecido, costuras, dobras, volume e sombra, com luz de cima à esquerda.
+FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem encostar na borda. Nenhum texto, letra, número ou logo.

@@ -18,7 +18,7 @@ astronauta aprovado, só no PC do usuário (privado): `teste-astronauta-PRIVADO/
 
 ## Bonecos
 
-- Ficha: `textura=True` (padrão) ou `volume=True` (mais chapado, para cópia fiel); `forte=1.22` a `1.3` = corpo cheio e perna curta.
+- Ficha: `textura=True` (padrão) ou `volume=True` (mais chapado, para cópia fiel); `forte` engorda o corpo e encurta a perna (só na cópia do astronauta).
 - Caras: neutro, confiante, sorriso, deboche, tedio, revira, serio, desconfiado, bravo, grito, berro, nervoso, amarelo, riso, susto, espanto, confuso, triste, sorrateiro, dormindo.
 - Gestos: solto, quadril, bolso, cima, aberto, ombros, aponta, apontacima, psiu, cabeca, cruzado, caneca, copo, papel, susto, boca, conta, puxado, joelho, olho, frente.
 - Alvo: 8 a 12% do boneco muda por quadro; movimento em 97 a 100% dos quadros.
@@ -78,16 +78,11 @@ Mudou o boneco? Rodar `atuar.py` de novo antes do render.
 
 ## Modelo do pedido de imagem (um por personagem)
 
-Trocar o que está em MAIÚSCULAS e repetir o bloco inteiro em cada pedido; do 2º em diante, anexar a 1ª imagem aprovada como referência.
-
-> As 2 peças de PERSONAGEM, IDADE: (1) a cabeça sem rosto com CABELO e ACESSÓRIO; (2) o tronco com ROUPA E COR.
->
-> ESTILO: peças de boneco para animação de recorte 2D, vistas exatamente de frente, lado a lado, na mesma escala, sem se tocar: CABEÇA à esquerda, TRONCO à
-> direita. Contorno PRETO PURO, grosso e do mesmo peso em tudo. Roupa, cabelo e acessório detalhados, com textura do material, costuras, dobras, volume e
-> sombra, luz vindo de cima à esquerda. CABEÇA: círculo branco grande, um pouco mais largo que alto; o rosto fica todo branco e liso, SEM olhos, sobrancelhas,
-> boca, nariz, orelhas nem pescoço; o cabelo cobre só o terço de cima. TRONCO: cápsula em pé, arredondada em cima e embaixo, SEM cabeça, pescoço, braços,
-> mangas soltas, mãos, pernas nem pés. A cabeça é 1,3 vez mais larga que o tronco. Peças inteiras, com folga em todas as bordas. Fundo transparente em PNG,
-> sem chão, sem sombra, sem cenário. Nenhum texto, letra, número ou logo.
+Modelo completo, com os moldes: `entregas/cachorro-quente/prompts/` (o .txt e a pasta `moldes/`). Trocar só o personagem, o molde e a frase do formato do tronco.
+- Sempre anexar o molde (`molde-adulto`, `molde-marcao` para forte, `molde-gravido`, `molde-bebe`); do 2º pedido em diante, também a 1ª imagem aprovada.
+- **Nunca escrever "círculo", "redondo", "cápsula" ou "mais largo que alto" para a cabeça:** foi isso que fez os bonecos saírem como bolas.
+- Pedir primeiro só o 1º personagem e conferir o formato antes dos outros.
+- Na ficha, `forte` = 1 para este formato (o corpo já vem comprido), e `tronco` e `cabeca_w` pelas medidas do molde.
 
 ## Defeitos que já aconteceram
 

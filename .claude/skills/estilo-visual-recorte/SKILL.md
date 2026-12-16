@@ -34,7 +34,9 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 
 - **Do ChatGPT vem só:** cabeça **sem rosto** + tronco com a roupa, 2 peças por imagem, PNG transparente. O usuário gera; eu escrevo o
   pedido completo (modelo na receita). Rosto, braços, pernas e animação são meus.
-- **Aparência:** cabeça branca grande, mais larga que o corpo; corpo cheio; pernas curtas; braços e pernas pretos e grossos com mão redonda;
+- **Formato (16/12/2026, usuário): ovais, finos e esticados, nunca bola.** Cabeça branca em **ovo em pé** (~1,45 vez mais alta que larga), com contorno
+  levemente irregular, nunca um círculo; tronco comprido e estreito (~2,5 vezes mais alto que largo). Todo pedido leva o **molde** desenhado em anexo.
+- **Aparência:** braços e pernas pretos e grossos com mão redonda;
   contorno **preto puro e grosso**; sem nariz.
 - **Roupa e cabelo com textura, detalhe e volume:** corpo roliço (escuro nos lados, fio de brilho), rosto com sombra suave embaixo.
   Só fica chapado em cópia fiel de um original chapado.
