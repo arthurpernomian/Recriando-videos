@@ -1,7 +1,7 @@
 # Receita técnica do estilo
 
-Código em `3d/el-gato/` (serve para qualquer vídeo; cada vídeo tem a sua pasta com `lugares.py` e `elenco.py`). Os vídeos prontos são o melhor exemplo:
-`3d/el-gato/lugares.py` e `elenco.py`.
+Código em `3d/el-gato/` (serve para qualquer vídeo; cada vídeo tem a sua pasta com `lugares.py` e `elenco.py`). O exemplo a seguir é o do
+astronauta aprovado, só no PC do usuário (privado): `teste-astronauta-PRIVADO/lugares.py` e `elenco.py`, ao lado deste repositório.
 
 ## Ferramentas
 
