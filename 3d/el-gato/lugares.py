@@ -279,9 +279,25 @@ def cidade():
     lua = K.vazio('luz_rua', (4, 14, 4))
     for i, (p, v) in enumerate((((6.0, 2.0, 0), -50), ((7.1, .9, 0), -62))):
         r = R.criar(f'robo_rua_{i}', p, 1.9, vira=v, aparece=[(-1, 6)])
-        R.vivo(r, -.4 + i * .13, 4.3, i * .5)
+        if i:
+            R.vivo(r, -.4 + .13, 4.3, .5)
+        else:  # encara a câmera: levanta a cara, trava, inclina a cabeça e rosna
+            for t0, c, tr, qx in ((-.5, (16, 0, 5), 5, 1), (.02, (14, 0, 4), 5, 1), (.20, (-3, 0, 0), 2, 2), (.30, (1, 0, 0), 4, 2), (.62, (2, 0, 0), 6, 3), (.72, (3, -4, -1), 7, 11),
+                                  (.95, (3, -5, -1), 8, 4), (1.25, (4, -5, -1), 9, 15), (1.45, (2, -4, 0), 6, 6), (2.2, (0, 0, 10), 2, 3), (3.2, (-2, 0, -20), 2, 3), (4.2, (-2, 0, -8), 2, 4)):
+                R.pose(r, t0, cabeca=c, tronco=(tr, 0, 0), queixo=(qx, 0, 0))
+            testa = liso((.50, .52, .56), .25, 1.0)
+            for q in (-1, 1):  # placas da testa: descem para dentro e fazem a cara feia
+                b = K.vazio('placa_testa', (q * .043, -.128, .212), r['cabeca'])
+                K.chanfro(K.prisma('placa', [(-q * .033, .000), (q * .010, -.003), (q * .036, .004), (q * .038, .013), (q * .006, .0175), (-q * .030, .014)], 'y', -.010, .013, testa, b), .0035, 4)
+                mover(b, [(-.5, (0, math.radians(q * 4), 0)), (.34, (0, math.radians(q * 4), 0)), (.46, (math.radians(-8), math.radians(-q * 25), 0)), (6, (math.radians(-8), math.radians(-q * 21), 0))], 'rotation_euler')
+                mover(b, [(-.5, (q * .043, -.126, .216)), (.34, (q * .043, -.126, .216)), (.46, (q * .041, -.133, .2035)), (6, (q * .041, -.133, .205))])
         R.pose(r, 4.6, cabeca=(-2, 0, 18 - 40 * i))
         R.pose(r, 4.73, cabeca=(7, 0, -6 + 4 * i), tronco=(5, 0, 0), queixo=(9, 0, 0))
+    olho = next(m for m in R.MOLDES['cabeca'].materials if m.name.startswith('brilho') or any(x.type == 'BSDF_PRINCIPLED' and x.inputs['Emission Strength'].default_value > 10 for x in m.node_tree.nodes))
+    K.forca(olho, [(-1, .25), (0, .6), (.07, 2.6), (.13, .5), (.20, 3.6), (.34, 1.7), (.46, 3.2), (.8, 1.9), (4.6, 5), (6, 14)])
+    for pos, e, c, al in (((5.15, 1.75, 1.25), 34, (1, .16, .08), (5.95, 1.95, 1.82)), ((5.75, 1.05, 2.35), 44, (.72, .84, 1), (5.95, 1.95, 1.85)), ((6.5, 2.5, 2.15), 30, (.45, .6, 1), (5.95, 1.95, 1.85))):
+        l = K.lampada('SPOT', pos, 0, c, al, .03, 60, alcance=3, nome='luz_da_cara')
+        K.energia(l, [(-1, e * .2), (.02, e * .2), (.2, e), (1.5, e), (2.1, 0)])
     K.lampada('SPOT', (3.0, -1.0, 2.6), 160, (.75, .85, 1), (6.6, 1.5, 1.2), .3, 50, alcance=9, nome='recorte_dos_robos')
     lz = K.vazio('luz_da_sala', (-1.7, 13.0, 1.7))
     ls = K.lampada('POINT', (-1.7, 13.0, 1.66), 95, (1, .78, .52), tam=.12, alcance=9, nome='lampada_da_sala')
@@ -383,11 +399,18 @@ def cidade():
     K.boneco('leo_carro_a', 'leo-em-pe', 1.3, (.78, -.32, .07), segue, .35, aparece=[(34.8, 39.3)], caras=[(34.8, 'assustado'), (35.5, 'confuso')])
     K.boneco('leo_carro_b', 'leo-em-pe', 1.3, (.78, 0, 0), segue, .35, aparece=[(55.1, 63)], caras=[(55.1, 'confuso'), (57.1, 'assustado')])
     # o avatar do El Gato parado na calçada, batendo o taco na mão; some no fim
-    av = tora3d.criar('avatar_rua', (9.95, 3.85, F), 1.62, vira=-8, aparece=[(54, 62.05)])
-    for k in range(18):
-        t0 = 58.6 + k * .2
-        R.pose(av, t0, ombro_d=(-30, 0, 4), cotovelo_d=(-84 - 22 * (k % 2), 0, 0), ombro_e=(-34, 0, 8), cotovelo_e=(-78, 0, 0), tronco=(3, 0, 5 * math.sin(k * .8)))
-    R.girar(av, [(54, -20), (60.6, -14), (61.4, 4), (63, 6)])
+    av = tora3d.criar('avatar_rua', (9.95, 3.85, F), 1.72, vira=-8, aparece=[(54, 62.05)])
+    for k in range(7):
+        tora3d.maos(av, 58.6 + k * .28, 'reza', esfrega=.025 if k % 2 else -.025)
+    for b in (60.72, 61.08, 61.44):  # três palmas secas: tung, tung, tung
+        tora3d.maos(av, b - .17, 'abre', dx=-.05)
+        tora3d.maos(av, b, 'reza', dy=-.02)
+        tora3d.maos(av, b + .07, 'reza')
+        R.pose(av, b - .17, tronco=(-3, 0, 0))
+        R.pose(av, b, tronco=(5, 0, 0))
+    R.girar(av, [(54, -24), (60.5, -18), (61.4, 2), (63, 4)])
+    for t0, x, z in ((58, 22, 0), (60.6, 22, 0), (60.7, 2, 1), (61.7, 2, 1), (61.8, 2, 8)):
+        tora3d.olhar(av, t0, x, z)
     K.lampada('SPOT', (8.0, 1.9, 3.4), 190, (1, .76, .48), (9.95, 3.85, 1.2), .04, 50, alcance=7, nome='luz_do_avatar')
     K.lampada('POINT', (10.9, 4.9, 2.2), 26, (.45, .6, 1), tam=.1, alcance=4, nome='contraluz_do_avatar')
 
@@ -414,8 +437,8 @@ def cidade():
 OLHO_ROBO, OLHO_CAM = [.06, -.46, 1.214], [.06, -.495, 1.214]  # o olho do robô do carro em 38,9 s (medido na cena)
 TOMADAS_CIDADE = [
     {'nome': '01', 'ini': 0, 'fim': 5.42, 'passa': 'fusao', 'lente': 26,
-     'camera': [[-0.5, [4.7, -1.5, 0.95]], [1.5, [3.9, -2.4, 1.25]], [3.4, [-2.2, -4.4, 3.2]], [6.6, [-8.2, -5.6, 5.4]]],
-     'alvo': [[-0.5, [7.0, 1.9, 1.2]], [1.5, [7.2, 2.1, 1.1]], [3.4, [5.6, 3.4, 1.1]], [6.6, [5.4, 3.4, 1.0]]]},
+     'camera': [[-.5, [5.700, 1.748, 1.800]], [0, [5.695, 1.744, 1.802]], [.5, [5.665, 1.718, 1.80]], [1.3, [5.585, 1.650, 1.785]], [1.75, [4.85, .75, 1.62]], [2.25, [3.6, -1.5, 1.35]], [3.6, [-2.0, -4.3, 3.0]], [6.6, [-8.2, -5.6, 5.4]]], 'gira': [[-.5, 9], [.5, 7], [1.3, -7], [2.1, 5], [3.6, -2], [6.6, 3]],
+     'alvo': [[-.5, [5.97, 1.975, 1.842]], [.5, [5.965, 1.98, 1.838]], [.95, [5.935, 2.005, 1.825]], [1.3, [5.935, 2.005, 1.815]], [2.25, [6.5, 1.8, 1.25]], [3.6, [5.7, 3.2, 1.1]], [6.6, [5.4, 3.4, 1.0]]]},
     {'nome': '03', 'ini': 11.44, 'fim': 20.72, 'passa': 'corte', 'lente': 24,
      'camera': [[10.8, [-3.3, 11.2, 2.6]], [13.2, [-2.8, 10.7, 1.9]], [15.6, [-.9, 11.1, 1.15]], [18.2, [-1.0, 12.2, .9]], [21.4, [-1.75, 12.95, .78]]],
      'alvo': [[10.8, [-1.7, 13.0, .15]], [14.0, [-1.7, 13.1, .2]], [15.9, [-1.7, 14.1, .72]], [21.4, [-1.7, 14.15, .85]]]},
@@ -573,15 +596,23 @@ def telas():
         caixa('moldura_foto', (x - w / 2 - .035, 4.08, 2.42 - h / 2 - .035), (x + w / 2 + .035, 4.12, 2.42 + h / 2 + .035), liso((.02, .02, .025), .3, .6), None, .015)
         placa('foto', w, h, K.imagem(f'pecas/covil-{f}.png', .92), (x, 4.07, 2.42))
     K.lampada('AREA', (0, 3.7, 2.4), 45, (1, .85, .75), (0, 0, 1), 1.6, alcance=8)
-    av = tora3d.criar('avatar', (.05, 1.25, 0), 1.6, vira=180)
-    R.girar(av, [(38, 172), (42.7, 186), (43.15, 24), (43.4, 14), (46, 20)])
-    for k in range(10):  # batuca o taco na mão e balança, olhando as telas
-        t0 = 38.6 + k * .42
-        R.pose(av, t0, ombro_d=(-20 - 16 * (k % 2), 0, 12), cotovelo_d=(-92 - 14 * (k % 2), 0, 0), tronco=(2, 4 - 8 * (k % 2), 5 - 10 * (k % 2)))
-    R.pose(av, 42.6, tronco=(8, 0, 0), ombro_d=(-10, 0, 10), cotovelo_d=(-80, 0, 0), ombro_e=(6, 0, -14))
-    R.pose(av, 43.1, tronco=(-7, 0, -4), ombro_d=(-118, 0, 16), cotovelo_d=(-62, 0, 0), ombro_e=(-34, 0, -38), cotovelo_e=(-70, 0, 0))
-    R.pose(av, 43.45, tronco=(7, 0, 3), ombro_d=(-74, 0, 14), cotovelo_d=(-48, 0, 0), ombro_e=(-26, 0, -30), cotovelo_e=(-82, 0, 0))
-    R.pose(av, 45.5, tronco=(5, 0, -4), ombro_d=(-80, 0, 12), cotovelo_d=(-56, 0, 0), ombro_e=(-30, 0, -32), cotovelo_e=(-76, 0, 0))
+    av = tora3d.criar('avatar', (.05, 1.25, 0), 1.72, vira=180)
+    R.girar(av, [(38, 174), (42.45, 186), (42.85, 26), (43.05, 12), (46, 18)])
+    for k in range(13):  # esfrega as mãos, tramando, olhando as telas
+        t0 = 38.6 + k * .3
+        tora3d.maos(av, t0, 'reza', esfrega=.028 if k % 2 else -.028)
+        R.pose(av, t0, tronco=(4 + 2 * (k % 2), 0, (5, 1, -5, -2)[k % 4]))
+    tora3d.maos(av, 42.6, 'reza')
+    tora3d.maos(av, 42.9, 'abre')
+    tora3d.maos(av, 43.02, 'abre', dx=.03)
+    tora3d.maos(av, 43.12, 'reza', dy=-.03)  # bate palma: a IA laranja apaga
+    tora3d.maos(av, 43.24, 'reza', dz=-.012)
+    for k in range(6):
+        tora3d.maos(av, 43.5 + k * .26, 'reza', esfrega=.022 if k % 2 else -.022)
+    for t0, g in ((42.6, (3, 0, 0)), (42.95, (-6, 0, 0)), (43.12, (7, 0, 0)), (43.35, (3, 0, 0)), (45, (6, 0, -3))):
+        R.pose(av, t0, tronco=g)
+    for t0, x, z, tt in ((42.8, 0, 0, 0), (43.1, 0, 2, 0), (43.5, 0, 2, 0), (43.58, 20, 2, 0), (43.95, 20, 2, 0), (44.03, -3, 3, -3), (45, -3, 3, -3)):
+        tora3d.olhar(av, t0, x, z, tt)
     K.lampada('SPOT', (-1.3, -2.4, 2.6), 260, (1, .80, .58), (0, 1.25, 1.1), .03, 45, alcance=7, nome='luz_do_avatar')
     T.recorte((2.6, -2.6, 4.4), (-.3, 2.6, .2), 420, (.75, .7, 1), [], [(-9, .9, 9, .2, .25), (-1.2, -5, -.6, 5, .2), (1.0, -5, 1.6, 5, .2)], 60)
     T.sonda((0, 1, 2), 6)
