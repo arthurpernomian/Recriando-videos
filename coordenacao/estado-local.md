@@ -5,7 +5,9 @@ Atualizado em 16/12/2026.
 - Fiz: a 001 (PC conferido; ver abaixo), a 002 (protótipo do voo) e a **prévia 1 da 004** (no Drive privado, com a
   comparação medida na Entrega).
 - Fiz: a **prévia da 003** (El Gato), no Drive, medida contra a aula 01.
-- Próximo: a 2ª volta de câmera e luz da 004.
+- Fiz: a **prévia 2 da 004** e o vídeo lado a lado com o original (Drive privado).
+- Próximo: os retoques da 003 (sombra dos robôs na cena 8, ondas mais grossas na 13, robôs e carro logo no começo da 1) e os
+  trechos da 004 que ainda ficaram parados.
 - Espero do usuário: ver as prévias da 003 e da 004 e gerar os PNGs dos bonecos no ChatGPT. Depois, o render final.
 - Memória do PC: 15,8 GB de RAM; rodar um Blender por vez.
 

@@ -1,11 +1,16 @@
 """Junta todas as tomadas do montar.py, na ordem do tempo: fusão (xfade) onde a tomada pede, corte seco no resto.
-Uso: python -I juntar_tomadas.py PASTA_DOS_QUADROS VIDEO.mp4 [AUDIO]"""
+Uso: python -I juntar_tomadas.py PASTA_DOS_QUADROS VIDEO.mp4 [AUDIO] [--cor 0.85]   (--cor: força das cores; 1 = como saiu do render)"""
 import glob
 import json
 import os
 import subprocess
 import sys
 
+cor = 1.0
+if '--cor' in sys.argv:
+    i = sys.argv.index('--cor')
+    cor = float(sys.argv[i + 1])
+    del sys.argv[i:i + 2]
 pasta, video = sys.argv[1:3]
 audio = sys.argv[3:4]
 tom = sorted((t for f in glob.glob(os.path.join(pasta, 'tomadas-*.json')) for t in json.load(open(f))), key=lambda t: t['ini'])
@@ -24,7 +29,7 @@ for i, t in enumerate(tom):
     else:
         filtro.append(f'[{ant}][e{i}]concat=n=2:v=1:a=0,settb=1/30,setpts=N[j{i}]')
         ant, dur = f'j{i}', dur + t['quadros']
-filtro.append(f'[{ant}]fps=30,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709[s]')
+filtro.append(f'[{ant}]fps=30,hue=s={cor},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709[s]')
 if audio:
     cmd += ['-i', audio[0]]
 cmd += ['-filter_complex', ';'.join(filtro), '-map', '[s]']

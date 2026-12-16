@@ -53,3 +53,25 @@ O original tem legenda e o nosso não, então parte da diferença em "resíduo" 
 2. Câmera rápida demais em 40,15–42,3 (deriva 105 contra 26).
 3. Imagem mais escura e mais saturada que a do original: subir a luz e tirar cor dos azuis.
 4. Bonecos quase parados: trocam de cara, mas não gesticulam como os do original. Depende das poses nos PNGs.
+
+**Prévia 2 (16/12/2026): câmera mais perto dos rostos, luz de frente nos bonecos, imagem mais clara e menos saturada.**
+Continua com marcadores.
+- `previa2-004-sem-som-540x960.mp4`, ID `1W_rTAswBhb9cIvAXnU_D8D81U72zITBB`; e `lado-a-lado-previa2.mp4` (original à
+  esquerda, com o som dele), ID `1zkk8S-JlD-bcdJDQMIMEq1pFS4bg7T8G`. Os dois na pasta privada.
+- O `juntar_tomadas.py` ganhou `--cor 0.85` (força das cores).
+
+| Média pelo tempo [medido] | Prévia 1 | Prévia 2 | Original |
+|---|---|---|---|
+| Zoom bruto, %/s | 26,1 | 23,9 | 38,2 |
+| Deriva, %/s | 21,8 | 23,2 | 26,1 |
+| Giro, °/s | 4,1 | 2,6 | 7,4 |
+| Luz média (0 a 1) | 0,19 | 0,23 | 0,25 |
+| Saturação média (0 a 1) | 0,73 | 0,63 | 0,54 |
+
+Na prévia 2 (e no original desta tabela) o trecho depois do túnel é medido a partir de 40,8 s, e não de 40,15, porque ali
+entrou um corte.
+
+**Melhorou:** rostos grandes em 17,5, 20 e 28 s e no domo; rádio com a mesma aproximação do original (22 contra 22); 33,9–38,1 com
+a mesma deriva (40 contra 37). **Ainda falta:** o zoom médio não subiu. Segue parada em 17,3–19,2 (deriva 8 contra 52), 51,3–54,9
+(zoom 16 contra 44) e 55–57,9 (zoom 2 contra 20); em 29,3–33,4 passou do ponto (deriva 54 contra 32). No banheiro (33,9–38) a
+privada ficou fora do quadro quando o novato fala dela.
