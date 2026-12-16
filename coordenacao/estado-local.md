@@ -76,3 +76,16 @@ repositório público) e a pasta `teste-astronauta-PRIVADO`.
 
 Ainda falta: zoom e giro, cor forte demais (baixar o `--cor` para ~0,73), em 17 s o novato já está no banheiro no original e no nosso ainda
 no corredor, e em 22 s o original é mais inclinado. A prévia 3 do El Gato está renderizando.
+
+**Atualização (16/12/2026, 08h): astronauta prévia 6** (luz recortada, reflexos, relevo, sacos de dormir 3D, bonecos sem corte) e a mesma em
+cores vivas, no Drive privado (`*previa6.mp4`, `*previa6-vivo.mp4`). Espera o usuário escolher a cor. Medidas [medido]:
+
+| | Prévia 5 | Prévia 6 | Prévia 6 viva | Original |
+|---|---|---|---|---|
+| Zoom, %/s | 27,4 | 28,4 | 28,6 | 34,1 |
+| Giro, °/s | 2,8 | 2,7 | 2,7 | 4,0 |
+| Parte que se mexe | 0,154 | 0,168 | 0,169 | 0,219 |
+| Saturação | 0,63 | 0,61 | 0,70 | 0,54 |
+| Nitidez (mediana; o original foi medido em 1080p) | 845 | 1218 | 1198 | 2268 |
+
+Render em duas filas; El Gato prévia 3 na sequência.
