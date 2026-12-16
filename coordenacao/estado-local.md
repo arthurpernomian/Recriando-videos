@@ -127,3 +127,6 @@ O usuário pediu mais realismo, com luz, profundidade, sombra e reflexos: boneco
 **Cachorro-quente, prévia 1 entregue** (50,2 s, 720x1280), no chat e no Drive (`cachorro-quente/previa1-cachorro-quente-720x1280.mp4`). Voz do Marcão enviada pelo usuário;
 narrador 5 dB acima do fundo (pedido dele). Falta a avaliação; depois, final em 1080x1920: `atuar.py --escala 1.1`, `cena/render.sh saida/cq/final 1080x1920 32`,
 `cena/juntar.sh saida/cq/final saida/cq/cachorro-quente-final 1080 1920`.
+
+**Cachorro-quente FINAL entregue** (16/12/2026, 15h45): 1080x1920, 50,2 s, -11,9 LUFS, no chat e no Drive (`cachorro-quente/cachorro-quente-final-1080x1920.mp4`).
+Não postar sem o pedido do usuário.
