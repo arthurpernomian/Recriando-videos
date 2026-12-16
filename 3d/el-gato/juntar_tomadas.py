@@ -13,7 +13,7 @@ if '--nitido' in sys.argv:  # realce leve das bordas
 luz = ''
 if '--brilho' in sys.argv:  # halo suave em volta do que é muito claro
     sys.argv.remove('--brilho')
-    luz = "split[l1][l2];[l2]lutrgb=r='clip((val-212)*5,0,255)':g='clip((val-212)*5,0,255)':b='clip((val-212)*5,0,255)',gblur=sigma=16[l3];[l1][l3]blend=all_mode=screen:all_opacity=0.28,"
+    luz = "split[l1][l2];[l2]lutrgb=r='clip((val-212)*5,0,255)':g='clip((val-212)*5,0,255)':b='clip((val-212)*5,0,255)',gblur=sigma=SIGMA[l3];[l1][l3]blend=all_mode=screen:all_opacity=0.28,"
 if '--cor' in sys.argv:
     i = sys.argv.index('--cor')
     cor = float(sys.argv[i + 1])
@@ -21,6 +21,8 @@ if '--cor' in sys.argv:
 pasta, video = sys.argv[1:3]
 audio = sys.argv[3:4]
 tom = sorted((t for f in glob.glob(os.path.join(pasta, 'tomadas-*.json')) for t in json.load(open(f))), key=lambda t: t['ini'])
+larg = int.from_bytes(open(glob.glob(os.path.join(pasta, '*', '*.png'))[0], 'rb').read(24)[16:20], 'big')
+luz = luz.replace('SIGMA', str(round(larg / 45)))  # o halo acompanha a resolução
 cmd, filtro, ant, dur = ['ffmpeg', '-y', '-v', 'error'], [], None, 0
 for i, t in enumerate(tom):
     tem = len(glob.glob(os.path.join(pasta, t['nome'], '*.png')))

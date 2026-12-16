@@ -507,14 +507,21 @@ def ceu_de_noite(baixo, alto, ambiente, estrelas=1.0, densidade=55, nuvens=0.0):
 
 # ---------- câmera e render ----------
 def tomada(t, pais):
-    """Cria a câmera de uma tomada: {'nome','lente','camera':[[s,pos]],'alvo':[[s,pos]],'pai'}."""
+    """Cria a câmera de uma tomada: {'nome','lente','camera':[[s,pos]],'alvo':[[s,pos]],'pai'}.
+
+    'gira': [[s, graus]] inclina a câmera em volta do eixo em que ela olha (positivo = a cena tomba para a direita)."""
     pai = pais.get(t.get('pai'))
     cam = ligar(bpy.data.objects.new('cam_' + t['nome'], bpy.data.cameras.new('cam_' + t['nome'])), pai)
     alvo = vazio('alvo_' + t['nome'], pai=pai)
     cam.data.lens, cam.data.clip_start, cam.data.clip_end = t.get('lente', 26), 0.01, 400
-    mover(cam, t['camera'])
+    movel = cam
+    if t.get('gira'):  # quem anda e olha é um suporte; a câmera, presa nele, só inclina
+        movel = vazio('suporte_' + t['nome'], pai=pai)
+        cam.parent = movel
+        mover(cam, [(s, (0, 0, math.radians(g))) for s, g in t['gira']], 'rotation_euler')
+    mover(movel, t['camera'])
     mover(alvo, t['alvo'])
-    c = cam.constraints.new('TRACK_TO')
+    c = movel.constraints.new('TRACK_TO')
     c.target, c.track_axis, c.up_axis = alvo, 'TRACK_NEGATIVE_Z', 'UP_Y'
     if t.get('cima'):  # direção que fica para cima no quadro (deita a câmera)
         alvo.rotation_euler = Vector(t['cima']).to_track_quat('Z', 'Y').to_euler()
