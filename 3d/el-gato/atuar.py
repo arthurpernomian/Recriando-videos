@@ -24,7 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import partes  # noqa: E402
 
 QPS = 30
-W, H, OX, OY = 1400, 1560, 700, 230  # a tela do boneco; (OX, OY) = onde fica o ponto (0, 0)
+W, H, OX, OY = 1900, 2080, 950, 720  # com folga: quepe, coque e braço erguido nunca encostam na borda
+# a tela do boneco; (OX, OY) = onde fica o ponto (0, 0)
 PRETO = (22, 20, 20)
 TRACO, MEMBRO = 15, 29
 
@@ -274,12 +275,16 @@ class Pincel:
     def peca(s, im, ancora, M):
         """Cola uma imagem (2 pixels por unidade)."""
         A = s.base @ M @ np.array([[.5, 0, -ancora[0]], [0, .5, -ancora[1]], [0, 0, 1.0]])
-        g = cv2.warpAffine(im, A[:2], (s.im.shape[1], s.im.shape[0]), flags=cv2.INTER_LINEAR)
-        y, x = np.where(g[::8, ::8, 3] > 0)
-        if len(x) == 0:
+        h, w = im.shape[:2]
+        q = np.array([(0, 0, 1), (w, 0, 1), (0, h, 1), (w, h, 1)]) @ A.T  # só o pedaço que a peça ocupa (bem mais rápido)
+        x0, y0 = np.maximum(0, np.floor(q[:, :2].min(0)).astype(int) - 2)
+        x1, y1 = np.minimum((s.im.shape[1], s.im.shape[0]), np.ceil(q[:, :2].max(0)).astype(int) + 2)
+        if x1 <= x0 or y1 <= y0:
             return
-        c = np.s_[max(0, y.min() * 8 - 8):y.max() * 8 + 16, max(0, x.min() * 8 - 8):x.max() * 8 + 16]
-        f = g[c].astype(np.uint16)
+        B = A[:2].copy()
+        B[:, 2] -= (x0, y0)
+        f = cv2.warpAffine(im, B, (int(x1 - x0), int(y1 - y0)), flags=cv2.INTER_AREA if s.e < 1 else cv2.INTER_LINEAR).astype(np.uint16)
+        c = np.s_[y0:y1, x0:x1]
         s.im[c] = np.minimum(255, f + s.im[c].astype(np.uint16) * (255 - f[..., 3:4]) // 255).astype(np.uint8)
 
 
@@ -461,7 +466,7 @@ def desenhar(n, c, f, pecas, e):
 
 
 def um_quadro(n, c, f, pecas, e):
-    im = cv2.resize(desenhar(n, c, f, pecas, e * 1.5), (round(W * e), round(H * e)), interpolation=cv2.INTER_AREA).astype(np.float32)
+    im = cv2.resize(desenhar(n, c, f, pecas, e * 1.35), (round(W * e), round(H * e)), interpolation=cv2.INTER_AREA).astype(np.float32)
     im[..., :3] = np.minimum(255, im[..., :3] * 255 / np.maximum(im[..., 3:4], 1))
     if f.get('textura'):  # luz de contorno: um fio claro na borda de cima e da direita
         a = im[..., 3] / 255
@@ -483,7 +488,10 @@ def fazer(args):
     pecas = partes.carregar(a.f, pngs)
     qs = a.quadros()
     for q, n, c in qs:
-        cv2.imwrite(os.path.join(pasta, f'{q:04d}.png'), um_quadro(n, c, a.f, pecas, e), [cv2.IMWRITE_PNG_COMPRESSION, 2])
+        im = um_quadro(n, c, a.f, pecas, e)
+        if max(im[0, :, 3].max(), im[-1, :, 3].max(), im[:, 0, 3].max(), im[:, -1, 3].max()) > 8:
+            raise SystemExit(f'CORTADO: {nome}, quadro {q}: o desenho encostou na borda da tela. Aumente W, H ou OY.')
+        cv2.imwrite(os.path.join(pasta, f'{q:04d}.png'), im, [cv2.IMWRITE_PNG_COMPRESSION, 2])
     return nome, qs[0][0], qs[-1][0], len(qs)
 
 
@@ -503,6 +511,6 @@ if __name__ == '__main__':
     J = json.load(open(info)) if os.path.exists(info) else {}
     with ProcessPoolExecutor(8) as ex:
         for nome, a, b, n in ex.map(fazer, [(A.elenco, A.palavras, A.pngs, saida, x, A.escala) for x in nomes]):
-            J[nome] = {'ini': a, 'fim': b, 'relevo': bool(F[runpy_atores[nome]['quem']].get('textura'))}
+            J[nome] = {'ini': a, 'fim': b, 'tela': [W, H, H - OY], 'forte': F[runpy_atores[nome]['quem']].get('forte', 1), 'relevo': bool(F[runpy_atores[nome]['quem']].get('textura'))}
             print(nome, a, b, n, flush=True)
     json.dump(J, open(info, 'w'), indent=1)

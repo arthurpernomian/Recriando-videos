@@ -369,7 +369,9 @@ def boneco(nome, peca, altura, pos, pai=None, luz=0.25, caras=None, sol=None, ap
     c = giro.constraints.new('LOCKED_TRACK')
     c.target, c.track_axis, c.lock_axis = OLHO, 'TRACK_NEGATIVE_Y', 'LOCK_Z'
     if nome in ATUA:  # boneco por partes: tela de 1400 x 1560 com a base em y = 1330 (o atuar.py usa a mesma unidade das peças)
-        caras, tam, pe = None, (1400 * m, 1560 * m), (0, 0, (h_px - 1330) * m)
+        lt, at, base = ATUA[nome].get('tela', (1400, 1560, 1330))
+        caras, tam, pe = None, (lt * m, at * m), (0, 0, (h_px - base) * m)
+        raiz['rosto'] = ((h_px - 225) * m, 265 * m * ATUA[nome].get('forte', 1))  # altura do rosto e meia largura com o cabelo (conferir_corte)
         frente, atras = sequencia(nome, luz), sequencia(nome, 0)
     else:
         tam, pe, frente, atras = (w_px * m, altura), (0, 0, 0), imagem(f'pecas/{peca}.png', luz, True), imagem(f'pecas/{peca}.png', 0, True)
@@ -526,11 +528,44 @@ def preparar_render(largura, altura, amostras, exposicao=0.0):
     r.engine = 'BLENDER_EEVEE'
     r.resolution_x, r.resolution_y, r.resolution_percentage = largura, altura, 100
     r.fps = QPS
-    r.use_motion_blur, r.motion_blur_shutter = True, 0.5
+    r.use_motion_blur, r.motion_blur_shutter = True, 0.28
+    r.filter_size = 1.1  # mais nítido que o padrão (1,5)
     s.eevee.taa_render_samples = amostras
     s.eevee.use_raytracing = True
     s.eevee.use_shadows = True
+    s.eevee.ray_tracing_options.resolution_scale = '1'  # reflexo na resolução cheia
+    s.eevee.shadow_ray_count, s.eevee.shadow_step_count = 2, 8
     s.eevee.shadow_pool_size = '1024'
     s.view_settings.view_transform = 'Khronos PBR Neutral'
     s.view_settings.exposure = exposicao
     r.image_settings.file_format = 'PNG'
+
+
+def conferir_corte(tomadas, cams, passo=3):
+    """Avisa onde a câmera corta o rosto de alguém. Devolve [(tomada, boneco, % do tempo cortado, de, até)]."""
+    from bpy_extras.object_utils import world_to_camera_view
+    s = bpy.context.scene
+    gente = [o for o in s.objects if o.get('rosto')]
+    cont = {}
+    for t in tomadas:
+        for f in range(round(q(t['ini'])), round(q(t['fim'])), passo):
+            s.frame_set(f)
+            cam = cams[t['nome']]
+            lado = cam.matrix_world.to_3x3() @ Vector((1, 0, 0))
+            for o in gente:
+                filhos = [x for x in o.children_recursive if x.name.endswith('_corpo')]
+                if not filhos or filhos[0].hide_render:
+                    continue
+                z, r = o['rosto']
+                e = o.matrix_world.to_scale()[2]
+                c = o.matrix_world.translation + Vector((0, 0, z * e))
+                a, b = (world_to_camera_view(s, cam, c + lado * r * e * k) for k in (-1, 1))
+                if a.z <= 0 or b.x < .03 or a.x > .97:  # fora do quadro
+                    continue
+                k = cont.setdefault((t['nome'], o.name), [0, 0, []])
+                k[0] += 1
+                h = (b.x - a.x) * s.render.resolution_x / s.render.resolution_y / 2
+                if a.x < 0 or b.x > 1 or a.y + h * 1.25 > 1 or a.y - h < 0:
+                    k[1] += 1
+                    k[2].append((f - 1) / QPS)
+    return [(t, n, round(100 * c / v), round(min(l), 1), round(max(l), 1)) for (t, n), (v, c, l) in cont.items() if c]

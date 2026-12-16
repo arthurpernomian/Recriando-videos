@@ -6,7 +6,14 @@ import os
 import subprocess
 import sys
 
-cor = 1.0
+cor, nit = 1.0, ''
+if '--nitido' in sys.argv:  # realce leve das bordas
+    sys.argv.remove('--nitido')
+    nit = 'unsharp=5:5:0.45:5:5:0,'
+luz = ''
+if '--brilho' in sys.argv:  # halo suave em volta do que é muito claro
+    sys.argv.remove('--brilho')
+    luz = "split[l1][l2];[l2]lutrgb=r='clip((val-212)*5,0,255)':g='clip((val-212)*5,0,255)':b='clip((val-212)*5,0,255)',gblur=sigma=16[l3];[l1][l3]blend=all_mode=screen:all_opacity=0.28,"
 if '--cor' in sys.argv:
     i = sys.argv.index('--cor')
     cor = float(sys.argv[i + 1])
@@ -29,7 +36,7 @@ for i, t in enumerate(tom):
     else:
         filtro.append(f'[{ant}][e{i}]concat=n=2:v=1:a=0,settb=1/30,setpts=N[j{i}]')
         ant, dur = f'j{i}', dur + t['quadros']
-filtro.append(f'[{ant}]fps=30,hue=s={cor},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709[s]')
+filtro.append(f'[{ant}]fps=30,format=gbrp,{luz}hue=s={cor},{nit}scale=out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709[s]')
 if audio:
     cmd += ['-i', audio[0]]
 cmd += ['-filter_complex', ';'.join(filtro), '-map', '[s]']

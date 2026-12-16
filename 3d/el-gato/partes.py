@@ -8,8 +8,8 @@ import os
 import cv2
 import numpy as np
 
-CENTRO = (380, 470)  # onde fica o centro da cabeça na peça (em unidades)
-TELA = (760, 720)
+CENTRO = (460, 700)  # onde fica o centro da cabeça na peça (em unidades)
+TELA = (920, 940)
 
 
 def ler(caminho):
@@ -47,6 +47,10 @@ def chapar(p, forca=1.0):
 
 
 def encaixar(p, matriz, tela, contorno=12):
+    cantos = [np.array(matriz, float) @ (x, y, 1) for x in (0, p.shape[1]) for y in (0, p.shape[0])]
+    for x, y in cantos:  # a peça inteira, com o contorno, tem de caber na tela
+        if min(x, y, tela[0] - x, tela[1] - y) < contorno:
+            raise SystemExit(f'CORTADO: peça de {p.shape[1]}x{p.shape[0]} não cabe na tela {tela}: canto em {x:.0f}, {y:.0f}')
     """Põe a peça numa tela (em unidades, 2 px cada) com contorno preto por fora; alfa já multiplicado."""
     W, H = tela[0] * 2, tela[1] * 2
     q = p.astype(np.float32)
@@ -84,7 +88,7 @@ def cabeca(p, f):
         q[dentro, :3] = tom
         if f['tipo'] == 'costas':
             cv2.line(q, (int(cx), int(h * .12)), (int(cx), h - 8), (18, 16, 16), 7, cv2.LINE_AA)
-    elif f.get('textura'):  # rosto com volume: claro em cima à esquerda, sombra lilás embaixo à direita
+    elif f.get('textura') or f.get('volume'):  # rosto com volume: claro em cima à esquerda, sombra lilás embaixo à direita
         yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
         d = np.hypot((xx - (cx - larg / esc * .16)) / (x1 - x0), (yy - (y0 + (y1 - y0) * .36)) / (y1 - y0))
         s = np.clip((d - .30) / .52, 0, 1)[..., None] ** 1.5
@@ -100,6 +104,13 @@ def cabeca(p, f):
 
 def tronco(p, f):
     h, w = p.shape[:2]
+    if f.get('volume'):  # corpo roliço: escurece nos lados, com um fio de brilho na vertical
+        x = np.linspace(-1, 1, w, dtype=np.float32)
+        s = 1.06 - .50 * np.clip(np.abs(x + .12), 0, 1) ** 2.6 + .20 * np.exp(-((x - .34) / .11) ** 2)
+        y = np.linspace(0, 1, h, dtype=np.float32)
+        s = s[None, :] * (1.04 - .20 * y[:, None] ** 2.5)
+        p = chapar(p)
+        p[..., :3] = np.clip(p[..., :3] * s[..., None], 0, 255)
     lw, lh = f.get('tronco', (306, 350))
     if f.get('tipo') == 'costas':  # costas lisas: some com o zíper, os cordões e o bolso da frente
         p = p.copy()
@@ -110,7 +121,7 @@ def tronco(p, f):
         m = cv2.GaussianBlur(m, (0, 0), w * .03)[..., None]
         p[..., :3] = p[..., :3] * (1 - m) + cor * m
         cv2.line(p, (w // 2, int(h * .14)), (w // 2, int(h * .84)), (14, 12, 12, 255), 6, cv2.LINE_AA)
-    return encaixar(p if f.get('textura') else chapar(p), [[lw / w, 0, 200 - lw / 2], [0, lh / h, 40]], (400, 480))
+    return encaixar(p if f.get('textura') or f.get('volume') else chapar(p), [[lw / w, 0, 200 - lw / 2], [0, lh / h, 40]], (400, 480))
 
 
 def objetos(caminho, nomes, alturas):

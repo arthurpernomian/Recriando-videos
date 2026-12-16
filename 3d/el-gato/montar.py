@@ -24,6 +24,7 @@ p.add_argument('--tempos')
 p.add_argument('--tamanho', default='540x960')
 p.add_argument('--amostras', type=int, default=16)
 p.add_argument('--blend')
+p.add_argument('--conferir', action='store_true', help='só diz onde a câmera corta o rosto de alguém')
 p.add_argument('--lugares', help='pasta com outro lugares.py (outro vídeo usando o mesmo kit)')
 A = p.parse_args(sys.argv[sys.argv.index('--') + 1:])
 FUSAO = 0.3
@@ -47,6 +48,10 @@ os.makedirs(A.saida, exist_ok=True)
 json.dump([{**{k: t[k] for k in ('nome', 'ini', 'fim', 'passa')}, 'quadros': round(K.q(t['fim'])) - round(K.q(t['ini'])) + (round(FUSAO * K.QPS) if t['passa'] == 'fusao' else 0)} for t in tomadas],
           open(os.path.join(A.saida, f'tomadas-{A.lugar}.json'), 'w'))
 print('MONTADO', A.lugar, round(time.time() - t0, 1), 's', len(bpy.data.objects), 'objetos', flush=True)
+if A.conferir:
+    for x in K.conferir_corte(tomadas, cams):
+        print('CORTE', *x, flush=True)
+    sys.exit()
 if A.blend:
     bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A.blend), compress=True)
 tempos = []
