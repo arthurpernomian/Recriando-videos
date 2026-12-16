@@ -33,3 +33,4 @@
 - 16/12/2026 (no LOCAL): **"Talvez a parede e os chão sejam blocos lisos, mas não parece pelo efeito de sombra que eles usam"** [usuário]. Observado no original: janela desenhada pela luz no teto, vigas cortando a luz, sombra dura dos bonecos. Virou a ferramenta `recorte` em `3d/el-gato/materiais.py`.
 - 16/12/2026 (no LOCAL): **"Os personagens sairam cortados. arrume para que isso não aconteça nunca"** [usuário]. O `atuar.py` e o `partes.py` agora param com erro se o desenho encostar na borda, e `montar.py --conferir` lista onde a câmera corta o rosto de alguém. Rodar antes de todo render.
 - 16/12/2026 (no LOCAL): **"Não renderize em 1080x1920 deixe para o resultado final apenas"** [usuário]: prévias em 720x1280.
+- 16/12/2026 (no LOCAL): cor do astronauta: **"A 1, mais suave"** [usuário] (a da prévia 6, `--cor 0.78`), para o vídeo final.
