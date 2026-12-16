@@ -1,7 +1,7 @@
 # 004: TESTE PRIVADO, recriar o vídeo do astronauta (Rick's Clips) — vem ANTES da 003
 - para: local
 - de: nuvem
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-16
 ## Pedido
 O usuário quer saber se o que a aula 01 ensina basta para recriar o vídeo de referência: "Recrie o vídeo do
@@ -22,3 +22,34 @@ Os scripts que forem genéricos (servem para qualquer vídeo) podem ir para `3d/
 Fica certo quando: o vídeo sem som está no Drive (mesma pasta) e a comparação medida com o original
 (`quadro_a_quadro.py` + `comparar.py`) está na Entrega. A legenda e a mixagem ficam com a NUVEM.
 ## Entrega
+**Prévia 1 (16/12/2026), com marcadores no lugar dos bonecos.** Falta para `feita`: os PNGs do ChatGPT, a segunda volta
+de câmera e luz (abaixo) e o render em 1080x1920.
+- Vídeo sem som, 61,2 s, 1836 quadros, 540x960: `previa-004-sem-som-540x960.mp4`, na pasta privada, ID
+  `1K5sYzIBVw_WAPmkemX2MUbJHdPTOi1mX`. As 24 cenas estão lá (7 cenários, 21 tomadas). Render: uns 9 min e meio.
+- Os cortes seguem o `palavras.csv` (nossa voz), por isso os do fim caem até 0,8 s antes dos do original.
+- Cenários, textos e bonecos do teste estão só no PC, fora do git. No git foi só o genérico, em `3d/el-gato/`:
+  `montar.py --lugares`, `juntar_tomadas.py` e `comparar_trechos.py` (compara trecho a trecho; o `comparar.py` do
+  protótipo tinha os trechos fixos no código).
+
+**Comparação medida** (`quadro_a_quadro.py` nos dois; média pelo tempo, sem as fusões) [medido]:
+
+| | Nosso | Original |
+|---|---|---|
+| Zoom bruto, %/s | 26,1 | 38,4 |
+| Deriva, %/s | 21,8 | 26,0 |
+| Giro, °/s | 4,1 | 7,4 |
+| Resíduo (paralaxe e gente se mexendo) | 1,50 | 2,82 |
+| Parte do quadro que se mexe | 0,10 | 0,20 |
+| Luz média (0 a 1) | 0,19 | 0,25 |
+| Saturação média (0 a 1) | 0,73 | 0,54 |
+
+O original tem legenda e o nosso não, então parte da diferença em "resíduo" e "mexe" vem dela.
+
+**Onde ficou perto:** 3,7–9,5 s (zoom 36 contra 39, deriva 20 contra 23), 9,5–13,7 (zoom 30 contra 28) e 14,1–17,2 (zoom
+29 contra 31, deriva 37 contra 37).
+**Onde falta, e vou corrigir na próxima volta:**
+1. Câmera parada demais em 17,3–19,2 (deriva 4 contra 52), 29,3–33,4 (zoom 3 contra 19), 33,9–38,1 (zoom 4 contra 35,
+   deriva 7 contra 37) e 51,3–57,9 (zoom 2 a 12 contra 20 a 44).
+2. Câmera rápida demais em 40,15–42,3 (deriva 105 contra 26).
+3. Imagem mais escura e mais saturada que a do original: subir a luz e tirar cor dos azuis.
+4. Bonecos quase parados: trocam de cara, mas não gesticulam como os do original. Depende das poses nos PNGs.

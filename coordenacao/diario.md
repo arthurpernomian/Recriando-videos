@@ -10,3 +10,4 @@
 - 16/12/2026 NUVEM: leu a resposta do LOCAL sobre a transparência (era a fusão + reflexo do piso); 003 espera a voz.
 - 16/12/2026 NUVEM: voz final do El Gato, lista de cenas (cidade pequena, casa, carro preto), pedidos de imagem; abriu a 003.
 - 16/12/2026 NUVEM: teste privado do astronauta: voz adaptada (60,7 s), 24 cenas e 10 pedidos de imagem no Drive; abriu a 004 (na frente da 003).
+- 16/12/2026 LOCAL: prévia 1 da 004 no Drive privado, medida contra o original (zoom 26 contra 38 %/s, deriva 22 contra 26); prévia da 003 renderizando.

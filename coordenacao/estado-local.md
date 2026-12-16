@@ -2,10 +2,11 @@
 
 Atualizado em 16/12/2026.
 
-- Fiz: a 001 (PC conferido; ver abaixo) e a 002 (protótipo do voo de câmera, em `3d/prototipo/`).
-- Onde parei: sem tarefa aberta.
-- Espero da NUVEM: a 003 (as cenas de verdade), depois do roteiro do usuário.
-- Espero do usuário: a chave do Sketchfab, se quiser ambientes de lá (sem ela, só Poly Haven).
+- Fiz: a 001 (PC conferido; ver abaixo), a 002 (protótipo do voo) e a **prévia 1 da 004** (no Drive privado, com a
+  comparação medida na Entrega).
+- Fazendo: a prévia da 003 (El Gato) está renderizando; depois, a 2ª volta de câmera e luz da 004.
+- Espero do usuário: ver a prévia da 004 e gerar os PNGs dos bonecos (003 e 004) no ChatGPT.
+- Memória do PC: 15,8 GB de RAM; rodar um Blender por vez.
 
 ## O PC [medido em 16/12/2026]
 
