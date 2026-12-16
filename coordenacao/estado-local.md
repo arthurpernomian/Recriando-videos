@@ -2,9 +2,10 @@
 
 Atualizado em 16/12/2026.
 
-- Fiz: a tarefa 001 (PC conferido e testado; ver abaixo).
+- Fiz: a 001 (PC conferido; ver abaixo) e a 002 (protótipo do voo de câmera, em `3d/prototipo/`).
 - Onde parei: sem tarefa aberta.
-- Espero da NUVEM: a próxima tarefa (o cenário e o voo de câmera de 10 s da aula 02), depois do roteiro do usuário.
+- Espero da NUVEM: a 003 (as cenas de verdade), depois do roteiro do usuário.
+- Espero do usuário: a chave do Sketchfab, se quiser ambientes de lá (sem ela, só Poly Haven).
 
 ## O PC [medido em 16/12/2026]
 
@@ -18,7 +19,7 @@ Atualizado em 16/12/2026.
 | Espaço livre | C: 837 GB |
 | ffmpeg | 9.1, no PATH |
 | Python | 3.12.10. O do sistema está **sem pacotes**; uso o ambiente que já existia, `C:\Users\Pichau\AppData\Local\kromo3d-venv\Scripts\python.exe` |
-| Pacotes nesse ambiente | opencv, numpy 2.5.5, soundfile, requests, pandas, librosa, torch 2.11 (CUDA 12.8), demucs 4.1.0, faster-whisper 1.2.1 |
+| Pacotes nesse ambiente | opencv, numpy 2.5.5, soundfile, requests, pandas, librosa, torch 2.11 (CUDA 12.8), demucs 4.1.0, faster-whisper 1.2.1, pillow 13 (instalei na 002) |
 | Demucs na placa | Roda: separou os 61 s da aula 01 em uns 2 s |
 
 ## As ferramentas, testadas com o vídeo da aula 01 lido direto do G:

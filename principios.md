@@ -39,3 +39,9 @@ personagem inventado que lembre o tipo, nunca a pessoa.
 
 Na história inventada, a explicação vira revelação. Ela tem de dar sentido ao que já apareceu, e alguma pista tem
 de ter sido mostrada antes.
+## 6. A câmera começa antes do corte e termina depois (tarefa 002, 16/12/2026)
+
+O movimento de cada tomada tem de já estar andando no primeiro quadro e ainda estar andando no último.
+- **Por quê:** a curva suave começa e termina parada. Se ela cabe exatamente dentro da tomada, a câmera freia em toda
+  troca, e o vídeo "respira" quando deveria correr. No protótipo, isso derrubou a abertura para −19% de zoom por segundo;
+  começando 0,4 s antes, foi para −41%, igual à referência [medido].
