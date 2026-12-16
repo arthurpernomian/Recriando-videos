@@ -1,6 +1,6 @@
 ---
 name: estilo-visual-recorte
-description: Use when planning, building, rendering or reviewing any video with 2D cut-out characters inside 3D scenes (Recriando-videos, El Gato, astronauta, Shorts novos), including prompts de imagem dos bonecos, cenário, luz, sombra, textura, câmera, expressão, animação, cor, prévia ou vídeo final no Blender.
+description: Use when planning, building, rendering or reviewing any video with 2D cut-out characters inside 3D scenes (Recriando-videos, El Gato, astronauta, Shorts novos), including prompts de imagem dos bonecos, cenário, luz, sombra, textura, câmera, expressão, animação, cor, música, trilha, efeitos sonoros, mixagem, áudio, prévia ou vídeo final no Blender.
 ---
 
 # Estilo visual: bonecos 2D recortados num mundo 3D
@@ -22,7 +22,7 @@ Não vale para os Shorts 2D do Kromo nem para o Kromo de blocos: lá valem as re
 
 ## O que todo plano de cena traz
 
-Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
+Preencha os 9 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 
 1. **Frase e foco:** a fala, os tempos da voz e quem ela cita. A câmera vai até essa pessoa ou objeto.
 2. **Personagens:** peças, cor do corpo + 1 acessório que identifica, altura, onde pisam.
@@ -31,7 +31,8 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 5. **Superfícies:** material de cada parede, piso e objeto grande (relevo, brilho, reflexo).
 6. **Luz recortada:** de onde vem a luz dura, que forma ela desenha (janela, viga, grade) e onde a sombra cai.
 7. **Câmera:** início, fim, aproximação, inclinação e a passagem para a cena seguinte.
-8. **Conferência:** os avisos de corte e os números do fim desta página.
+8. **Som:** o que a música faz, os efeitos de cada ação com o tempo, e onde entra o silêncio.
+9. **Conferência:** os avisos de corte e os números do fim desta página.
 
 ## Personagens
 
@@ -84,6 +85,17 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
   fusão de 0,3 s. Corte seco só no susto.
 - Boneco citado aparece **inteiro**. Só pode sair pela lateral quem a câmera está deixando para trás.
 
+## Som (extremamente importante para o usuário)
+
+- **OBRIGATÓRIO em todo vídeo:** seguir o [guia de áudio](guia-de-audio.md) do usuário e a [receita de som](receita-de-som.md). Vídeo sem o som novo não está pronto.
+- Música que chama atenção, com tema próprio e uma virada em cada virada da história; efeito em quase toda ação, em camadas nas pancadas grandes.
+- Silêncio curto antes das maiores pancadas. Fundo alto, mas toda palavra da voz entendida.
+
+## Abertura
+
+- **Os 2 primeiros segundos prendem:** começa colado no rosto ou no objeto mais ameaçador ou estranho da história, encarando a câmera, com luz acendendo e pancada
+  de som; depois recua de uma vez e mostra o lugar (aprovado no El Gato: a cara do robô).
+
 ## Antes de mandar ao usuário
 
 1. Bonecos desenhados sem erro `CORTADO` (a trava do programa).
@@ -91,4 +103,5 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 3. Folha de quadros de todas as cenas **olhada de verdade**, ao lado da referência quando houver: fundo vazio? sombra dura? rosto legível? pés no chão?
 4. Prévia em **720x1280**, 30 quadros por segundo. **1080x1920 só no vídeo final**, depois da aprovação.
 5. Medir câmera, movimento, luz e cor e dizer o que ainda está diferente, sem esconder.
-6. Se algo vai sair diferente do pedido, avisar **antes** e dizer por quê.
+6. Som conferido pela receita (palavras entendidas, volume, viradas no lugar) e ouvido pelo usuário.
+7. Se algo vai sair diferente do pedido, avisar **antes** e dizer por quê.
