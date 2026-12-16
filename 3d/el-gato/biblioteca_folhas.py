@@ -34,11 +34,3 @@ for k, n in enumerate(('T.placas', 'inox', 'azulejo', 'T.losangos', 'T.canelado'
     d.rectangle((x, y, x + 12 + d.textlength(n, font=F(20)) + 12, y + 30), fill=(24, 26, 30))
     d.text((x + 12, y + 4), n, fill=(255, 255, 255), font=F(20))
 S.save(f'{B}/superficies.jpg', quality=90)
-m = [Image.open(f'{B}/moldes/molde-{n}.png').convert('RGB').resize((600, 422), Image.LANCZOS) for n in ('padrao', 'forte', 'gravido', 'bebe')]
-S = Image.new('RGB', (1200, 960), (255, 255, 255))
-d = ImageDraw.Draw(S)
-d.text((14, 12), 'MOLDES: cabeça pequena em ovo em pé, ombro largo que afina. Nunca bola.', fill=(20, 20, 24), font=F(27))
-for k, (q, n) in enumerate(zip(m, ('padrão', 'forte', 'grávido', 'bebê'))):
-    S.paste(q, (k % 2 * 600, 60 + k // 2 * 450))
-    d.text((k % 2 * 600 + 300, 60 + k // 2 * 450 + 424), n, fill=(20, 20, 24), font=F(22), anchor='mm')
-S.save(f'{B}/moldes.jpg', quality=90)

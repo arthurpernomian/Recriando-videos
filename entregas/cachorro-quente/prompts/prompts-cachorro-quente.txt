@@ -1,39 +1,38 @@
-CACHORRO-QUENTE: pedidos de imagem, versão 4
-(corpo padrão: ombro largo que afina, cabeça ainda menor, roupa rica em textura)
-Esta versão SUBSTITUI as anteriores. Não anexe imagens antigas.
+CACHORRO-QUENTE: pedidos de imagem, versão final
+Esta versão SUBSTITUI todas as anteriores. Apague os moldes antigos.
 
 COMO FAZER
 1. Abra uma conversa nova no ChatGPT.
-2. Gere primeiro só o P01-beto, anexando o molde-padrao.png.
+2. Gere primeiro só o P01-beto, anexando a referencia-estilo.png.
 3. Mande o P01-beto aqui. Eu confiro antes de você gerar os outros.
-4. Nos outros, anexe o molde indicado E a imagem P01-beto aprovada (para o traço e a textura ficarem iguais).
+4. Nos outros, anexe a referência indicada E a imagem P01-beto aprovada.
 5. Um pedido por vez. Salve com o nome do pedido (ex.: P02-lucas-chapeiro.png).
 
 SE SAIR ERRADO, responda no ChatGPT:
-- redondo: "refaça seguindo o contorno do molde: cabeça pequena em ovo em pé e tronco com ombro largo que afina"
+- formato errado: "use exatamente o formato e as proporções da imagem de referência, só troque o personagem e a roupa"
 - roupa simples: "mantenha o formato e capriche na roupa: trama do tecido, costuras, dobras, botões e objetos no bolso bem visíveis"
 - com rosto ou braços: "a mesma imagem, sem rosto e sem braços"
 
 LISTA
-[ ] P01-beto  (anexar: molde-padrao)
-[ ] P02-lucas-chapeiro  (anexar: molde-padrao + P01-beto)
-[ ] P03-marcao-ajudante  (anexar: molde-forte + P01-beto)
-[ ] P04-medica  (anexar: molde-padrao + P01-beto)
-[ ] P05-beto-gravido  (anexar: molde-gravido + P01-beto)
-[ ] P06-bebe-espatula  (anexar: molde-bebe + P01-beto)
-[ ] P07-bebe-maionese  (anexar: molde-bebe + P01-beto)
+[ ] P01-beto  (anexar: referencia-estilo.png)
+[ ] P02-lucas-chapeiro  (anexar: referencia-estilo.png + P01-beto)
+[ ] P03-marcao-ajudante  (anexar: referencia-forte.png + P01-beto)
+[ ] P04-medica  (anexar: referencia-estilo.png + P01-beto)
+[ ] P05-beto-gravido  (anexar: referencia-estilo.png + P01-beto)
+[ ] P06-bebe-espatula  (anexar: referencia-estilo.png + P01-beto)
+[ ] P07-bebe-maionese  (anexar: referencia-estilo.png + P01-beto)
 
 
 ===== PEDIDO P01-beto =====
-ANEXAR: molde-padrao.png
+ANEXAR: referencia-estilo.png
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Beto, homem adulto de uns 30 anos, comilão e simpático.
 
-MOLDE: a imagem "molde-padrao.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo castanho-escuro liso e curto, bagunçado, com mechas bem definidas e fios visíveis.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo castanho-escuro liso e curto, bagunçado, com mechas bem definidas e fios visíveis.
 
-TRONCO: ombros largos e arredondados que afinam até a cintura, comprido, quase 2 vezes mais alto que largo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Camisa havaiana de algodão leve, azul-turquesa, aberta na frente, com estampa de folhas de palmeira, hibiscos amarelos e abacaxis.
@@ -41,7 +40,7 @@ ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Gola da camisa dobrada, vista por dentro, com forro mais claro.
 - Bolso no peito com um guardanapo de papel amassado para fora.
 - 4 botões de casca de coco; um deles quase caindo, preso por um fio.
-- Cós de bermuda jeans com cinto de couro marrom gasto e fivela de metal.
+- Bermuda jeans aparecendo embaixo, com cinto de couro marrom gasto e fivela de metal.
 Tudo com TEXTURA REAL do material bem visível: trama do tecido, pelinhos, costuras pespontadas com linha de outra cor, dobras e amassados, botões com furinhos e brilho, desgaste nas bordas, sombra embaixo de cada peça sobreposta. Aparência de ilustração 3D de alto nível, com volume e luz vindo de cima à esquerda. Nada de cor chapada.
 
 CONTORNO: preto puro e grosso só em volta de cada peça; por dentro, linhas mais finas.
@@ -49,15 +48,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P02-lucas-chapeiro =====
-ANEXAR: molde-padrao.png e a imagem P01-beto
+ANEXAR: referencia-estilo.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Lucas, homem adulto de uns 25 anos, chapeiro de lanchonete.
 
-MOLDE: a imagem "molde-padrao.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo loiro liso e curto saindo por baixo de um chapéu branco de cozinheiro, baixo, de tecido amassado com pregas e costura na faixa.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo loiro liso e curto saindo por baixo de um chapéu branco de cozinheiro, baixo, de tecido amassado com pregas e costura na faixa.
 
-TRONCO: ombros largos e arredondados que afinam até a cintura, comprido, quase 2 vezes mais alto que largo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Camiseta vermelha de malha, com gola canelada.
@@ -73,15 +72,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P03-marcao-ajudante =====
-ANEXAR: molde-forte.png e a imagem P01-beto
+ANEXAR: referencia-forte.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: Marcão, homem adulto de uns 40 anos, grandalhão e musculoso, ajudante de lanchonete.
 
-MOLDE: a imagem "molde-forte.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-forte.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curto, com uma bandana verde-escura de tecido, com nó e dobras, amarrada na testa.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curto, com uma bandana verde-escura de tecido, com nó e dobras, amarrada na testa.
 
-TRONCO: enorme e forte: ombros e peito muito largos que afinam até a cintura. Musculoso, nunca gordo nem redondo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: largo e forte como o da referência, ombros e peito grandes. Musculoso, sem esticar. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Camiseta preta esticada nos músculos do peito, com desbotado e costura reforçada.
@@ -97,15 +96,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P04-medica =====
-ANEXAR: molde-padrao.png e a imagem P01-beto
+ANEXAR: referencia-estilo.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: uma médica adulta de uns 45 anos.
 
-MOLDE: a imagem "molde-padrao.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso preso, com touca cirúrgica azul-clara de tecido, com pregas, elástico e fios soltos na testa.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso preso, com touca cirúrgica azul-clara de tecido, com pregas, elástico e fios soltos na testa.
 
-TRONCO: ombros largos e arredondados que afinam até a cintura, comprido, quase 2 vezes mais alto que largo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: curto e compacto como o da referência, com a roupa no caimento natural dela. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Jaleco branco de sarja, com lapela larga, abotoado, com vincos de passado a ferro.
@@ -121,15 +120,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P05-beto-gravido =====
-ANEXAR: molde-gravido.png e a imagem P01-beto
+ANEXAR: referencia-estilo.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: o MESMO Beto da imagem P01-beto, com uma barriga enorme e cômica.
 
-MOLDE: a imagem "molde-gravido.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Igual à do P01, com o cabelo mais bagunçado.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Igual à do P01, com o cabelo mais bagunçado.
 
-TRONCO: mesmos ombros do Beto, com uma barriga grande embaixo, toda coberta pela roupa. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: o mesmo tronco do Beto, com uma barriga redonda e enorme saindo para a frente e para os lados, toda coberta pela roupa. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - A mesma camisa havaiana turquesa do P01, esticada ao máximo, com rugas saindo dos botões.
@@ -144,15 +143,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P06-bebe-espatula =====
-ANEXAR: molde-bebe.png e a imagem P01-beto
+ANEXAR: referencia-estilo.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: um bebê de desenho animado, sério e engraçado.
 
-MOLDE: a imagem "molde-bebe.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Tufinho de cabelo loiro liso e mini chapéu branco de cozinheiro, com pregas.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Tufinho de cabelo loiro liso e mini chapéu branco de cozinheiro, com pregas.
 
-TRONCO: casulo comprido que afina embaixo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: pequeno, de bebê enrolado na manta, com metade do tamanho do tronco da referência. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Bebê todo enrolado numa manta de flanela xadrez vermelha e branca, felpuda.
@@ -166,15 +165,15 @@ FUNDO: transparente (PNG), sem chão nem sombra no chão. Peças inteiras, sem e
 
 
 ===== PEDIDO P07-bebe-maionese =====
-ANEXAR: molde-bebe.png e a imagem P01-beto
+ANEXAR: referencia-estilo.png e a imagem P01-beto
 
 Desenhe as 2 peças (cabeça e tronco) de um boneco de recorte 2D: um bebê de desenho animado, fortinho e engraçado.
 
-MOLDE: a imagem "molde-bebe.png" em anexo mostra o formato EXATO das 2 peças. Mantenha os contornos, as proporções e as posições: CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente. Vista e pinte por dentro desse formato, sem engordar nem arredondar.
+REFERÊNCIA: a imagem "referencia-estilo.png" em anexo mostra o ESTILO, o FORMATO e as PROPORÇÕES exatas que eu quero. Copie dela: o tamanho da cabeça em relação ao corpo, o formato do tronco, a espessura do contorno preto e o nível de textura. Mude só o personagem, o cabelo e a roupa. CABEÇA à esquerda, TRONCO à direita, separados, vistos de frente.
 
-CABEÇA: pequena, em ovo em pé, bem mais alta que larga, com queixo estreito. NUNCA redonda. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curtinho, com mini bandana verde de nó.
+CABEÇA: igual à da referência, levemente oval, nunca uma bola perfeita. Pele branca, SEM ROSTO: sem olhos, sobrancelhas, boca, nariz, barba, bigode, orelhas ou pescoço. Cabelo preto liso e curtinho, com mini bandana verde de nó.
 
-TRONCO: casulo comprido que afina embaixo. SEM braços, mangas soltas, mãos, pernas, pés, pescoço ou cabeça.
+TRONCO: pequeno e gordinho, de bebê enrolado na manta, com metade do tamanho do tronco da referência. SEM braços, mãos, pernas, pés, pescoço ou cabeça.
 
 ROUPA RICA EM DETALHES (a parte mais importante da imagem):
 - Bebê todo enrolado numa manta verde-escura de lã grossa, de tricô com pontos grandes.

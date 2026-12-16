@@ -381,8 +381,17 @@ def cidade():
         R.pose(r, 60.3, cabeca=(4, 0, (60, 40)[i]), tronco=(10, 0, (8, 10)[i]), queixo=(10, 0, 0))
     K.boneco('leo_carro_a', 'leo-em-pe', 1.3, (.78, -.32, .07), segue, .35, aparece=[(34.8, 39.3)], caras=[(34.8, 'assustado'), (35.5, 'confuso')])
     K.boneco('leo_carro_b', 'leo-em-pe', 1.3, (.78, 0, 0), segue, .35, aparece=[(55.1, 63)], caras=[(55.1, 'confuso'), (57.1, 'assustado')])
-    K.boneco('gato_calcada', 'el-gato-em-pe', 1.75, (9.95, 3.8, F), aparece=[(54, 62.0)], luz=.5, sombra_luz=K.vazio('lz', (12.4, 4.9, 3.2)))
-    K.lampada('POINT', (9.2, 3.0, 2.5), 60, (1, .7, .4), tam=.2, alcance=6, nome='luz_do_gato')
+    # painel aceso na calçada com a foto do El Gato; pisca e apaga quando o carro passa
+    pn = K.vazio('painel', (9.95, 4.0, F))
+    for x in (-.5, .5):
+        barra((x, .06, 0), (x, .06, .95), .035, liso((.08, .09, .11), .35, .8), pn, 14)
+    caixa('caixa', (-.74, 0, .86), (.74, .14, 2.12), liso((.06, .07, .09), .35, .8), pn, .03)
+    mf = K.imagem('pecas/foto-telao.png', .9).copy()
+    placa('foto', 1.36, 1.176, mf, (0, -.012, 1.49), pai=pn)
+    pisca = [(0, .9), (61.2, .9), (61.28, .15), (61.36, .9), (61.75, .9), (61.82, .05), (61.9, .6), (62.0, .02)]
+    K.forca(mf, pisca)
+    lp = K.lampada('AREA', (9.95, 3.55, 1.5 + F), 30, (1, .86, .7), (9.95, 1.5, .8), 1.0, alcance=6, nome='luz_do_painel')
+    K.energia(lp, [(q_, 30 * v) for q_, v in pisca])
 
     # caixa de som na janela (cena 1) e os aparelhos gigantes da cena 13
     modelo('boombox', (-2.0, 8.93, 1.1), 0, 1.0)
@@ -539,15 +548,15 @@ def telas():
     caixa('tela', (-2.0, 4.17, 1.45), (2.0, 4.21, 3.4), brilho((.04, .09, .25), .5))
     for s, cor, fim in ((-1, (.15, .5, 1), 99), (1, (1, .45, .12), 43.35)):
         m = K.brilho(cor, 6, True)
-        o = esfera((s * .95, 4.05, 2.42), .42, m, None, 40)
+        o = esfera((s * 1.56, 4.05, 2.42), .27, m, None, 40)
         mover(o, [(38 + k * .6, (1 + (.08 if k % 2 else 0),) * 3) for k in range(13)], 'scale')
-        an = K.rosca((s * .95, 4.0, 2.42), .62, .018, m, None, (math.radians(90), 0, 0))
+        an = K.rosca((s * 1.56, 4.0, 2.42), .37, .014, m, None, (math.radians(90), 0, 0))
         mover(an, [(38, (math.radians(70), 0, 0)), (46, (math.radians(110), 0, 9))], 'rotation_euler')
-        luz = K.lampada('POINT', (s * .95, 3.4, 2.42), 70, cor, tam=.4, alcance=9)
+        luz = K.lampada('POINT', (s * 1.56, 3.4, 2.42), 70, cor, tam=.4, alcance=9)
         if s > 0:
             K.forca(m, [(0, 6), (43.0, .5), (43.1, 6), (43.2, .3), (43.28, 4), (fim, .0)])
             K.energia(luz, [(0, 70), (43.0, 5), (43.1, 70), (43.2, 3), (43.28, 40), (fim, 0)])
-    raio = barra((-.5, 4.02, 2.42), (.5, 4.02, 2.42), .035, brilho((.6, .85, 1), 14))
+    raio = barra((-1.2, 4.14, 2.42), (1.2, 4.14, 2.42), .035, brilho((.6, .85, 1), 14))
     mostrar(raio, [(42.9, 43.35)])
     # o olho vermelho por onde a câmera sai (continua o olho do robô da cena 10)
     esfera((0, 4.0, 3.22), .07, brilho((1, .03, .03), 9), None, 24)
@@ -561,7 +570,15 @@ def telas():
                 esfera((s * 3.79, -2.85 + k * 1.2 + (j % 3) * .3, .5 + j * .19), .018, brilho(r.choice(((1, .05, .05), (.1, 1, .4), (.1, .5, 1))), 8), None, 8)
     K.lampada('AREA', (0, 3.9, 2.4), 60, (.3, .5, 1), (0, 0, .8), 3.2, alcance=12)
     K.lampada('AREA', (2.5, -3, 4.5), 160, (.6, .5, 1), (0, 1, 1), 1.5, alcance=12)
-    K.boneco('el_gato', 'el-gato-costas', 1.55, (0, 1.15, 0), luz=1.5, sombra_luz=K.vazio('lz', (0, 4, 2.4)))
+    # o El Gato é uma pessoa: a foto dele, inteira, no telão; a cadeira vazia ainda gira (ninguém acha ele)
+    caixa('moldura_foto', (-.94, 4.06, 1.46), (.94, 4.12, 3.08), liso((.02, .02, .025), .3, .6), None, .03)
+    placa('foto', 1.78, 1.539, K.imagem('pecas/foto-telao.png', .95), (0, 4.05, 2.27))
+    K.lampada('AREA', (0, 3.7, 2.4), 45, (1, .85, .75), (0, 0, 1), 1.6, alcance=8)
+    cad = K.vazio('cadeira', (0, 1.25, 0))
+    modelo('mid_century_lounge_chair', (0, 0, 0), 0, 1.0, cad)
+    mover(cad, [(38, (0, 0, math.radians(-60))), (41, (0, 0, math.radians(110))), (46, (0, 0, math.radians(165)))], 'rotation_euler')
+    T.recorte((2.6, -2.6, 4.4), (-.3, 2.6, .2), 420, (.75, .7, 1), [], [(-9, .9, 9, .2, .25), (-1.2, -5, -.6, 5, .2), (1.0, -5, 1.6, 5, .2)], 60)
+    T.sonda((0, 1, 2), 6)
     return {}
 
 

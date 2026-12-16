@@ -18,7 +18,7 @@ astronauta aprovado, só no PC do usuário (privado): `teste-astronauta-PRIVADO/
 
 ## Bonecos
 
-- Ficha: `textura=True` (padrão) ou `volume=True` (mais chapado, para cópia fiel); `forte` engorda o corpo e encurta a perna (só na cópia do astronauta).
+- Ficha: `textura=True` (padrão) ou `volume=True` (mais chapado, para cópia fiel). Corpo pronto em `fichas.py`: `PADRAO` e `FORTE`.
 - Caras: neutro, confiante, sorriso, deboche, tedio, revira, serio, desconfiado, bravo, grito, berro, nervoso, amarelo, riso, susto, espanto, confuso, triste, sorrateiro, dormindo.
 - Gestos: solto, quadril, bolso, cima, aberto, ombros, aponta, apontacima, psiu, cabeca, cruzado, caneca, copo, papel (seguram objeto), susto, boca, conta, puxado, joelho, olho, frente.
 - Alvo: 8 a 12% do boneco muda por quadro; movimento em 97 a 100% dos quadros.
@@ -78,13 +78,13 @@ Mudou o boneco? Rodar `atuar.py` de novo antes do render.
 
 ## Modelo do pedido de imagem (um por personagem)
 
-Modelo completo, com os moldes: `entregas/cachorro-quente/prompts/` (o .txt e a pasta `moldes/`). Trocar só o personagem, o molde e a frase do formato do tronco.
-- Sempre anexar o molde (`molde-padrao`, `molde-forte`, `molde-gravido`, `molde-bebe`); do 2º pedido em diante, também a 1ª imagem aprovada.
-- **Nunca escrever "círculo", "redondo", "cápsula" ou "mais largo que alto" para a cabeça:** foi isso que fez os bonecos saírem como bolas.
+Modelo completo: `entregas/cachorro-quente/prompts/`. Trocar só o personagem, o cabelo e a lista da roupa.
+- **Anexar sempre a referência de estilo** (`biblioteca/referencia-estilo.png`; para forte, `referencia-forte.png`). O ChatGPT segue formato e textura vendo, não lendo.
+  Do 2º pedido em diante, também a 1ª imagem aprovada.
+- Não escrever "círculo", "redondo" ou "cápsula": o boneco sai uma bola. Também não pedir corpo "esticado" ou "comprido".
 - Roupa em lista, 5 ou 6 linhas, cada uma com peça + material + detalhe. É o que traz a textura.
 - Pedir primeiro só o 1º personagem e conferir formato e roupa antes dos outros.
-- Fichas prontas e testadas: `vestir.PADRAO` e `vestir.FORTE` (`dict(vestir.PADRAO, png='P01-beto')`). Com óculos: `olhos=(70, -44), sobe_sob=12`.
-- Imagem que veio redonda, mas com roupa boa, dá para aproveitar: `vestir.vestir(origem, saida, 'padrao' ou 'forte')` encaixa a roupa no corpo certo.
+- No `elenco.py`: `from fichas import PADRAO, FORTE` e `'beto': dict(PADRAO, png='P01-beto')`. Com óculos, ajustar `olhos` até o olho cair no meio da lente.
 
 ## Defeitos que já aconteceram
 

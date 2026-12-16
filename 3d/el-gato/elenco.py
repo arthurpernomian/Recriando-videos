@@ -2,7 +2,6 @@
 FICHAS = {
     'leo': dict(png='P01-leo'), 'amigo_1': dict(png='P02-amigo-pijama-vermelho'), 'amigo_2': dict(png='P03-amiga-pijama-roxo'),
     'aluna': dict(png='P04-aluna-tiara'), 'aluno': dict(png='P05-aluno-oculos', olhos=(90, 24), sobe_sob=18),
-    'gato': dict(png='P07-el-gato', tipo='capuz', cabeca_w=430), 'gato_costas': dict(png='P07-el-gato', tipo='costas', cabeca_w=430),
 }
 for f in FICHAS.values():  # El Gato = visual "Recorte Detalhado": mantém a textura do desenho e ganha volume
     f['textura'], f['forte'] = True, 1.22
@@ -39,9 +38,4 @@ ATORES = {
     'leo_carro_b': dict(quem='leo', aparece=[(55, 63)], pulos=[], roteiro=[
         (54, 'confuso', dict(pernas='carro', d='boca', olhar=(16, 0))), (56.1, 'triste'), (57.2, 'susto', dict(e='susto', d='susto', olhar=(-14, 0))), (58.1, 'espanto', dict(olhar=(14, 0))), (58.9, 'nervoso', dict(e='ombros', d='ombros', olhar=None)),
         (60, 'susto', dict(e='boca', d='susto', treme=.3)), (61.4, 'espanto', dict(treme=0))]),
-    'el_gato': dict(quem='gato_costas', aparece=[(38, 45)], roteiro=[
-        (37, 'neutro', dict(pernas='soltas', e='frente', d='frente')), (39.6, 'neutro', dict(d='conta')), (40.2, 'neutro', dict(e='quadril', cabeca=(0, -6, 4))), (41.4, 'neutro', dict(d='apontacima')), (42.3, 'neutro', dict(d='frente', e='frente')),
-        (43.3, 'neutro', dict(cabeca=(24, 0, 9), d='aberto'))]),
-    'gato_calcada': dict(quem='gato', aparece=[(54, 62.6)], roteiro=[
-        (53, 'serio', dict(e='bolso', d='bolso')), (59.6, 'neutro', dict(cabeca=(-8, 4, -5))), (60.6, 'sorriso', dict(d='psiu')), (61.7, 'serio', dict(cabeca=(0, 0, 4)))]),
 }

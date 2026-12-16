@@ -1,4 +1,4 @@
-"""Gera as folhas 2D da biblioteca visual da skill (caras e gestos) com o manequim no formato padrão (biblioteca/manequim-padrao.png).
+"""Gera as folhas 2D da biblioteca visual da skill (caras e gestos) com o manequim no formato padrão (biblioteca/referencia-estilo.png).
 Uso: python -X utf8 -I biblioteca.py PASTA_DA_BIBLIOTECA PASTA_DE_TRABALHO"""
 import os
 import sys
@@ -9,10 +9,7 @@ from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atuar as A  # noqa: E402
 import partes  # noqa: E402
-import vestir  # noqa: E402
-
-OVAL = vestir.PADRAO
-
+import fichas  # noqa: E402
 
 def folha(quadros, colunas, saida, titulo, recorte):
     """quadros = [(nome, imagem BGRA)]; recorte = (x0, y0, x1, y1) em unidades do boneco."""
@@ -35,8 +32,8 @@ def folha(quadros, colunas, saida, titulo, recorte):
 if __name__ == '__main__':
     bib, tmp = sys.argv[1:3]
     os.makedirs(tmp, exist_ok=True)
-    Image.open(os.path.join(bib, 'manequim-padrao.png')).save(os.path.join(tmp, 'manequim.png'))
-    f = {**OVAL, 'png': 'manequim'}
+    Image.open(os.path.join(bib, 'referencia-estilo.png')).save(os.path.join(tmp, 'manequim.png'))
+    f = {**fichas.PADRAO, 'cabeca_w': fichas.PADRAO['cabeca_w'], 'cabeca_alta': 1, 'png': 'manequim'}
     pecas = partes.carregar(f, tmp)
 
     def pose(cara, e='solto', d='solto', t=1.0, **op):
@@ -45,6 +42,6 @@ if __name__ == '__main__':
         a.piscadas = []
         q = a.quadros()
         return A.um_quadro(*q[min(len(q) - 1, int(t * 30))][1:], f, pecas, .42)
-    folha([(c, pose(c)) for c in A.CARAS], 7, os.path.join(bib, 'caras.jpg'), 'CARAS (cabeça pequena em ovo; a emoção vem da sobrancelha e do olho)', (-300, -270, 300, 430))
+    folha([(c, pose(c)) for c in A.CARAS], 7, os.path.join(bib, 'caras.jpg'), 'CARAS (a emoção vem da sobrancelha e do olho)', (-360, -330, 360, 570))
     folha([(g, pose('riso' if g == 'cima' else 'susto' if g in ('susto', 'cabeca') else 'bravo' if g.startswith('aponta') else 'confiante', g if g in ('cima', 'susto', 'ombros', 'aberto', 'quadril', 'bolso', 'cruzado', 'joelho') else 'solto', g))
-           for g in A.BRACOS if g not in ('solto', 'olho', 'caneca', 'papel', 'copo')], 6, os.path.join(bib, 'gestos.jpg'), 'GESTOS (ombro largo que afina, braço e perna pretos e grossos)', (-400, -270, 540, 1300))
+           for g in A.BRACOS if g not in ('solto', 'olho', 'caneca', 'papel', 'copo')], 6, os.path.join(bib, 'gestos.jpg'), 'GESTOS (braço e perna pretos, mão redonda)', (-480, -400, 560, 1300))

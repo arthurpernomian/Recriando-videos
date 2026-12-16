@@ -98,7 +98,8 @@ def cabeca(p, f):
         q[m, :3] = (247, 250, 251)
         s = np.roll(np.roll(m, -round(16 / esc), 1), -round(12 / esc), 0)  # sombra chapada num lado do rosto
         q[m & ~s, :3] = (232, 208, 216)
-    M = [[esc, 0, CENTRO[0] - cx * esc], [0, esc, CENTRO[1] + 176 - y1 * esc]]
+    ey = esc * f.get('cabeca_alta', 1)  # mais alta que larga: o rosto nunca fica uma bola
+    M = [[esc, 0, CENTRO[0] - cx * esc], [0, ey, CENTRO[1] + 176 - y1 * ey]]
     return encaixar(q, M, TELA), (0.0, float(np.clip(larg / 330, .62, 1.12)), float((y1 - y0) * esc))
 
 
