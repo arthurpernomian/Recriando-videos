@@ -1,5 +1,5 @@
-CACHORRO-QUENTE: pedidos de imagem, versão 3
-(corpo padrão novo: ombro largo que afina, cabeça pequena, roupa rica em textura)
+CACHORRO-QUENTE: pedidos de imagem, versão 4
+(corpo padrão: ombro largo que afina, cabeça ainda menor, roupa rica em textura)
 Esta versão SUBSTITUI as anteriores. Não anexe imagens antigas.
 
 COMO FAZER

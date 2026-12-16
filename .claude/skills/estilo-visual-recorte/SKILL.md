@@ -37,7 +37,7 @@ Preencha os 8 itens para cada cena, nesta ordem. Item vazio = cena incompleta.
 
 - **Do ChatGPT vem só:** cabeça **sem rosto** + tronco com a roupa, 2 peças por imagem, PNG transparente. O usuário gera; eu escrevo o
   pedido completo (modelo na receita). Rosto, braços, pernas e animação são meus.
-- **Corpo padrão (16/12/2026, usuário):** **cabeça pequena** em ovo em pé (~1,4 vez mais alta que larga, mais estreita que os ombros), nunca bola; **tronco de ombro
+- **Corpo padrão (16/12/2026, usuário):** **cabeça pequena** em ovo em pé (~1,4 vez mais alta que larga, uns 2/3 da largura dos ombros, contando o cabelo), nunca bola; **tronco de ombro
   largo que afina** até a cintura, quase 2 vezes mais alto que largo. Todo pedido leva o **molde** em anexo.
 - **Personagem forte:** aumentar junto **tronco, braços e pernas** (`FORTE` em `vestir.py`), nunca só o tronco; a cabeça fica igual.
 - **Roupa rica é obrigatória:** 5 ou 6 peças e detalhes descritos no pedido (tecido, costura, botão, bolso com objeto, desgaste, mancha), com textura real do

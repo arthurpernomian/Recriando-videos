@@ -62,5 +62,5 @@ def vestir(origem, saida, forma='padrao', alta=1.36):
     cv2.imencode('.png', out)[1].tofile(saida)
 
 
-PADRAO = dict(textura=True, forte=1, cabeca_w=238, tronco=(300, 560), quadril=915, perna_x=58, ombro_x=118, ombro_y=478, olhos=(58, -4), membro=31)
-FORTE = dict(textura=True, forte=1, cabeca_w=238, tronco=(440, 600), quadril=955, perna_x=92, ombro_x=178, ombro_y=496, olhos=(58, -4), membro=50, alcance=1.42)
+PADRAO = dict(textura=True, forte=1, cabeca_w=208, tronco=(300, 560), quadril=915, perna_x=58, ombro_x=118, ombro_y=478, olhos=(58, -8), membro=31)
+FORTE = dict(textura=True, forte=1, cabeca_w=208, tronco=(440, 600), quadril=955, perna_x=92, ombro_x=178, ombro_y=496, olhos=(58, -8), membro=50, alcance=1.42)

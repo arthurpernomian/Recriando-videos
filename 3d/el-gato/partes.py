@@ -99,7 +99,7 @@ def cabeca(p, f):
         s = np.roll(np.roll(m, -round(16 / esc), 1), -round(12 / esc), 0)  # sombra chapada num lado do rosto
         q[m & ~s, :3] = (232, 208, 216)
     M = [[esc, 0, CENTRO[0] - cx * esc], [0, esc, CENTRO[1] + 176 - y1 * esc]]
-    return encaixar(q, M, TELA), (0.0, float(np.clip(larg / 330, .76, 1.12)), float((y1 - y0) * esc))
+    return encaixar(q, M, TELA), (0.0, float(np.clip(larg / 330, .62, 1.12)), float((y1 - y0) * esc))
 
 
 def tronco(p, f):
