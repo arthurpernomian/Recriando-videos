@@ -165,7 +165,10 @@ def sequencia(nome, luz=0.0):
     u.frame_duration, u.frame_start, u.frame_offset, u.use_auto_refresh = z - a + 1, a, a - 1, True
     l.new(t.outputs['Color'], b.inputs['Base Color'])
     l.new(t.outputs['Color'], b.inputs['Emission Color'])
-    l.new(t.outputs['Alpha'], b.inputs['Alpha'])
+    cheio = n.new('ShaderNodeMapRange')  # a imagem do ChatGPT vem ~97% opaca: sem isto o fundo vaza em pontinhos
+    cheio.inputs['From Max'].default_value = .90
+    l.new(t.outputs['Alpha'], cheio.inputs['Value'])
+    l.new(cheio.outputs[0], b.inputs['Alpha'])
     b.inputs['Emission Strength'].default_value = luz
     b.inputs['Roughness'].default_value = 1
     b.inputs['Specular IOR Level'].default_value = 0
@@ -352,6 +355,7 @@ def mostrar(o, intervalos):
 
 
 # ---------- bonecos-cartão ----------
+RECUO = 260  # quanto o cartão da sombra fica atrás do da frente (aumente se a borda do boneco ficar com pontinhos pretos)
 OLHO = None  # vazio que fica na câmera ativa; todos os cartões olham para ele
 
 
@@ -382,7 +386,7 @@ def boneco(nome, peca, altura, pos, pai=None, luz=0.25, caras=None, sol=None, ap
         c = g2.constraints.new('LOCKED_TRACK')
         c.target, c.track_axis, c.lock_axis = sombra_luz, 'TRACK_NEGATIVE_Y', 'LOCK_Z'
         # recuado para longe da luz: se os 2 cartões se cruzam no meio, metade do rosto fica na sombra
-        s = placa(nome + '_sombra', *tam, atras, (pe[0], pe[1] + 260 * m, pe[2]), pai=g2, base=True)
+        s = placa(nome + '_sombra', *tam, atras, (pe[0], pe[1] + RECUO * m, pe[2]), pai=g2, base=True)
         s.visible_camera = s.visible_glossy = s.visible_diffuse = False
     if caras:
         cx, cy = PECAS[peca]['cabeca']

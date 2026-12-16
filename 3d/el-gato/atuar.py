@@ -60,9 +60,12 @@ BRACOS = {
     'copo': (170, 610, 120, 60, 1), 'papel': (40, 600, 170, 70, 1), 'susto': (236, 400, 80, 80, 0), 'boca': (50, 372, 230, 110, 1),
     'conta': (256, 410, 70, 100, 0), 'puxado': (470, 450, 0, 30, 0), 'joelho': (100, 690, 150, 20, 1),
     'olho': (30, 250, 330, 80, 1), 'frente': (262, 585, 50, 70, 0),
+    'come': (74, 352, 250, 130, 1), 'come_baixo': (112, 452, 220, 90, 1),  # segura a comida com as duas mãos, na boca ou no peito
+    'puxa1': (205, 350, 120, 120, 1), 'puxa2': (330, 318, 60, 110, 1), 'puxa3': (452, 268, 10, 80, 1),  # afasta a comida da boca
+    'barriga': (70, 590, 230, 40, 1), 'empurra': (300, 455, 60, 70, 1), 'coracao': (28, 500, 230, 60, 1),
 }
 GESTOS_FALA = ['aberto', 'conta', 'frente', 'ombros', 'aberto', 'quadril']
-SEGURA = ('copo', 'papel', 'caneca', 'olho', 'puxado')
+SEGURA = ('copo', 'papel', 'caneca', 'olho', 'puxado', 'come', 'come_baixo', 'puxa1', 'puxa2', 'puxa3', 'barriga', 'empurra', 'coracao')
 NUM = ['bx', 'by', 'lean', 'hx', 'hy', 'hr', 'giro', 'ox', 'oy',
        'lmx', 'lmy', 'lcx', 'lcy', 'rmx', 'rmy', 'rcx', 'rcy', 'lpx', 'lpy', 'ljx', 'ljy', 'rpx', 'rpy', 'rjx', 'rjy',
        'ae', 'ad', 'susto', 'sef', 'sed', 'sdf', 'sdd', 'px', 'py']
@@ -487,6 +490,18 @@ def um_quadro(n, c, f, pecas, e):
     return im.astype(np.uint8)
 
 
+def pontos(n, c, f, es):
+    """Onde estão a mão esquerda, a direita e a boca neste quadro, na unidade do boneco: serve para prender objeto 3D."""
+    G = mover(n['ox'], n['oy']) @ mover(0, 700) @ rot(n['giro']) @ mover(0, -700)
+    Ti = mover(n['bx'], n['by']) @ mover(0, 740) @ rot(n['lean']) @ mover(0, -740)
+    k = f.get('forte', 1) if c['pernas'] == 'pe' else 1
+    if k != 1:
+        Ti = mover(0, 740 + 400 * (k - 1)) @ np.diag([k, k, 1.0]) @ mover(0, -740) @ Ti
+    C = Ti @ mover(n['hx'], 230 + n['hy']) @ mover(0, 170) @ rot(n['hr']) @ mover(0, -170)
+    b = (0, 176 + es * (96 - 176 + f.get('desce', 6)))
+    return [round(float(v), 1) for M, (x, y) in ((Ti, (n['lmx'], n['lmy'])), (Ti, (n['rmx'], n['rmy'])), (C, b)) for v in (G @ M @ np.array([x, y, 1]))[:2]]
+
+
 def fazer(args):
     elenco, csvp, pngs, saida, nome, e = args
     cv2.setNumThreads(1)
@@ -498,6 +513,7 @@ def fazer(args):
         os.remove(os.path.join(pasta, x))
     pecas = partes.carregar(a.f, pngs)
     qs = a.quadros()
+    json.dump({q: pontos(n, c, a.f, pecas['rosto'][1]) for q, n, c in qs}, open(os.path.join(saida, nome + '.json'), 'w'))
     for q, n, c in qs:
         im = um_quadro(n, c, a.f, pecas, e)
         if max(im[0, :, 3].max(), im[-1, :, 3].max(), im[:, 0, 3].max(), im[:, -1, 3].max()) > 8:
@@ -524,4 +540,4 @@ if __name__ == '__main__':
         for nome, a, b, n in ex.map(fazer, [(A.elenco, A.palavras, A.pngs, saida, x, A.escala) for x in nomes]):
             J[nome] = {'ini': a, 'fim': b, 'tela': [W, H, H - OY], 'forte': F[runpy_atores[nome]['quem']].get('forte', 1), 'relevo': bool(F[runpy_atores[nome]['quem']].get('textura'))}
             print(nome, a, b, n, flush=True)
-    json.dump(J, open(info, 'w'), indent=1)
+            json.dump(J, open(info, 'w'), indent=1)  # a cada boneco: se um parar, os prontos já valem
