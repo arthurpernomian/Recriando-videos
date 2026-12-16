@@ -6,6 +6,7 @@ import kit as K
 import materiais as T
 import mundo
 import robo3d as R
+import tora3d
 from kit import barra, brilho, caixa, esfera, modelo, mostrar, mover, placa, textura
 
 def liso(*a, **k):
@@ -381,17 +382,14 @@ def cidade():
         R.pose(r, 60.3, cabeca=(4, 0, (60, 40)[i]), tronco=(10, 0, (8, 10)[i]), queixo=(10, 0, 0))
     K.boneco('leo_carro_a', 'leo-em-pe', 1.3, (.78, -.32, .07), segue, .35, aparece=[(34.8, 39.3)], caras=[(34.8, 'assustado'), (35.5, 'confuso')])
     K.boneco('leo_carro_b', 'leo-em-pe', 1.3, (.78, 0, 0), segue, .35, aparece=[(55.1, 63)], caras=[(55.1, 'confuso'), (57.1, 'assustado')])
-    # painel aceso na calçada com a foto do El Gato; pisca e apaga quando o carro passa
-    pn = K.vazio('painel', (9.95, 4.0, F))
-    for x in (-.5, .5):
-        barra((x, .06, 0), (x, .06, .95), .035, liso((.08, .09, .11), .35, .8), pn, 14)
-    caixa('caixa', (-.74, 0, .86), (.74, .14, 2.12), liso((.06, .07, .09), .35, .8), pn, .03)
-    mf = K.imagem('pecas/foto-telao.png', .9).copy()
-    placa('foto', 1.36, 1.176, mf, (0, -.012, 1.49), pai=pn)
-    pisca = [(0, .9), (61.2, .9), (61.28, .15), (61.36, .9), (61.75, .9), (61.82, .05), (61.9, .6), (62.0, .02)]
-    K.forca(mf, pisca)
-    lp = K.lampada('AREA', (9.95, 3.55, 1.5 + F), 30, (1, .86, .7), (9.95, 1.5, .8), 1.0, alcance=6, nome='luz_do_painel')
-    K.energia(lp, [(q_, 30 * v) for q_, v in pisca])
+    # o avatar do El Gato parado na calçada, batendo o taco na mão; some no fim
+    av = tora3d.criar('avatar_rua', (9.95, 3.85, F), 1.62, vira=-8, aparece=[(54, 62.05)])
+    for k in range(18):
+        t0 = 58.6 + k * .2
+        R.pose(av, t0, ombro_d=(-30, 0, 4), cotovelo_d=(-84 - 22 * (k % 2), 0, 0), ombro_e=(-34, 0, 8), cotovelo_e=(-78, 0, 0), tronco=(3, 0, 5 * math.sin(k * .8)))
+    R.girar(av, [(54, -20), (60.6, -14), (61.4, 4), (63, 6)])
+    K.lampada('SPOT', (8.0, 1.9, 3.4), 190, (1, .76, .48), (9.95, 3.85, 1.2), .04, 50, alcance=7, nome='luz_do_avatar')
+    K.lampada('POINT', (10.9, 4.9, 2.2), 26, (.45, .6, 1), tam=.1, alcance=4, nome='contraluz_do_avatar')
 
     # caixa de som na janela (cena 1) e os aparelhos gigantes da cena 13
     modelo('boombox', (-2.0, 8.93, 1.1), 0, 1.0)
@@ -548,15 +546,15 @@ def telas():
     caixa('tela', (-2.0, 4.17, 1.45), (2.0, 4.21, 3.4), brilho((.04, .09, .25), .5))
     for s, cor, fim in ((-1, (.15, .5, 1), 99), (1, (1, .45, .12), 43.35)):
         m = K.brilho(cor, 6, True)
-        o = esfera((s * 1.56, 4.05, 2.42), .27, m, None, 40)
+        o = esfera((s * .98, 2.45, 1.55), .17, m, None, 40)
         mover(o, [(38 + k * .6, (1 + (.08 if k % 2 else 0),) * 3) for k in range(13)], 'scale')
-        an = K.rosca((s * 1.56, 4.0, 2.42), .37, .014, m, None, (math.radians(90), 0, 0))
+        an = K.rosca((s * .98, 2.45, 1.55), .26, .011, m, None, (math.radians(90), 0, 0))
         mover(an, [(38, (math.radians(70), 0, 0)), (46, (math.radians(110), 0, 9))], 'rotation_euler')
-        luz = K.lampada('POINT', (s * 1.56, 3.4, 2.42), 70, cor, tam=.4, alcance=9)
+        luz = K.lampada('POINT', (s * .98, 2.2, 1.6), 34, cor, tam=.4, alcance=9)
         if s > 0:
             K.forca(m, [(0, 6), (43.0, .5), (43.1, 6), (43.2, .3), (43.28, 4), (fim, .0)])
-            K.energia(luz, [(0, 70), (43.0, 5), (43.1, 70), (43.2, 3), (43.28, 40), (fim, 0)])
-    raio = barra((-1.2, 4.14, 2.42), (1.2, 4.14, 2.42), .035, brilho((.6, .85, 1), 14))
+            K.energia(luz, [(0, 34), (43.0, 3), (43.1, 34), (43.2, 2), (43.28, 20), (fim, 0)])
+    raio = barra((-.82, 2.45, 1.55), (.82, 2.45, 1.55), .02, brilho((.6, .85, 1), 14))
     mostrar(raio, [(42.9, 43.35)])
     # o olho vermelho por onde a câmera sai (continua o olho do robô da cena 10)
     esfera((0, 4.0, 3.22), .07, brilho((1, .03, .03), 9), None, 24)
@@ -570,13 +568,21 @@ def telas():
                 esfera((s * 3.79, -2.85 + k * 1.2 + (j % 3) * .3, .5 + j * .19), .018, brilho(r.choice(((1, .05, .05), (.1, 1, .4), (.1, .5, 1))), 8), None, 8)
     K.lampada('AREA', (0, 3.9, 2.4), 60, (.3, .5, 1), (0, 0, .8), 3.2, alcance=12)
     K.lampada('AREA', (2.5, -3, 4.5), 160, (.6, .5, 1), (0, 1, 1), 1.5, alcance=12)
-    # o El Gato é uma pessoa: a foto dele, inteira, no telão; a cadeira vazia ainda gira (ninguém acha ele)
-    caixa('moldura_foto', (-.94, 4.06, 1.46), (.94, 4.12, 3.08), liso((.02, .02, .025), .3, .6), None, .03)
-    placa('foto', 1.78, 1.539, K.imagem('pecas/foto-telao.png', .95), (0, 4.05, 2.27))
+    # covil do El Gato: as fotos dele, inteiras, no telão; o avatar (tora com taco) na mesa, de costas, e vira no fim
+    for x, w, h, f in ((-1.34, .92, 1.412, 'foto3'), (0, 1.56, 1.349, 'foto1'), (1.34, .92, 1.429, 'foto4')):
+        caixa('moldura_foto', (x - w / 2 - .035, 4.08, 2.42 - h / 2 - .035), (x + w / 2 + .035, 4.12, 2.42 + h / 2 + .035), liso((.02, .02, .025), .3, .6), None, .015)
+        placa('foto', w, h, K.imagem(f'pecas/covil-{f}.png', .92), (x, 4.07, 2.42))
     K.lampada('AREA', (0, 3.7, 2.4), 45, (1, .85, .75), (0, 0, 1), 1.6, alcance=8)
-    cad = K.vazio('cadeira', (0, 1.25, 0))
-    modelo('mid_century_lounge_chair', (0, 0, 0), 0, 1.0, cad)
-    mover(cad, [(38, (0, 0, math.radians(-60))), (41, (0, 0, math.radians(110))), (46, (0, 0, math.radians(165)))], 'rotation_euler')
+    av = tora3d.criar('avatar', (.05, 1.25, 0), 1.6, vira=180)
+    R.girar(av, [(38, 172), (42.7, 186), (43.15, 24), (43.4, 14), (46, 20)])
+    for k in range(10):  # batuca o taco na mão e balança, olhando as telas
+        t0 = 38.6 + k * .42
+        R.pose(av, t0, ombro_d=(-20 - 16 * (k % 2), 0, 12), cotovelo_d=(-92 - 14 * (k % 2), 0, 0), tronco=(2, 4 - 8 * (k % 2), 5 - 10 * (k % 2)))
+    R.pose(av, 42.6, tronco=(8, 0, 0), ombro_d=(-10, 0, 10), cotovelo_d=(-80, 0, 0), ombro_e=(6, 0, -14))
+    R.pose(av, 43.1, tronco=(-7, 0, -4), ombro_d=(-118, 0, 16), cotovelo_d=(-62, 0, 0), ombro_e=(-34, 0, -38), cotovelo_e=(-70, 0, 0))
+    R.pose(av, 43.45, tronco=(7, 0, 3), ombro_d=(-74, 0, 14), cotovelo_d=(-48, 0, 0), ombro_e=(-26, 0, -30), cotovelo_e=(-82, 0, 0))
+    R.pose(av, 45.5, tronco=(5, 0, -4), ombro_d=(-80, 0, 12), cotovelo_d=(-56, 0, 0), ombro_e=(-30, 0, -32), cotovelo_e=(-76, 0, 0))
+    K.lampada('SPOT', (-1.3, -2.4, 2.6), 260, (1, .80, .58), (0, 1.25, 1.1), .03, 45, alcance=7, nome='luz_do_avatar')
     T.recorte((2.6, -2.6, 4.4), (-.3, 2.6, .2), 420, (.75, .7, 1), [], [(-9, .9, 9, .2, .25), (-1.2, -5, -.6, 5, .2), (1.0, -5, 1.6, 5, .2)], 60)
     T.sonda((0, 1, 2), 6)
     return {}
@@ -584,8 +590,8 @@ def telas():
 
 TOMADAS_TELAS = [
     {'nome': '11', 'ini': 38.92, 'fim': 44.18, 'passa': 'fusao', 'lente': 24,
-     'camera': [[38.85, [0, 3.905, 3.22]], [39.6, [.2, 2.9, 3.0]], [41.2, [1.5, -1.5, 1.9]], [43.2, [.3, -2.6, 1.6]], [45.4, [-1.3, -1.9, 1.7]]],
-     'alvo': [[38.85, [0, 4.0, 3.22]], [39.7, [0, 4.0, 3.1]], [41.2, [0, 2.6, 1.8]], [45.4, [.1, 3.4, 2.0]]]}]
+     'camera': [[38.85, [0, 3.905, 3.22]], [39.6, [.2, 2.9, 3.0]], [41.2, [1.3, -1.6, 1.95]], [42.9, [.3, -2.5, 1.65]], [43.6, [-.1, -1.2, 1.45]], [45.4, [-.35, -.75, 1.42]]],
+     'alvo': [[38.85, [0, 4.0, 3.22]], [39.7, [0, 4.0, 3.1]], [41.2, [0, 2.6, 1.8]], [42.9, [.05, 2.6, 1.75]], [43.6, [.05, 1.6, 1.42]], [45.4, [.05, 1.5, 1.42]]]}]
 
 
 # ====================================================== PLANETA

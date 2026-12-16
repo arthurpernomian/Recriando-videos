@@ -280,15 +280,15 @@ def moldes():
 
 
 # ------------------------------------------------------------------ robô na cena
-def criar(nome, pos, altura=1.85, pai=None, vira=0, aparece=None, luz_olhos=1.2):
+def criar(nome, pos, altura=1.85, pai=None, vira=0, aparece=None, luz_olhos=1.2, md=None, juntas=None):
     """Devolve a raiz; as juntas ficam em raiz['j'] = nomes dos objetos. vira = graus (0 = olhando para -Y)."""
-    md = moldes()
+    md = md or moldes()  # outro corpo com as mesmas juntas: ver tora3d.py
     raiz = K.vazio(nome, pos, pai)
     corpo = K.vazio(nome + '_vira', pai=raiz)
     corpo.rotation_euler.z = math.radians(vira)
     corpo.scale = (altura / 1.85 * 1.0,) * 3
     js = {}
-    for j, (mae, p) in JUNTAS.items():
+    for j, (mae, p) in (juntas or JUNTAS).items():
         o = bpy.data.objects.new(f'{nome}_{j}', md[j])
         K.ligar(o, js[mae] if mae else corpo)
         o.location = p
