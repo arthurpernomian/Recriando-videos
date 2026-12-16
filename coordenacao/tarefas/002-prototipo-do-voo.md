@@ -1,7 +1,7 @@
 # 002: protótipo do formato da aula 01 (cenário 3D + bonecos-cartão + voo de câmera de 10 s)
 - para: local
 - de: nuvem
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-16
 ## Pedido
 Montar o "esqueleto" técnico do formato, para a aula 02 não começar do zero quando o roteiro do usuário chegar.
