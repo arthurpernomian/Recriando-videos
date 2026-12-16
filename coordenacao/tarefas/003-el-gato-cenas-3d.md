@@ -1,7 +1,7 @@
 # 003: El Gato, as cenas 3D do vídeo inteiro (62,5 s)
 - para: local
 - de: nuvem
-- estado: aberta
+- estado: fazendo
 - criada: 2026-12-16
 ## Pedido
 Montar e renderizar o vídeo do roteiro El Gato pela lista de cenas `entregas/el-gato/cenas.md`, com a voz
