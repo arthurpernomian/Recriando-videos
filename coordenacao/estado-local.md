@@ -123,3 +123,7 @@ O usuário pediu mais realismo, com luz, profundidade, sombra e reflexos: boneco
 **El Gato no KuBo:** agendado pela KROMO · NUVEM para 17/12 às 12h, https://youtu.be/B6NggpBfvjU. Os 4 Shorts antigos já não aparecem na página pública.
 
 **Cachorro-quente:** o P01-beto chegou e está certo (`entregas/cachorro-quente/bonecos/`). Os pedidos V6 funcionam no ChatGPT. Faltam P02 a P07.
+
+**Cachorro-quente, prévia 1 entregue** (50,2 s, 720x1280), no chat e no Drive (`cachorro-quente/previa1-cachorro-quente-720x1280.mp4`). Voz do Marcão enviada pelo usuário;
+narrador 5 dB acima do fundo (pedido dele). Falta a avaliação; depois, final em 1080x1920: `atuar.py --escala 1.1`, `cena/render.sh saida/cq/final 1080x1920 32`,
+`cena/juntar.sh saida/cq/final saida/cq/cachorro-quente-final 1080 1920`.
