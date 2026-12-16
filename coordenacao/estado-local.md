@@ -132,3 +132,6 @@ narrador 5 dB acima do fundo (pedido dele). Falta a avaliação; depois, final e
 Não postar sem o pedido do usuário.
 
 **Cachorro-quente no KuBo:** agendado pela KROMO · NUVEM, com o ok do usuário no chat dela, para 17/12 às 18h: https://youtu.be/KdLoOpHVYOg (o El Gato sai às 12h).
+
+**Enquetes no KuBo** (16/12/2026, com o ok do usuário, pelo navegador do app): "Você gritaria o nome do El Gato? 🤖" publicada; "De quem era a culpa? 🌭" programada para
+17/12 às 19h. Caminho: aba Posts do canal → Enquete com texto → Postar ou seta → Programar post. Depois de programar, conferir na aba PROGRAMADO (o 1º clique não valeu).
