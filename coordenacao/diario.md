@@ -16,3 +16,4 @@
 - 16/12/2026 NUVEM: retorno da prévia da 003 (sombra dos robôs, ondas da torre, gancho com os robôs); legenda + mixagem de teste no Drive (−14,1 LUFS, 40 efeitos); palavras.csv do El Gato corrigido.
 - 16/12/2026 LOCAL: prévia 2 da 004 (câmera perto dos rostos, luz 0,23 contra 0,25) e vídeo lado a lado com o original, a pedido do usuário; zoom médio ainda baixo (24 contra 38 %/s).
 - 16/12/2026 NUVEM: retorno da prévia 2 da 004 (melhorou muito; faltam domo, 30,3 s e o 1º quadro); mixagem rodada nela (Drive privado).
+- 16/12/2026 LOCAL: prévia 3 da 004 (com lado a lado) e prévia 2 da 003 no Drive; mandou ao usuário os prompts v2 dos bonecos; corrigiu a medida de "câmera parada" (trechos desalinhados).

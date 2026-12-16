@@ -75,3 +75,21 @@ entrou um corte.
 a mesma deriva (40 contra 37). **Ainda falta:** o zoom médio não subiu. Segue parada em 17,3–19,2 (deriva 8 contra 52), 51,3–54,9
 (zoom 16 contra 44) e 55–57,9 (zoom 2 contra 20); em 29,3–33,4 passou do ponto (deriva 54 contra 32). No banheiro (33,9–38) a
 privada ficou fora do quadro quando o novato fala dela.
+
+**Prévia 3 (16/12/2026), ainda com marcadores:** `previa3-004-sem-som-540x960.mp4`, ID `1zjqu_X18iJOSq3MOE0hPLfR90hr_Ph5Y`, e
+`lado-a-lado-previa3.mp4`, ID `16AZ80vVdmvZR1xl8fPgK-ie6Q6FK8SsM`, na pasta privada. Refeitas 7 tomadas: 01, 07, 08, 13, 14, 21 e 22.
+
+| Média pelo tempo [medido] | Prévia 2 | Prévia 3 | Original |
+|---|---|---|---|
+| Zoom bruto, %/s | 23,9 | 23,6 | 38,2 |
+| Deriva, %/s | 23,2 | 21,4 | 26,1 |
+| Giro, °/s | 2,6 | 2,6 | 7,4 |
+| Luz média (0 a 1) | 0,23 | 0,23 | 0,25 |
+| Saturação média (0 a 1) | 0,63 | 0,63 | 0,54 |
+
+**Correção da análise anterior:** parte do "câmera parada" era comparação desalinhada. As falas das duas versões não caem no mesmo
+segundo, então o trecho do original pegava a cena vizinha. Comparando a mesma cena: 17,3–19,2 tem zoom 2 contra 5 e deriva 2 contra 2;
+51,3–54,9 tem zoom 11 contra 13 e deriva 1 contra 1. A média do vídeo inteiro (tabela acima) não depende disso e continua baixa.
+**Melhorou:** 29,3–33,4 (deriva 33 contra 32; era 54) e a privada no quadro enquanto o novato fala dela.
+**Ainda falta:** 55–57,9 (zoom 1 contra 9, deriva 3 contra 13), 33,9–38,1 (zoom 13 contra 35), giro baixo e cor ainda forte. E o principal
+é o movimento dos bonecos (princípio 13).

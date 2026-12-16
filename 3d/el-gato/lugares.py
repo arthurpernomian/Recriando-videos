@@ -184,13 +184,13 @@ def celular(pos, giro, t_acende, apaga=99, escala=1.0):
 def ondas(x, y, z, quando, alvo):
     """Aparelho gigante em cima de um telhado: solta argolas e um pulso de luz que voa até a torre."""
     r = random.Random(int(x * 7 + y))
-    cor = brilho((1, .12, .08), 5)
-    for k in range(3):
-        t = quando + k * 1.15
-        a = K.rosca((x, y, z), 1, .025, cor)
-        mover(a, [(t, (.2, .2, .2)), (t + 1.1, (3.4, 3.4, 1))], 'scale')
+    cor = brilho((1, .16, .10), 1)
+    for k in range(6):
+        t = quando + k * .6
+        a = K.rosca((x, y, z), 1, .075, cor)
+        mover(a, [(t, (.3, .3, .3)), (t + 1.1, (4.6, 4.6, 2.2))], 'scale')
         mostrar(a, [(t, t + 1.0)])
-        p = esfera((x, y, z), .22, brilho((1, .3, .2), 14))
+        p = esfera((x, y, z), .5, brilho((1, .16, .10), 1))
         meio = tuple((a_ + b_) / 2 for a_, b_ in zip((x, y, z), alvo))
         mover(p, [(t, (x, y, z)), (t + .75, (meio[0], meio[1], max(z, alvo[2]) + r.uniform(1, 4))), (t + 1.5, alvo)])
         mostrar(p, [(t, t + 1.45)])
@@ -307,8 +307,21 @@ def cidade():
     K.energia(contra, [(0, 0), (28.2, 1500), (30.84, 500), (34.82, 0)])
     for i, (x, atraso) in enumerate(((2.28, 0), (2.98, .25))):
         r = K.boneco(f'robo_corredor_{i}', 'robo-em-pe', 1.85, (x, 6, F), aparece=[(28.2, 30.84)], sombra_luz=K.vazio('lz', (2.62, 4.3, 2)), luz=.2)
-        passos = [(28.0 + k * .32, (x + (.05 if k % 2 else -.05), 7.2 + k * .52 - atraso, F + (.07 if k % 2 else 0))) for k in range(10)]
+        passos = [(28.0 + k * .32, (x + (.05 if k % 2 else -.05), 6.6 + k * .72 - atraso, F + (.07 if k % 2 else 0))) for k in range(10)]
         mover(r, passos)
+    # a sombra deles cresce na parede do corredor (é o que a frase cita)
+    ms = K.imagem('pecas/robo-em-pe.png', 0, True).copy()
+    bs = next(x for x in ms.node_tree.nodes if x.type == 'BSDF_PRINCIPLED')
+    for nome in ('Base Color', 'Emission Color'):
+        for k in list(bs.inputs[nome].links):
+            ms.node_tree.links.remove(k)
+        bs.inputs[nome].default_value = (.004, .003, .006, 1)
+    for i, (y, atraso) in enumerate(((10.2, 0), (9.0, .2))):
+        s = placa('sombra_parede', 1.0, 1.0 * K.PECAS['robo-em-pe']['px'][1] / K.PECAS['robo-em-pe']['px'][0], ms, (3.585 - i * .004, y, F), (0, 0, math.radians(-90)), base=True)
+        s.visible_shadow = False
+        mover(s, [(28.0 + k * .32, (3.585 - i * .004, y + k * .42, F - .02 + (.05 if k % 2 else 0))) for k in range(10)])
+        mover(s, [(28.0, (.55, 1, .42)), (30.9, (1.9, 1, 1.12))], 'scale')
+        mostrar(s, [(28.2, 30.84)])
     # a porta voa
     p = K.vazio('porta_da_sala', (1.58, 12.95, F + 1.08))
     caixa('folha', (-.03, -.53, -1.07), (.03, .53, 1.07), liso((.36, .2, .1), .5), p)
@@ -371,8 +384,8 @@ def cidade():
 
 TOMADAS_CIDADE = [
     {'nome': '01', 'ini': 0, 'fim': 5.42, 'passa': 'fusao', 'lente': 26,
-     'camera': [[-.5, [-2.05, 8.25, 1.36]], [1.3, [-3.1, 4.6, 2.3]], [4.0, [-7.6, -2.2, 4.6]], [6.6, [-8.2, -5.6, 5.6]]],
-     'alvo': [[-.5, [-2.0, 9.0, 1.33]], [1.3, [-.6, 8.4, 1.6]], [3.6, [7.0, 2.6, .9]], [6.6, [9.0, 1.8, 1.0]]]},
+     'camera': [[-0.5, [4.7, -1.5, 0.95]], [1.5, [3.9, -2.4, 1.25]], [3.4, [-2.2, -4.4, 3.2]], [6.6, [-8.2, -5.6, 5.4]]],
+     'alvo': [[-0.5, [7.0, 1.9, 1.2]], [1.5, [7.2, 2.1, 1.1]], [3.4, [5.6, 3.4, 1.1]], [6.6, [5.4, 3.4, 1.0]]]},
     {'nome': '03', 'ini': 11.44, 'fim': 20.72, 'passa': 'corte', 'lente': 24,
      'camera': [[10.8, [-3.3, 11.2, 2.6]], [13.2, [-2.8, 10.7, 1.9]], [15.6, [-.9, 11.1, 1.15]], [18.2, [-1.0, 12.2, .9]], [21.4, [-1.75, 12.95, .78]]],
      'alvo': [[10.8, [-1.7, 13.0, .15]], [14.0, [-1.7, 13.1, .2]], [15.9, [-1.7, 14.1, .72]], [21.4, [-1.7, 14.15, .85]]]},
@@ -382,7 +395,8 @@ TOMADAS_CIDADE = [
      'camera': [[21.4, [-1.6, 12.5, .95]], [22.3, [-1.1, 10.4, 1.5]], [23.6, [-2.4, 10.2, 1.1]], [24.9, [-3.0, 11.3, .62]], [26.5, [-1.75, 11.95, .48]], [28.8, [-1.0, 12.55, .42]]],
      'alvo': [[21.4, [-1.7, 14.1, .75]], [23.3, [-1.7, 13.6, .5]], [24.6, [-2.2, 12.5, .12]], [26.3, [-1.2, 12.85, .14]], [28.8, [-1.07, 13.0, .14]]]},
     {'nome': '08', 'ini': 28.26, 'fim': 30.84, 'passa': 'corte', 'lente': 24,
-     'camera': [[27.6, [2.0, 16.5, .32]], [31.4, [3.1, 15.4, .42]]], 'alvo': [[27.6, [2.6, 9.6, 1.15]], [31.4, [2.6, 10.5, 1.25]]]},
+     'camera': [[27.6, [2.2, 16.4, 0.34]], [31.4, [2.5, 15.6, 0.46]]],
+     'alvo': [[27.6, [2.95, 9.6, 1.25]], [31.4, [2.95, 10.5, 1.35]]]},
     {'nome': '09', 'ini': 30.84, 'fim': 34.82, 'passa': 'corte', 'lente': 22,
      'camera': [[30.4, [-2.9, 12.0, 1.0]], [32.6, [-2.3, 12.3, 1.2]], [33.4, [-.9, 12.7, 1.35]], [33.95, [1.5, 12.95, 1.4]], [34.25, [2.5, 12.1, 1.4]], [34.65, [2.6, 9.4, 1.45]], [35.2, [2.6, 7.0, 1.6]]],
      'alvo': [[30.4, [1.6, 12.95, 1.15]], [33.3, [1.5, 12.95, 1.0]], [33.85, [2.8, 11.6, 1.0]], [34.15, [2.6, 7.0, .95]], [35.2, [2.5, 2.6, .85]]]},

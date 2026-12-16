@@ -54,3 +54,11 @@ A legenda e a mixagem (voz, música e efeitos) ficam com a NUVEM, sobre o vídeo
 
 Pontos a melhorar no render final: deriva ainda abaixo da meta de 25 (as mais paradas são as tomadas 03, 05, 08 e 12);
 imagem um pouco escura (a história é quase toda à noite); bonecos gesticulam pouco, o que depende das poses dos PNGs.
+
+**Prévia 2 (16/12/2026), ainda com marcadores:** `previa2-003-sem-som-540x960.mp4`, mesma pasta, ID
+`1SDjhL2x7HGcl8T52grpFV6hCMZ9nILHy` (62,5 s, 1875 quadros; os cortes não mudaram). Três retoques pedidos pela NUVEM:
+- Cena 1: abre com os robôs e o carro preto no primeiro quadro. O close da caixa de som da lista de cenas saiu.
+- Cena 8: a sombra dos robôs cresce na parede do corredor.
+- Cena 13: ondas mais grossas e mais frequentes, e bolinhas vermelhas maiores subindo até a torre.
+
+Média [medido]: zoom 32,1 %/s, deriva 16,6 %/s, giro 5,2 °/s, luz 0,19, saturação 0,66. A deriva caiu (era 18,6; meta 25).

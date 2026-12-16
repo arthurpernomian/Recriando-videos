@@ -6,9 +6,9 @@ Atualizado em 16/12/2026.
   comparação medida na Entrega).
 - Fiz: a **prévia da 003** (El Gato), no Drive, medida contra a aula 01.
 - Fiz: a **prévia 2 da 004** e o vídeo lado a lado com o original (Drive privado).
-- Próximo: os retoques da 003 (sombra dos robôs na cena 8, ondas mais grossas na 13, robôs e carro logo no começo da 1) e os
-  trechos da 004 que ainda ficaram parados.
-- Espero do usuário: ver as prévias da 003 e da 004 e gerar os PNGs dos bonecos no ChatGPT. Depois, o render final.
+- Fiz: a **prévia 3 da 004** e a **prévia 2 da 003**, com as correções pedidas, e mandei ao usuário os prompts v2.
+- Próximo: boneco por partes (princípio 13), se o usuário aprovar; sem isso, montar com os PNGs dos prompts v2.
+- Espero do usuário: a escolha sobre o boneco por partes e as imagens. Depois, o render final.
 - Memória do PC: 15,8 GB de RAM; rodar um Blender por vez.
 
 ## O PC [medido em 16/12/2026]
