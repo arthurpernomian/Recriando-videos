@@ -145,3 +145,6 @@ e o tema da Akatsuki. Efeitos do Mixkit agora em `3d/el-gato/recursos/sfx/`. Nã
 
 **Exército, prévia 2 (Akatsuki) entregue** (17/12/2026, 19h40): 82,4 s, no chat e no Drive (`exercito-das-ias/previa2-exercito-akatsuki-720x1280.mp4`). Mais gritos do El Gato, coro robótico. A versão original (trilha própria)
 ficou na prévia 1: o `som.py original` já anda no tempo novo, mas não foi conferido. Espera a avaliação.
+
+**Exército das IAs FINAL (Akatsuki)** (17/12/2026, 20h25): 1080x1920, 82,4 s, -12,6 LUFS, pico -1,1 dB, no Drive (`exercito-das-ias/exercito-das-ias-akatsuki-1080x1920.mp4`, com `postagem.json` e `.srt`).
+Usuário: "quando terminar, poste 21:00 no yt". Pedido de agendamento mandado à KROMO · NUVEM às 20h25; ela pede o ok dele no chat dela. Sem confirmação até agora.
