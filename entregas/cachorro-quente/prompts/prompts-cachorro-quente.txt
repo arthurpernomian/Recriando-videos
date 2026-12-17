@@ -1,4 +1,4 @@
-CACHORRO-QUENTE: pedidos de imagem (VERSÃO 5, jeito novo)
+CACHORRO-QUENTE: pedidos de imagem (VERSÃO 6)
 
 ANTES DE TUDO: apague da pasta Downloads os pacotes antigos (v1, v2, v3, v4 e "final").
 Agora o ChatGPT não inventa o boneco: ele EDITA uma imagem que você já aprovou.
@@ -18,15 +18,22 @@ SE ESTICAR, responda: "você mudou o formato. Refaça com a roupa larga e curta,
 ===== P01-beto =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar, do mesmo tamanho e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: castanho-escuro, liso, curto e bagunçado.
-- Roupa: camisa havaiana azul-turquesa com folhas de palmeira, flores amarelas e abacaxis, aberta sobre uma camiseta branca com uma manchinha de ketchup; botões de coco; guardanapo amassado no bolso do peito; embaixo, a barra de uma bermuda jeans com cinto de couro marrom.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, com o mesmo contorno. Troque o cabelo por um castanho bem escuro, liso, curto e bagunçado, ocupando o mesmo espaço do cabelo original.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma camisa havaiana de manga curta, azul-turquesa, com folhas de palmeira, flores amarelas e abacaxis, aberta na frente, com botões de coco e um guardanapo amassado no bolso do peito;
+- por baixo dela, uma camiseta branca com uma manchinha de ketchup;
+- embaixo, uma bermuda jeans com cinto de couro marrom, do mesmo tamanho da bermuda original.
+
+PROPORÇÃO DA ROUPA: larga, curta e fofinha, como a original. A roupa inteira, da gola até a barra da bermuda, tem quase a mesma medida de largura e de altura. Os ombros ficam na altura dos ombros originais, e a barra da bermuda fica na altura da barra original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P02-lucas-chapeiro =====

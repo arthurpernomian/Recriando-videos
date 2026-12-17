@@ -1,0 +1,16 @@
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
+
+Quero os MESMOS 2 desenhos, no mesmo lugar, do mesmo tamanho e com as mesmas proporções. Só o cabelo e a roupa mudam.
+
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, com o mesmo contorno. Troque o cabelo por um castanho bem escuro, liso, curto e bagunçado, ocupando o mesmo espaço do cabelo original.
+
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma camisa havaiana de manga curta, azul-turquesa, com folhas de palmeira, flores amarelas e abacaxis, aberta na frente, com botões de coco e um guardanapo amassado no bolso do peito;
+- por baixo dela, uma camiseta branca com uma manchinha de ketchup;
+- embaixo, uma bermuda jeans com cinto de couro marrom, do mesmo tamanho da bermuda original.
+
+PROPORÇÃO DA ROUPA: larga, curta e fofinha, como a original. A roupa inteira, da gola até a barra da bermuda, tem quase a mesma medida de largura e de altura. Os ombros ficam na altura dos ombros originais, e a barra da bermuda fica na altura da barra original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
