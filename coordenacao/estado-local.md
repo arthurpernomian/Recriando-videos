@@ -135,3 +135,5 @@ Não postar sem o pedido do usuário.
 
 **Enquetes no KuBo** (16/12/2026, com o ok do usuário, pelo navegador do app): "Você gritaria o nome do El Gato? 🤖" publicada; "De quem era a culpa? 🌭" programada para
 17/12 às 19h. Caminho: aba Posts do canal → Enquete com texto → Postar ou seta → Programar post. Depois de programar, conferir na aba PROGRAMADO (o 1º clique não valeu).
+
+**17/12/2026, 00h35: troca de sessão** [usuário]. Nada em andamento. Continuação: `coordenacao/passagem-pc.md`.
