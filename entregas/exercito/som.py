@@ -15,7 +15,23 @@ from instrumentos import *  # noqa: E402, F403
 REC = os.path.join(AQUI, '..', '..', '3d', 'el-gato', 'recursos')
 SFX = os.path.join(REC, 'sfx')
 MODO, SAI = sys.argv[1:3]
-D = 67.2
+D = 82.4
+MEM = 14.8  # prévia 2: as memórias cresceram. Tempos daqui: os da prévia 1; 2000+ = segundo do vídeo
+
+
+def Z(t):
+    return t - 2000 if t >= 2000 else t + MEM if t >= 25.93 else t
+
+
+_Base = Faixa
+
+
+class Faixa2(_Base):
+    def poe(s, y, t, g=1.0):
+        _Base.poe(s, y, Z(t), g)
+
+
+Faixa = Faixa2
 B = 60 / 108
 MUS, SECO, GRAVE, EFE, EFE_SALA, VOZ = (Faixa(D) for _ in range(6))
 
@@ -117,16 +133,18 @@ if MODO == 'original':
     MUS.poe(subida(.75, 'A3', 'D6'), 15.08, .6)
     bate(15.88, .95, 'Bb1', 1.1)
     MUS.poe(coro(('D3', 'F3', 'Bb3'), 1.0, .05), 15.88, .55)
-    # D. 16,9 a 22,45: memórias. Caixinha torta; uma pancada em cada lembrança
-    tema(16.95, cx, 22.0, .62, 2, .5, eco=.3)
-    marcha(16.95, 22.1, .34, False)
-    for t in (19.55, 20.46):
-        bate(t, .60, 'D1', .8)
-    MUS.poe(subida(1.2, 'D3', 'D6'), 21.22, .65)
-    # E. 22,45 a 25,95: o grito fica só com tambor
-    for k in range(7):
-        SECO.poe(tambor('A1', .6 + .07 * k), 22.5 + k * .40, .62)
-    bate(25.30, 1.0, 'D1', .65)
+    # D/E. 16,9 a 40,75: memórias; a música cala quando ele grita e volta no robô
+    for a_, b_ in ((2016.95, 2019.4), (2023.05, 2024.2), (2029.45, 2031.3)):
+        tema(a_, cx, b_, .62, 2, .5, eco=.3)
+        marcha(a_, b_, .34, False)
+    for t in (2019.45, 2023.05, 2024.25, 2026.15, 2029.45, 2031.35, 2036.25, 2038.95):
+        bate(t, .55, 'D1', .7)
+    for a_, b_ in ((2019.5, 2022.9), (2024.3, 2029.3), (2031.4, 2036.2), (2036.3, 2040.7)):
+        t = a_
+        while t < b_:
+            SECO.poe(tambor('A1', .7), t, .55)
+            t += .44
+    MUS.poe(subida(1.2, 'D3', 'D6'), 2039.5, .65)
     # F. 25,95 a 34,5: prints, Sherex, soco
     marcha(25.98, 28.75, .62)
     tema(25.98, lambda n: cowbell(n, .28), 28.8, .42, 1)
@@ -194,21 +212,22 @@ else:
     aka, _r = _sf.read(os.path.join(REC, 'exercito', 'tema-akatsuki.wav'))
 
     def trecho(t0, t1, de, g=1.0, entra=.02, sai=.08, corte=None):
-        x = aka[int(de * SR):int((de + t1 - t0) * SR)].copy()
+        x = aka[int(de * SR):int((de + Z(t1) - Z(t0)) * SR)].copy()
         a, b = max(1, int(entra * SR)), max(1, int(sai * SR))
         x[:a] *= np.linspace(0, 1, a)[:, None]
         x[-b:] *= np.linspace(1, 0, b)[:, None]
         SECO.poe(filtro(x, corte) if corte else x, t0, g)
     trecho(0, 1.17, 4.35, 2.4, .01, .02)          # a mira, já com o tema
-    trecho(1.26, 22.45, .96, 2.4, .01, .35)       # do dardo até o fim das memórias
-    trecho(25.95, 33.20, 26.02, 5.5, .01, .02)    # prints e Sherex; cala antes do soco
-    trecho(33.37, 41.15, 33.44, 2.1, .01, 2.6)    # desmancha enquanto o Claude apaga
+    trecho(1.26, 23.05, .96, 2.4, .01, .35)       # do dardo até a pausa natural do tema
+    trecho(2023.05, 2040.75, 24.0, 2.6, .3, .05)  # as memórias
+    trecho(25.95, 33.20, 40.7, 2.2, .01, .02)    # prints e Sherex; cala antes do soco
+    trecho(33.37, 41.15, 75.0, 1.7, .01, 2.6)    # desmancha enquanto o Claude apaga
     trecho(42.00, 46.62, 46.63, 1.7, .6, .02)     # a fábrica
     trecho(46.80, 58.80, 51.45, 2.1, .01, .02)    # o exército: a parte cheia
     trecho(58.97, 62.80, 63.62, 2.3, .01, .25)    # a resposta e a ordem
     trecho(62.80, 64.40, 67.45, .9, .05, .02, 700)  # abafado, como se saísse do fone dele
-    trecho(64.46, 67.20, 69.11, 2.1, .01, .03)
-    for t, g in ((1.26, .8), (12.30, .6), (33.36, .9), (47.22, .7), (58.97, .7), (59.22, .9), (64.46, .9)):  # peso só nas viradas
+    trecho(64.46, 67.60, 69.11, 2.1, .01, .03)
+    for t, g in ((1.26, .8), (12.30, .6), (33.36, .9), (47.22, .7), (59.95, 1.0), (64.46, .9)):  # peso só nas viradas
         SECO.poe(tambor('D2', 1, 1.5), t, .9 * g)
         GRAVE.poe(desce(1.0), t, .8 * g)
 
@@ -331,28 +350,24 @@ fx(1474, 13.65, -8)
 fx(1489, 15.2, -6)
 fx(176, 16.3, -9)
 # 4. memórias: chiado de gravação velha e um clique em cada troca
-t = 16.92
-while t < 25.9:
+t = 2016.92
+while t < 2040.7:
     fx(2602, t, -27, ate=.35, some=.1, semi=int(rng.integers(-5, 5)), pan=float(rng.uniform(-.6, .6)))
     t += .55
-for t in (16.9, 19.55, 20.45, 22.45, 25.95):
+for t in (2016.9, 2019.45, 2023.05, 2024.25, 2026.15, 2029.45, 2031.35, 2036.25, 2038.95, 2040.75):
     fx(1428, t, -9, semi=2)
     fx(176, t + .01, -10, semi=5)
 for k in range(9):  # o pano da pipa batendo
-    fx(1105, 17.05 + k * .27, -17 + (k % 3), pan=.4, semi=2 + k % 3)
-fx(1143, 19.75, -2, ate=1.3, some=.4, semi=-2)  # jetpack
-fx(1495, 19.95, 0, semi=-5)
-fx(788, 19.75, -7, de=2.0, ate=3.0, some=.3)
-fx(1489, 20.95, -3, semi=2)
-for k in range(4):  # a moto balançando
-    fx(190, 21.75 + k * .2, -13, de=1.5, ate=1.8, semi=3 - k)
-# 5. o grito
-for t in (22.62, 23.05, 23.75, 24.35):
-    fx(1474, t, -11, semi=-3)
-fx(1105, 23.06, -8)
-fx(2182, 25.31, 0, semi=-5, sala_=.4)
-fx(1105, 25.32, -5, semi=-3)
-fx(1842, 25.36, -12)
+    fx(1105, 2017.05 + k * .27, -17 + (k % 3), pan=.4, semi=2 + k % 3)
+fx(1143, 2023.0, -2, ate=3.0, some=.6, semi=-2)  # jetpack
+fx(1495, 2023.4, 0, semi=-5)
+fx(788, 2023.3, -7, de=2.0, ate=4.0, some=.3)
+fx(1489, 2026.0, -3, semi=2)
+for k in range(10):  # a moto balançando lá em cima
+    fx(190, 2029.6 + k * .42, -15, de=1.5, ate=1.8, semi=3 - k % 4)
+for t in (2026.4, 2026.85, 2028.74, 2037.75, 2038.6):  # soco na mesa
+    fx(2182, t, -4, semi=-3, sala_=.3)
+    fx(1105, t + .01, -9)
 # 6. telas, prints e o medidor
 for k in range(9):
     fx(2602, 25.98 + k * .09, -12 - k * .5, ate=.25, some=.08, pan=(-1) ** k * .5)
@@ -407,10 +422,9 @@ for t in (53.3, 54.2, 55.0):
     zumbe(t, .22, 120, 230, .14)
 fx(1492, 56.6, -4)
 fx(1474, 58.80, -6)
-passo_tropa(58.97, 1.3)
-passo_tropa(59.22, 1.7)
+passo_tropa(59.95, 1.8)
 for j in range(8):
-    fx(1424, 59.0 + j * .02, -7, semi=-4 + j % 4, pan=(-1) ** j * .7)
+    fx(1424, 59.96 + j * .02, -7, semi=-4 + j % 4, pan=(-1) ** j * .7)
 fx(2958, 59.5, -11, ate=2.2, some=1.0)
 fx(1474, 60.55, -7)
 for t in (61.6, 62.1, 62.6):
@@ -448,13 +462,16 @@ def corte(x):
 
 
 mus = corte(sala(MUS.x, 2.2, .30)) * .62 + corte(SECO.x) * .86
-SIL = [(1.18, 1.25), (12.18, 12.29), (33.20, 33.35), (46.64, 46.79), (58.80, 58.96), (64.36, 64.45)]  # silêncios curtos antes das pancadas
+SIL = [(1.18, 1.25), (12.18, 12.29), (33.20, 33.35), (46.64, 46.79), (64.36, 64.45)]  # silêncios curtos antes das pancadas
 p = [(0, 0)]
 for a, b in SIL:
+    a, b = Z(a), Z(b)
     p += [(a - .03, 0), (a, -55), (b - .005, -55), (b + .01, 0)]
-p += [(41.05, 0), (41.18, -60), (41.98, -60), (42.02, 0)]  # o Claude parou de responder
+c0 = Z(58.80)
+p += [(c0 - .03, 0), (c0, -60), (c0 + 1.10, -60), (c0 + 1.16, 0)]  # o exército responde sozinho
+p += [(Z(41.05), 0), (Z(41.18), -60), (Z(41.98), -60), (Z(42.02), 0)]  # o Claude parou de responder
 p = sorted(p)
-porta = curva(n, p + [(67.0, 0), (67.2, -30)])[:, None]
+porta = curva(n, p + [(82.2, 0), (82.4, -30)])[:, None]
 mus *= porta
 gra = corte(GRAVE.x) * porta
 efe = corte(EFE.x) + corte(sala(EFE_SALA.x, 1.9, .30)) * .5 * porta
@@ -479,6 +496,11 @@ aj = np.clip(10 ** ((dif - 5.3) / 20), .3, 3)
 for k in ('mus', 'gra', 'efe'):
     partes[k] = partes[k] * aj
 fundo = fundo * aj
+import soundfile as _s2
+coro, _ = _s2.read(os.path.join(REC, 'exercito', 'coro.wav'))
+i = int((Z(58.97) - .01) * SR)
+partes['coro'] = np.zeros((n, 2))
+partes['coro'][i:i + len(coro)] = coro[:n - i] * 2.4 * voz[fala].std() / coro.std()  # bem acima da voz do robô
 print('voz acima do fundo, enquanto fala:', round(db(voz[fala]) - db(fundo[fala]), 1), 'dB (era', round(dif, 1), ')')
 tot = sum(partes.values())
 tot = np.tanh(tot * 1.15) / 1.15 * .98 if np.abs(tot).max() > 1 else tot
@@ -494,6 +516,6 @@ m = subprocess.run(['ffmpeg', '-hide_banner', '-i', SAI + '.bruto.wav', '-af', '
 i = float(m.rsplit('I:', 1)[1].split('LUFS')[0])
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SAI + '.bruto.wav', '-af', f'volume={-11.4 - i:.2f}dB,aresample=192000,alimiter=limit=0.82:attack=3:release=60:level=0', '-ar', '48000', SAI], check=True)
 os.remove(SAI + '.bruto.wav')
-for a in range(0, 67, 4):
+for a in range(0, 82, 4):
     s = slice(a * SR, (a + 4) * SR)
     print(a, {k: round(db(x[s])) for k, x in partes.items()})

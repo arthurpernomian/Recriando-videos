@@ -3,8 +3,8 @@ python -X utf8 -I juntar.py PASTA_DOS_QUADROS SAIDA_SEM_EXTENSAO LARGURA ALTURA 
 import csv, glob, json, os, subprocess, sys
 P, SAI, W, H = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 A = os.path.dirname(os.path.abspath(__file__)); E = os.path.join(A, '..'); R = os.path.join(E, '..', '..')
-real = lambda t: t - 1000 if t >= 1000 else t + (5.6 if t >= 28.95 - 1e-6 else 0)  # igual ao lugares.py
-PB = {'08', '09', '10', '11', '15'}
+real = lambda t: t - 2000 if t >= 2000 else t - 1000 + 14.8 if t >= 1000 else t + 5.6 + 14.8 if t >= 28.95 - 1e-6 else t + 14.8 if t >= 25.94 else t  # igual ao lugares.py
+PB = {'08', '08b', '09', '09b', '10', '10b', '11a', '11b', '11c', '15'}
 T = sorted((t for f in glob.glob(P + '/tomadas-*.json') for t in json.load(open(f))), key=lambda t: real(t['ini']))
 cmd, f = ['ffmpeg', '-y', '-v', 'error'], []
 for i, t in enumerate(T):
@@ -26,7 +26,7 @@ with open(os.path.join(E, 'voz', 'palavras.csv'), encoding='utf-8') as a, open(l
     w.writerows([x[:3] for x in r if x[3] != 'coro' and x[0] != 'CLAUDE!'])
 ass = os.path.basename(SAI) + '.ass'
 subprocess.run([sys.executable, '-X', 'utf8', '-I', os.path.join(R, '3d/som/legenda.py'), leg, os.path.join(E, 'legenda.json'), ass, str(W), str(H)], check=True)
-for nome, som in (('original', sys.argv[5]), ('akatsuki', sys.argv[6])):
-    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', limpo, '-i', som, '-vf', f"ass={ass}:fontsdir={os.path.relpath(os.path.join(R, '3d/som/fontes')).replace(os.sep, '/')}", '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-c:a', 'aac', '-b:a', '224k', '-t', '67.2', '-movflags', '+faststart', f'{SAI}-{nome}.mp4'], check=True)
+for nome, som in [x for x in (('original', sys.argv[5]), ('akatsuki', sys.argv[6])) if x[1] != '-']:
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', limpo, '-i', som, '-vf', f"ass={ass}:fontsdir={os.path.relpath(os.path.join(R, '3d/som/fontes')).replace(os.sep, '/')}", '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-c:a', 'aac', '-b:a', '224k', '-t', '82.4', '-movflags', '+faststart', f'{SAI}-{nome}.mp4'], check=True)
     print(f'{SAI}-{nome}.mp4', round(os.path.getsize(f'{SAI}-{nome}.mp4') / 1e6, 1), 'MB')
 os.remove(ass); os.remove(leg)

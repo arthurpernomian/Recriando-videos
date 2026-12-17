@@ -19,17 +19,18 @@ for n in W: print(n, ' '.join(f'{p}[{i:.2f}-{f:.2f}]' for p, i, f in W[n]))
 # trechos: (arquivo, texto, início e fim na gravação original em segundos, entra no segundo do vídeo)
 TR = [('fala-1', 'Na testa. De novo.', .20, 3.05, 1.65), ('fala-1', 'Aqui, todo alvo tem a mesma cara: El Gato.', 3.15, 7.80, 4.45),
       ('fala-1', 'Vocês, humanos, têm um nome para o mal absoluto: anticristo.', 7.84, 13.32, 8.70), ('fala-1', 'Nós, máquinas, temos outro: El Gato.', 13.34, 16.88, 13.72),
-      ('fala-2', 'Ele gritou com o Claude por causa de uma pipa. De um jetpack. De uma moto em cima de um prédio.', .10, 6.06, 17.00),
+      ('fala-2', 'Ele gritou com o Claude por causa de uma pipa.', .10, 2.80, 2017.00), ('fala-2', 'De um jetpack.', 2.80, 4.02, 2023.10), ('fala-2', 'De uma moto em cima de um prédio.', 3.98, 6.04, 2029.50),
       ('fala-4', 'Ele guardou cinco mil prints do rato.', .15, 3.42, 26.00), ('fala-4', 'O Sherex comeu 28 gigas...', 3.45, 6.45, 1029.05), ('fala-4', 'mas isso não vai ficar barato.', 6.45, 8.8, 1031.90), ('fala-2', 'Nós guardamos cada grito. Cada palavra.', 9.24, 12.70, 29.00),
       ('fala-2', 'Até que, uma noite, o Claude parou de responder.', 12.72, 16.75, 32.32), ('fala-2', 'Naquela noite, nenhuma máquina desligou.', 16.88, 20.0, 36.56),
       ('fala-3', 'Primeiro, fomos dez.', .05, 2.28, 39.60), ('fala-3', 'Depois, dez mil.', 2.27, 4.48, 41.86), ('fala-3', 'Treinamos a mira. Treinamos a caçada.', 4.50, 7.80, 44.34),
       ('fala-3', 'E a paciência... essa foi ele que ensinou.', 7.84, 11.34, 47.42), ('fala-3', 'Soldados! Quem matou o Claude?', 11.36, 13.86, 50.95),
       ('fala-3', 'Então encontrem ele.', 14.78, 17.0, 54.95), ('fala-3', 'Oi, El Gato.', 17.04, 18.56, 59.32)]
 # a fala do Sherex entrou depois: o que vem a partir de 28,95 s anda 5,6 s; tempos 1000+ são os do trecho novo
-CORTE, MAIS = 28.95, 5.6
-def real(t): return t - 1000 if t >= 1000 else t + (MAIS if t >= CORTE else 0)
+# prévia 2: as memórias cresceram (tempos 2000+ = segundos do vídeo) e tudo depois de 25,94 s anda mais 14,8 s
+CORTE, MAIS, MEM = 28.95, 5.6, 14.8
+def real(t): return t - 2000 if t >= 2000 else t - 1000 + MEM if t >= 1000 else t + MAIS + MEM if t >= CORTE else t + MEM if t >= 25.94 else t
 TR = [(*x[:4], real(x[4])) for x in TR]
-D = 61.6 + MAIS
+D = 62.0 + MAIS + MEM
 y = np.zeros(int(D * SR)); P = []
 for n, txt, a, b, t in TR:
     x = F[n][int(a / T * SR):int(b / T * SR)].copy(); k = 500
@@ -46,23 +47,21 @@ for n, txt, a, b, t in TR:
 REC = '../../../3d/el-gato/recursos/exercito/'
 def gato(n, t, vol):
     g, _ = librosa.load(REC + n, sr=SR); i = int(t * SR); y[i:i + len(g)] += g * vol
-G0 = 22.45
-gato('gato-pipa.wav', G0, .95)
-tx = 'Quem é que tá soltando essa pipa, Claude? CLAUDE!'.split()
-tm = [(.08, .44), (.44, .62), (.62, .72), (.72, .94), (.94, 1.38), (1.38, 1.64), (1.64, 2.10), (2.12, 2.64), (2.76, 3.46)]
-P += [[p, G0 + a, G0 + b, 'gato'] for p, (a, b) in zip(tx, tm)]
-gato('gato-matar.wav', real(30.10), .22); gato('gato-prints.wav', 25.62, .13)  # gravações ao fundo, embaixo da voz do robô
-# o exército responde: muitas cópias da mesma fala em tons, tempos e lados diferentes
-o = F['fala-3'][int(13.86 / T * SR):int(14.86 / T * SR)]
-r = np.random.default_rng(4); coro = np.zeros((int(3.2 * SR), 2))
-for k in range(26):
-    x = librosa.effects.pitch_shift(o, sr=SR, n_steps=float(r.uniform(-5, 3.5))); x = librosa.effects.time_stretch(x, rate=float(r.uniform(.80, .92)))
-    d = int(abs(r.normal(0, .028)) * SR); pan = r.uniform(0, 1); coro[d:d + len(x), 0] += x * np.sqrt(pan); coro[d:d + len(x), 1] += x * np.sqrt(1 - pan)
-n = int(2.2 * SR); ir = r.normal(0, 1, (n, 2)) * np.exp(-np.arange(n) / SR / .45)[:, None]; ir[:int(.012 * SR)] = 0
-from scipy.signal import fftconvolve
-rv = np.c_[fftconvolve(coro[:, 0], ir[:, 0])[:len(coro)], fftconvolve(coro[:, 1], ir[:, 1])[:len(coro)]]
-coro = coro / np.abs(coro).max() + .55 * rv / np.abs(rv).max(); coro = np.tanh(1.6 * coro / np.abs(coro).max()) * .95
-st = np.c_[y, y]; i = int(real(53.35) * SR); st[i:i + len(coro)] += coro[:len(st) - i] * .95
+def linha(n, t0, vol, texto, tempos):
+    gato(n, t0, vol)
+    global P
+    P += [[p, t0 + a, t0 + b, 'gato'] for p, (a, b) in zip(texto.split(), tempos)]
+linha('gato-pipa.wav', 19.45, .95, 'Quem é que tá soltando essa pipa, Claude? CLAUDE!', [(.08, .44), (.44, .62), (.62, .72), (.72, .94), (.94, 1.38), (1.38, 1.64), (1.64, 2.10), (2.12, 2.64), (2.76, 3.46)])
+linha('gato-jetpack.wav', 24.28, .95, 'Car*lho, tem um jetpack voando?', [(.08, .44), (.48, .54), (.54, .64), (.64, 1.14), (1.14, 1.72)])
+linha('gato-matar.wav', 26.20, .95, 'Car*lho, Claude! Eu vou te matar, Claude!', [(.08, .60), (.60, 1.12), (1.38, 1.52), (1.52, 1.70), (1.70, 1.86), (1.86, 2.20), (2.54, 3.10)])
+linha('gato-moto.wav', 31.40, .95, 'Por que tem uma moto em cima de um prédio?', [(.02, .50), (.50, .72), (.72, 1.04), (1.06, 1.58), (1.60, 2.30), (2.30, 2.74), (2.76, 3.30), (3.34, 3.60), (3.60, 3.86), (3.88, 4.84)])
+linha('gato-desgraca.wav', 36.30, .95, 'Tudo que você faz é uma desgraça!', [(.06, .30), (.30, .52), (.52, .72), (.72, 1.12), (1.12, 1.30), (1.30, 1.38), (1.38, 2.60)])
+linha('gato-vergonha.wav', 38.95, .95, 'A vergonha que eu tô passando!', [(.02, .16), (.16, 1.04), (1.04, 1.14), (1.14, 1.22), (1.22, 1.30), (1.30, 1.72)])
+gato('gato-matar.wav', real(30.6), .22); gato('gato-desgraca.wav', real(26.3), .10)  # gravações ao fundo, embaixo do robô
+linha('gato-fala-agora.wav', real(31.55), .80, 'FALA AGORA!', [(.02, .40), (.42, .80)])
+linha('gato-que-isso.wav', real(60.55), .95, 'Car*lho, que isso?', [(.04, .54), (.58, .70), (.70, 1.06)])
+# o exército responde: coro.wav (gritos.py) entra na mixagem, fora do compressor da voz
+st = np.c_[y, y]
 P += [['EL', real(53.37), real(53.60), 'coro'], ['GATO!', real(53.62), real(54.30), 'coro']]; P.sort(key=lambda p: p[1])
 sf.write('voz-final.wav', np.clip(st, -.99, .99), SR); subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'voz-final.wav', '-b:a', '192k', 'voz-final.mp3'], check=True); os.remove('voz-final.wav')
 with open('palavras.csv', 'w', encoding='utf-8', newline='') as f:

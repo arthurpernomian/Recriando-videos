@@ -142,3 +142,6 @@ Não postar sem o pedido do usuário.
 Voz 5,3 dB acima do fundo; -12,0 e -11,8 LUFS; a transcrição entendeu as falas. Falta a avaliação do usuário. Depois, final em 1080x1920:
 `entregas/exercito/cena/render.sh saida/ex/final 1080x1920 32`, `som.py original|akatsuki` e `cena/juntar.py`. Fora do git (só neste PC, em `3d/el-gato/recursos/exercito/`): fotos, vídeos e voz do El Gato
 e o tema da Akatsuki. Efeitos do Mixkit agora em `3d/el-gato/recursos/sfx/`. Não postar sem o ok.
+
+**Exército, prévia 2 (Akatsuki) entregue** (17/12/2026, 19h40): 82,4 s, no chat e no Drive (`exercito-das-ias/previa2-exercito-akatsuki-720x1280.mp4`). Mais gritos do El Gato, coro robótico. A versão original (trilha própria)
+ficou na prévia 1: o `som.py original` já anda no tempo novo, mas não foi conferido. Espera a avaliação.
