@@ -121,3 +121,5 @@ os vídeos anteriores do canal (4 Shorts): nada apagado, esperando a confirmaç�
 O usuário pediu mais realismo, com luz, profundidade, sombra e reflexos: boneco com volume, vidro, aço e tijolo. Falta a avaliação dele.
 
 **El Gato no KuBo:** agendado pela KROMO · NUVEM para 17/12 às 12h, https://youtu.be/B6NggpBfvjU. Os 4 Shorts antigos já não aparecem na página pública.
+
+**Cachorro-quente:** o P01-beto chegou e está certo (`entregas/cachorro-quente/bonecos/`). Os pedidos V6 funcionam no ChatGPT. Faltam P02 a P07.
