@@ -18,8 +18,7 @@ Atualizado em 17/12/2026, na troca de sessão ("Depois mude de sessão" [usuári
 ## Pendências
 - Com o usuário: comentar e fixar o comentário nos 2 vídeos do KuBo (textos em `coordenacao/passagem-pc.md`).
 - Legenda do astronauta, se ele aprovar o final.
-- O PC sugeriu uma linha no `CLAUDE.md` mandando a sessão do PC ler `coordenacao/passagem-pc.md` ao começar. **Não feito: mudança no
-  CLAUDE.md só com o ok do usuário**; perguntar a ele.
+- Linha da `passagem-pc.md` no `CLAUDE.md`: feita em 17/12 com o ok do usuário.
 - A campainha entre sessões (send_message) para a sessão do PC antiga falhou 2 vezes (liberação sem resposta); o PC trocou de sessão em
   17/12. Use os recados no git; a campainha só com o id novo.
 - Tarefa 004 ainda marcada "fazendo" e a 005 "em andamento" nos arquivos, mas o PC diz que tudo foi entregue: confirmar e fechar.

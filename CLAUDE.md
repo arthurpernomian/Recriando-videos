@@ -4,6 +4,7 @@ Criado em 15/12/2026. **Responda em português do Brasil, em linguagem simples.*
 
 As sessões não lembram umas das outras: tudo o que foi decidido fica salvo neste repositório.
 Ao começar, leia este arquivo, o `COLABORACAO.md` e o `docs/PROXIMA_SESSAO.md` antes de qualquer trabalho.
+A sessão do PC (LOCAL) lê também a `coordenacao/passagem-pc.md`, logo depois do `COLABORACAO.md` (17/12/2026, ok do usuário: "Pode colocar").
 
 **Duas sessões trabalham neste projeto ao mesmo tempo: a NUVEM e o LOCAL (o PC)** (15/12/2026) [usuário].
 Quem é quem, quem mexe em qual arquivo, tarefas e mensagens: `COLABORACAO.md`. Siga à risca; é o que evita conflito.
