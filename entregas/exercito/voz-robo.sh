@@ -1,0 +1,2 @@
+# voz-robo.sh ENTRADA SAIDA.mp3 : efeito do comandante (amostra A aprovada + um pouco mais de metal e 12% mais rápida)
+ffmpeg -v error -y -i "$1" -filter_complex "[0:a]aresample=44100,aformat=channel_layouts=mono,rubberband=tempo=1.12,asplit=4[a][b][c][d];[b]rubberband=pitch=0.84[b1];[c]aecho=0.9:0.85:9|17:0.6|0.45,highpass=f=350,acrusher=bits=8:mix=0.5[c1];[d]highpass=f=250,aeval='val(0)*sin(2*PI*62*t)':c=same,aecho=0.9:0.8:3|5:0.6|0.4[d1];[a][b1][c1][d1]amix=inputs=4:weights=0.9 0.6 0.6 0.5:normalize=0,bass=g=3:f=110,loudnorm=I=-14:TP=-1.5" -ar 44100 -b:a 192k "$2"
