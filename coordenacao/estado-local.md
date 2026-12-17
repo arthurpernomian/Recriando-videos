@@ -119,3 +119,5 @@ os vídeos anteriores do canal (4 Shorts): nada apagado, esperando a confirmaç�
 **Atualização (16/12/2026, 23h15): foto de perfil** (pedido do usuário): o Léo quase caindo de um prédio, segurando a placa "SE INSCREVE". Programas em
 `3d/perfil/` (`boneco.py` desenha e dá volume, `cena.py` renderiza no Cycles, `circulo.py` mostra redonda e pequena); imagem em `entregas/perfil/`.
 O usuário pediu mais realismo, com luz, profundidade, sombra e reflexos: boneco com volume, vidro, aço e tijolo. Falta a avaliação dele.
+
+**El Gato no KuBo:** agendado pela KROMO · NUVEM para 17/12 às 12h, https://youtu.be/B6NggpBfvjU. Os 4 Shorts antigos já não aparecem na página pública.
