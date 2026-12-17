@@ -111,3 +111,7 @@ cachorro-quente, que espera o P01-beto.
 (`003-el-gato/el-gato-final-1080x1920.mp4`). Legenda pequena com palavras de impacto em vermelho, o Léo grita "El Gato!", noites sem
 clarear (pedido do usuário). Medido: -11,9 LUFS, pico -0,8 dB; a transcrição entendeu todas as falas. Falta a avaliação do usuário.
 Próximo: vídeo do cachorro-quente, esperando a imagem P01-beto (pedidos V5).
+
+**Atualização (16/12/2026, 22h20):** o usuário pediu para postar o El Gato no canal **KuBo**. Pacote em `entregas/el-gato/postagem.json` (17/12, 12h).
+O token do KuBo só existe no ambiente da KROMO · NUVEM, que espera o ok dele no chat dela. **Ainda não postado.** Ele também pediu para apagar
+os vídeos anteriores do canal (4 Shorts): nada apagado, esperando a confirmação. Prompt do Beto refeito (V6); falta ele mandar a imagem.
