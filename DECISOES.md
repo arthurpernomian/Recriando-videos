@@ -52,3 +52,4 @@
 - 16/12/2026 (no LOCAL), cachorro-quente: voz do Marcão: **"Essa é uma voz de criança. Precisa ser de um jovem de 22 a 30 anos. use modelos do v4"** [usuário]; usada a gravação que ele mandou. Som: **"O audio do narrador precisa ser mais alto"** [usuário]: voz 5 dB acima do fundo, regra para todo vídeo (na skill).
 - 16/12/2026 (no LOCAL): El Gato e cachorro-quente postados no canal **KuBo**, com o ok dele para cada um; os 4 Shorts antigos ficaram privados ("Deixar privados") [usuário]. Foto de perfil: o boneco quase caindo do prédio com a placa "SE INSCREVE", versão realista [usuário].
 - 16/12/2026 (no LOCAL): sessão separada só para thumbnails, com uma gaveta por canal, em `C:\Users\Pichau\Desktop\Projetos\Thumbnails` ("Pode criar") [usuário].
+- 17/12/2026: **"Manda a imagem do perfil do canal com o boneco segurando na placa inscreva-se. Depois mude de sessão"** [usuário]. Imagem enviada (do Drive); estado salvo para a sessão nova.

@@ -26,3 +26,4 @@
 - 16/12/2026 LOCAL: bonecos por partes atuando nas duas histórias, robôs 3D de metal, cidade maior (lagos, grama, árvores) e 2 Blenders ao mesmo tempo; prévia 4 da 004 no Drive privado. Parou no meio da prévia 5 porque o usuário desligou o PC (ver "PARADO AQUI" no estado-local).
 - 16/12/2026 NUVEM: leu a skill estilo-visual-recorte; a linha no CLAUDE.md espera o ok do usuário.
 - 16/12/2026 NUVEM: linha da skill estilo-visual-recorte no CLAUDE.md (ok do usuário); skill completada com a aula 02.
+- 17/12/2026 NUVEM: leu os 7 recados do PC; mandou a foto de perfil ao usuário; troca de sessão (estado em docs/PROXIMA_SESSAO.md).
