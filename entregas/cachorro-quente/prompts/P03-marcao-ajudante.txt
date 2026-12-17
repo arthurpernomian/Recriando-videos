@@ -1,0 +1,17 @@
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
+
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
+
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Troque o cabelo por um preto, liso e curto, com uma bandana verde-escura amarrada na testa.
+
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma camiseta preta desbotada de manga curta;
+- por cima, um avental de couro verde-escuro, com riscos de uso, fivelas de latão e uma espátula presa no cinto;
+- uma corrente dourada grossa na gola;
+- embaixo, uma bermuda jeans escura da mesma altura da bermuda original.
+
+PROPORÇÃO DA ROUPA: de homem forte: a roupa inteira uns 30% mais larga que a original, por igual, dos ombros até a barra, com a mesma altura da original. Continua curta e fofinha.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.

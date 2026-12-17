@@ -1,18 +1,11 @@
 CACHORRO-QUENTE: pedidos de imagem (VERSÃO 6)
 
-ANTES DE TUDO: apague da pasta Downloads os pacotes antigos (v1, v2, v3, v4 e "final").
-Agora o ChatGPT não inventa o boneco: ele EDITA uma imagem que você já aprovou.
+1. Para cada personagem, abra uma conversa NOVA no ChatGPT.
+2. Anexe a imagem indicada e cole o pedido inteiro.
+3. Salve com o nome do pedido (ex.: P01-beto.png) e mande aqui.
 
-COMO FAZER, para cada personagem:
-1. Abra uma conversa NOVA no ChatGPT (uma conversa por personagem).
-2. Anexe só a imagem base.png.
-3. Cole o pedido inteiro.
-4. Salve com o nome do pedido (ex.: P01-beto.png).
-
-Comece pelo P01-beto e mande aqui antes de fazer os outros.
-No P05, anexe a imagem P01-beto pronta no lugar da base.png.
-
-SE ESTICAR, responda: "você mudou o formato. Refaça com a roupa larga e curta, do mesmo tamanho exato da imagem que anexei".
+Comece pelo P01-beto. O P05 só dá para fazer depois dele, porque usa a imagem pronta.
+Se a roupa sair comprida, responda: "a roupa ficou comprida. Refaça larga e curta, com a mesma altura da roupa da imagem que anexei".
 
 
 ===== P01-beto =====
@@ -39,82 +32,127 @@ Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, per
 ===== P02-lucas-chapeiro =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: loiro, liso e curto, embaixo de um chapéu branco de cozinheiro, baixo e amassado.
-- Roupa: camiseta vermelha e avental branco de lona com alças de couro e rebites; manchas de mostarda e ketchup; pegador de metal no bolso; pano de prato xadrez vermelho na cintura.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Troque o cabelo por um loiro, liso e curto, e ponha por cima um chapéu branco de cozinheiro, baixo e amassado.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma camiseta vermelha de manga curta;
+- por cima, um avental branco de lona, com alças de couro e rebites, manchas de mostarda e ketchup e um pegador de metal no bolso;
+- um pano de prato xadrez vermelho preso na cintura;
+- embaixo, uma bermuda cinza-escura do mesmo tamanho da bermuda original.
+
+PROPORÇÃO DA ROUPA: larga, curta e fofinha, como a original. A roupa inteira, da gola até a barra, tem quase a mesma medida de largura e de altura. Os ombros ficam na altura dos ombros originais, e a barra fica na altura da barra original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P03-marcao-ajudante =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: preto, liso e curto, com uma bandana verde-escura amarrada na testa.
-- Roupa: camiseta preta desbotada e avental de couro verde-escuro com riscos de uso, fivelas de latão, uma espátula no cinto e uma corrente dourada grossa. Só neste personagem, deixe a roupa uns 30% mais larga nos ombros, de homem forte.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Troque o cabelo por um preto, liso e curto, com uma bandana verde-escura amarrada na testa.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma camiseta preta desbotada de manga curta;
+- por cima, um avental de couro verde-escuro, com riscos de uso, fivelas de latão e uma espátula presa no cinto;
+- uma corrente dourada grossa na gola;
+- embaixo, uma bermuda jeans escura da mesma altura da bermuda original.
+
+PROPORÇÃO DA ROUPA: de homem forte: a roupa inteira uns 30% mais larga que a original, por igual, dos ombros até a barra, com a mesma altura da original. Continua curta e fofinha.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P04-medica =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: preto e liso, preso, com touca de hospital azul-clara.
-- Roupa: jaleco branco abotoado sobre blusa azul-clara com decote em V; estetoscópio azul-marinho; canetas coloridas e uma lanterninha no bolso.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Troque o cabelo por um preto e liso, preso dentro de uma touca de hospital azul-clara, com a franja lisa aparecendo na testa.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom, o capuz, os cordões e o bolso grande. No lugar, desenhe:
+- uma blusa azul-clara de hospital, com decote em V pequeno;
+- por cima, um jaleco branco aberto na frente, com canetas coloridas e uma lanterninha no bolso do peito;
+- um estetoscópio azul-marinho em volta da gola;
+- embaixo, uma calça azul-clara de hospital, curta, do mesmo tamanho da bermuda original.
+
+PROPORÇÃO DA ROUPA: larga, curta e fofinha, como a original. A roupa inteira, da gola até a barra, tem quase a mesma medida de largura e de altura. Os ombros ficam na altura dos ombros originais, e a barra fica na altura da barra original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P05-beto-gravido =====
-ANEXAR: P01-beto.png (a que você já fez)
+ANEXAR: P01-beto.png (a imagem que você já fez)
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: igual ao da imagem P01-beto, mais bagunçado.
-- Roupa: a mesma camisa havaiana do P01-beto, com uma barriga enorme e redonda por baixo, esticando os botões; um botão voando; embaixo, o cós de uma calça de moletom cinza com cordão. Só neste personagem, a barriga pode passar da largura da roupa original.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Mantenha o cabelo igual, só um pouco mais bagunçado.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): mantenha a camisa havaiana e a camiseta branca, e tire a bermuda jeans e o cinto. No lugar, desenhe:
+- uma barriga enorme e redonda por baixo da camiseta branca, com o tecido bem esticado;
+- a camisa havaiana repuxada dos lados, com um botão de coco voando;
+- embaixo, uma calça de moletom cinza, curta, com cordão, do mesmo tamanho da bermuda em anexo.
+
+PROPORÇÃO DA ROUPA: a mesma altura da roupa em anexo. Só a barriga passa da largura original, redonda e bem grande.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P06-bebe-espatula =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: um tufinho loiro e liso, com um mini chapéu branco de cozinheiro.
-- Roupa: uma manta de flanela xadrez vermelha e branca enrolada em volta do corpo de um bebê, com dobras fundas, alfinete dourado e um babador com uma salsicha bordada. Só neste personagem, faça a manta com a metade do tamanho da roupa original.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Tire o cabelo castanho e ponha só um tufinho loiro e liso no alto, com um mini chapéu branco de cozinheiro.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom e a bermuda inteiros. No lugar, desenhe:
+- uma manta de bebê, de flanela xadrez vermelha e branca, enrolada e fechada, com dobras fundas;
+- um alfinete dourado fechando a manta;
+- um babador branco com uma salsicha bordada.
+
+PROPORÇÃO DA ROUPA: um embrulho pequeno, curto e gordinho, com quase a mesma medida de largura e de altura, e com a metade do tamanho da roupa original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
 
 
 ===== P07-bebe-maionese =====
 ANEXAR: base.png
 
-Edite a imagem em anexo. Ela tem 2 desenhos separados: uma cabeça sem rosto (à esquerda) e uma roupa sem corpo (à direita).
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
 
-NÃO MUDE: o tamanho, o formato, a largura, a altura e a posição dos 2 desenhos; o contorno preto; o rosto branco e vazio; o fundo transparente. A roupa continua larga e curta, do mesmo tamanho da original.
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
 
-TROQUE SÓ ISTO:
-- Cabelo: preto, liso e curtinho, com uma mini bandana verde.
-- Roupa: uma manta de tricô verde-escura enrolada em volta do corpo de um bebê gordinho, com dobras fundas, alfinete prateado e um babador com um pote bordado. Só neste personagem, faça a manta com a metade do tamanho da roupa original.
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Troque o cabelo por um preto, liso e bem curtinho, com uma mini bandana verde.
 
-Capriche na textura da roupa como na original: trama do tecido, costuras, dobras, botões, sombra e luz. Não desenhe rosto, braços, pernas, pescoço nem texto.
+ROUPA (direita): tire o moletom e a bermuda inteiros. No lugar, desenhe:
+- uma manta de bebê, de tricô verde-escuro, enrolada e fechada, com dobras fundas;
+- um alfinete prateado fechando a manta;
+- um babador branco com um pote de maionese bordado, sem nenhuma letra.
+
+PROPORÇÃO DA ROUPA: um embrulho pequeno, curto e bem gordinho, com quase a mesma medida de largura e de altura, e com a metade do tamanho da roupa original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.

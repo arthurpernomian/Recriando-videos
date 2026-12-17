@@ -1,0 +1,16 @@
+Edite a imagem em anexo. Ela tem 2 desenhos separados: à esquerda, uma cabeça sem rosto; à direita, uma roupa sem corpo.
+
+Quero os MESMOS 2 desenhos, no mesmo lugar e com as mesmas proporções. Só o cabelo e a roupa mudam.
+
+CABEÇA (esquerda): mantenha o rosto branco, liso e vazio, do mesmo tamanho e com o mesmo contorno. Tire o cabelo castanho e ponha só um tufinho loiro e liso no alto, com um mini chapéu branco de cozinheiro.
+
+ROUPA (direita): tire o moletom e a bermuda inteiros. No lugar, desenhe:
+- uma manta de bebê, de flanela xadrez vermelha e branca, enrolada e fechada, com dobras fundas;
+- um alfinete dourado fechando a manta;
+- um babador branco com uma salsicha bordada.
+
+PROPORÇÃO DA ROUPA: um embrulho pequeno, curto e gordinho, com quase a mesma medida de largura e de altura, e com a metade do tamanho da roupa original.
+
+ACABAMENTO: contorno preto grosso em volta de cada desenho e a mesma textura realista da imagem em anexo: trama do tecido, costuras, dobras, sombra e luz vindo da esquerda. Fundo transparente, em PNG.
+
+Só a cabeça e a roupa aparecem: sem olhos, boca, pescoço, braços, mãos, pernas ou texto.
