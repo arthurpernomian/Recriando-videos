@@ -137,3 +137,8 @@ Não postar sem o pedido do usuário.
 17/12 às 19h. Caminho: aba Posts do canal → Enquete com texto → Postar ou seta → Programar post. Depois de programar, conferir na aba PROGRAMADO (o 1º clique não valeu).
 
 **17/12/2026, 00h35: troca de sessão** [usuário]. Nada em andamento. Continuação: `coordenacao/passagem-pc.md`.
+
+**Exército das IAs, prévia 1 entregue** (17/12/2026, 19h): 67,2 s, 720x1280, em duas versões (trilha original e tema da Akatsuki), no chat e no Drive (`exercito-das-ias/`). Tudo em 3D.
+Voz 5,3 dB acima do fundo; -12,0 e -11,8 LUFS; a transcrição entendeu as falas. Falta a avaliação do usuário. Depois, final em 1080x1920:
+`entregas/exercito/cena/render.sh saida/ex/final 1080x1920 32`, `som.py original|akatsuki` e `cena/juntar.py`. Fora do git (só neste PC, em `3d/el-gato/recursos/exercito/`): fotos, vídeos e voz do El Gato
+e o tema da Akatsuki. Efeitos do Mixkit agora em `3d/el-gato/recursos/sfx/`. Não postar sem o ok.

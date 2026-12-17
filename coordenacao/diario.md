@@ -27,3 +27,4 @@
 - 16/12/2026 NUVEM: leu a skill estilo-visual-recorte; a linha no CLAUDE.md espera o ok do usuário.
 - 16/12/2026 NUVEM: linha da skill estilo-visual-recorte no CLAUDE.md (ok do usuário); skill completada com a aula 02.
 - 17/12/2026 NUVEM: leu os 7 recados do PC; mandou a foto de perfil ao usuário; troca de sessão (estado em docs/PROXIMA_SESSAO.md).
+- 17/12/2026 (LOCAL): exército das IAs, prévia 1 em duas versões; espera a avaliação.

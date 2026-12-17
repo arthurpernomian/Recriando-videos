@@ -13,7 +13,7 @@ for i, t in enumerate(T):
     cmd += ['-framerate', '30', '-i', f"{P}/{t['nome']}/%04d.png"]
     lk = 'hue=s=0.90'
     if t['nome'] in PB:  # gravação velha: cinza, contraste, grão e cantos escuros
-        lk = "hue=s=0,curves=all='0/0 0.22/0.15 0.6/0.68 1/1',noise=alls=9:allf=t,vignette=PI/4.6"
+        lk = "hue=s=0,eq=gamma=1.65,curves=all='0/0 0.25/0.20 0.6/0.66 1/0.98',noise=alls=9:allf=t,vignette=PI/6"
     f.append(f'[{i}]settb=1/30,setpts=N,format=yuv444p,{lk},format=gbrp[e{i}]')
 f.append(''.join(f'[e{i}]' for i in range(len(T))) + f'concat=n={len(T)}:v=1:a=0,settb=1/30,setpts=N[c]')
 s = round(W / 45)
