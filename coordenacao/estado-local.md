@@ -115,3 +115,7 @@ Próximo: vídeo do cachorro-quente, esperando a imagem P01-beto (pedidos V5).
 **Atualização (16/12/2026, 22h20):** o usuário pediu para postar o El Gato no canal **KuBo**. Pacote em `entregas/el-gato/postagem.json` (17/12, 12h).
 O token do KuBo só existe no ambiente da KROMO · NUVEM, que espera o ok dele no chat dela. **Ainda não postado.** Ele também pediu para apagar
 os vídeos anteriores do canal (4 Shorts): nada apagado, esperando a confirmação. Prompt do Beto refeito (V6); falta ele mandar a imagem.
+
+**Atualização (16/12/2026, 23h15): foto de perfil** (pedido do usuário): o Léo quase caindo de um prédio, segurando a placa "SE INSCREVE". Programas em
+`3d/perfil/` (`boneco.py` desenha e dá volume, `cena.py` renderiza no Cycles, `circulo.py` mostra redonda e pequena); imagem em `entregas/perfil/`.
+O usuário pediu mais realismo, com luz, profundidade, sombra e reflexos: boneco com volume, vidro, aço e tijolo. Falta a avaliação dele.
